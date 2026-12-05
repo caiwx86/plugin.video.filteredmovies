@@ -140,8 +140,8 @@
 
                             <!-- 焦点高亮层 -->
                             <control type="image">
-                                <width>316</width>
-                                <height>150</height>
+                                <width>236</width>
+                                <height>104</height>
                                 <texture border="20" colordiffuse="40FFFFFF">special://skin/media/common/box.png</texture>
                                 <bordersize>20</bordersize>
                                 <animation effect="fade" start="0" end="100" time="0">Focus</animation>
@@ -233,7 +233,7 @@
                     <itemlayout width="250" height="430">
                         <control type="group">
                             <width>250</width>
-                            <height>520</height>
+                            <height>430</height>
                             <!-- 方角海报 -->
         
                             <control type="image">
@@ -524,7 +524,7 @@
                     <itemlayout width="340" height="260">
                         <control type="group">
                             <width>320</width>
-                            <height>300</height>
+                            <height>240</height>
                             <control type="image">
                                 <left>10</left>
                                 <top>0</top>
@@ -640,7 +640,7 @@
                     <itemlayout width="340" height="260">
                         <control type="group">
                             <width>320</width>
-                            <height>300</height>
+                            <height>240</height>
                             <control type="image">
                                 <left>10</left>
                                 <top>0</top>
@@ -779,8 +779,8 @@
 
                             <!-- 焦点高亮层 -->
                             <control type="image">
-                                <width>316</width>
-                                <height>200</height>
+                                <width>246</width>
+                                <height>140</height>
                                 <texture border="20" colordiffuse="40FFFFFF">special://skin/media/common/box.png</texture>
                                 <bordersize>20</bordersize>
                                 <animation effect="fade" start="0" end="100" time="0">Focus</animation>
