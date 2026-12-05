@@ -93,6 +93,10 @@ _TEXT_OPERATORS = {
     'startswith': ('LIKE', '{}%'),
     'is': ('LIKE', '{}'),
     'isnot': ('NOT LIKE', '{}'),
+    'after': ('>', '{}'),
+    'before': ('<', '{}'),
+    'greaterthan': ('>', '{}'),
+    'lessthan': ('<', '{}'),
 }
 _URL_ESCAPE = re.compile(r'%[0-9A-Fa-f]{2}')
 _URL_SCHEME = re.compile(r'^[a-z][a-z0-9+.-]*://', re.IGNORECASE)

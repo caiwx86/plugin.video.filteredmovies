@@ -871,7 +871,7 @@ class FilterWindow(xbmcgui.WindowXML):
             else:
                 self.filter_state[group] = default_obj
         home = xbmcgui.Window(10000)
-        for chip in ("Unwatched",):
+        for chip in ("Unwatched", "Recent"):
             home.clearProperty("MFG.Chip." + chip)
             home.clearProperty("MFG.ChipColor." + chip)
         self.update_highlights()

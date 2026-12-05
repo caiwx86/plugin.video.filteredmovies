@@ -1179,6 +1179,8 @@ def _filter_query(t9_input=""):
 
     if xbmcgui.Window(10000).getProperty("MFG.Chip.Unwatched") == "true":
         filters["chip.unwatched"] = True
+    if xbmcgui.Window(10000).getProperty("MFG.Chip.Recent") == "true":
+        filters["chip.recent"] = True
 
     library_tags = xbmcgui.Window(10000).getProperty("MFG.LibraryTags")
     if library_tags:
@@ -1579,7 +1581,7 @@ def router(paramstring):
         show_item_menu(params.get("id") or "", params.get("type") or "")
         return
 
-
+    if mode == "emby_libraries":
         get_emby_libraries()
         return
 

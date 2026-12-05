@@ -529,6 +529,17 @@ if __name__ == '__main__':
             log(f"Filter availability pre-warm failed: {error}")
 
     threading.Thread(target=_warmup_availability).start()
+
+    # 预热 Emby 媒体库列表（磁盘缓存），减少首页首次打开等待
+    def _warmup_emby():
+        try:
+            from lib import emby
+            libraries = emby.get_libraries(force=True)
+            log(f"Emby prewarmed: {len(libraries)} libraries")
+        except Exception as error:
+            log(f"Emby prewarm failed: {error}")
+
+    threading.Thread(target=_warmup_emby).start()
     monitor = xbmc.Monitor()
     player = PlayerMonitor()
     

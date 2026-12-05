@@ -111,6 +111,16 @@ def build_filter(filters=None, media_type=None):
             "value": library_tag,
         })
 
+    # 快捷筛选：最近添加（30 天）
+    if get_filter_val(filters, "chip.recent") and media_type in ("movie", "tvshow"):
+        cutoff = (datetime.datetime.now() -
+                  datetime.timedelta(days=30)).strftime("%Y-%m-%d")
+        rules.append({
+            "field": "dateadded",
+            "operator": "after",
+            "value": cutoff,
+        })
+
     # 快捷筛选：未看
     if get_filter_val(filters, "chip.unwatched") and media_type in ("movie", "tvshow"):
         rules.append({
