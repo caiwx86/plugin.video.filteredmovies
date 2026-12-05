@@ -374,7 +374,7 @@
                                     <effect type="fade" start="100" end="0" time="0" />
                                 </animation>
                                 <left>5</left>
-                                <top>-4</top>
+                                <top>-2</top>
                                 <width>226</width>
                                 <height>336</height>
                                 <texture diffuse="diffuse/poster_mask_round.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
@@ -401,7 +401,7 @@
                                     <effect type="fade" start="100" end="0" time="0" />
                                 </animation>
                                 <left>5</left>
-                                <top>-4</top>
+                                <top>-2</top>
                                 <width>226</width>
                                 <height>336</height>
                                 <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
