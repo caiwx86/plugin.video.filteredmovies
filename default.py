@@ -883,8 +883,12 @@ def launch_emby_library(tags, title):
     if not tags:
         return
     home = xbmcgui.Window(10000)
-    home.setProperty("MFG.LibraryTag", tags[0])
-    home.setProperty("MFG.LibraryTags", json.dumps(tags))
+    home.clearProperty("MFG.LibraryTag")
+    home.clearProperty("MFG.LibraryTags")
+    if len(tags) > 1:
+        home.setProperty("MFG.LibraryTags", json.dumps(tags))
+    else:
+        home.setProperty("MFG.LibraryTag", tags[0])
     home.setProperty("MFG.PageTitle", title or tags[0])
     query = {"filters": {"filter.libraries": tags} if len(tags) > 1
              else {"filter.library": tags[0]},
@@ -1049,9 +1053,10 @@ def _filter_query(t9_input=""):
                 filters["filter.libraries"] = tags
         except Exception:
             pass
-    library_tag = xbmcgui.Window(10000).getProperty("MFG.LibraryTag")
-    if library_tag:
-        filters["filter.library"] = library_tag
+    else:
+        library_tag = xbmcgui.Window(10000).getProperty("MFG.LibraryTag")
+        if library_tag:
+            filters["filter.library"] = library_tag
 
     t9_value = t9_input.strip()
     if t9_value:
