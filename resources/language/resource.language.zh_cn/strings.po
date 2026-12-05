@@ -169,3 +169,287 @@ msgstr "无法定位 SQLite 视频库，请检查 Kodi 高级设置中的视频�
 msgctxt "#32045"
 msgid "Unable to access the SQLite video database. Check the Kodi database version and file access."
 msgstr "无法访问 SQLite 视频库，请检查数据库版本和文件读写权限。"
+
+msgctxt "#32100"
+msgid "Date added"
+msgstr "最新入库"
+
+msgctxt "#32101"
+msgid "lastplayed"
+msgstr "最近观看"
+
+msgctxt "#32102"
+msgid "Random"
+msgstr "随机"
+
+msgctxt "#32103"
+msgid "Latest"
+msgstr "最新上线"
+
+msgctxt "#32104"
+msgid "Rating"
+msgstr "影片评分"
+
+msgctxt "#32110"
+msgid "Movie"
+msgstr "电影"
+
+msgctxt "#32111"
+msgid "Movie set"
+msgstr "系列电影"
+
+msgctxt "#32112"
+msgid "Tv Show"
+msgstr "剧集"
+
+msgctxt "#32113"
+msgid "Concert"
+msgstr "演唱会"
+
+msgctxt "#32114"
+msgid "Documentary"
+msgstr "纪录片"
+
+msgctxt "#32115"
+msgid "All"
+msgstr "全部"
+
+msgctxt "#32120"
+msgid "This year"
+msgstr "今年"
+
+msgctxt "#32121"
+msgid "2020s"
+msgstr "2020年代"
+
+msgctxt "#32122"
+msgid "2010s"
+msgstr "2010年代"
+
+msgctxt "#32123"
+msgid "2000s"
+msgstr "2000年代"
+
+msgctxt "#32124"
+msgid "1990s"
+msgstr "90年代"
+
+msgctxt "#32125"
+msgid "1980s"
+msgstr "80年代"
+
+msgctxt "#32126"
+msgid "1970s"
+msgstr "70年代"
+
+msgctxt "#32127"
+msgid "1960s"
+msgstr "60年代"
+
+msgctxt "#32128"
+msgid "Older"
+msgstr "更早"
+
+msgctxt "#32129"
+msgid "Other"
+msgstr "其他"
+
+msgctxt "#32130"
+msgid "Your poster wall is empty. Please go to the \"Add Matching Directory\" section, add a media matching directory, and you will be able to browse it in the library."
+msgstr "你的海报墙内容为空。请进入“添加匹配目录”区，添加媒体匹配目录，你就能在资料库中浏览了。"
+
+msgctxt "#32131"
+msgid "Match Management"
+msgstr "匹配管理"
+
+msgctxt "#32132"
+msgid "Genre"
+msgstr "类型"
+
+msgctxt "#32133"
+msgid "Action"
+msgstr "动作"
+
+msgctxt "#32134"
+msgid "Comedy"
+msgstr "喜剧"
+
+msgctxt "#32135"
+msgid "Romance"
+msgstr "爱情"
+
+msgctxt "#32136"
+msgid "Sci-Fi"
+msgstr "科幻"
+
+msgctxt "#32137"
+msgid "Crime"
+msgstr "犯罪"
+
+msgctxt "#32138"
+msgid "Adventure"
+msgstr "冒险"
+
+msgctxt "#32139"
+msgid "Horror"
+msgstr "恐怖"
+
+msgctxt "#32140"
+msgid "Animation"
+msgstr "动画"
+
+msgctxt "#32141"
+msgid "War"
+msgstr "战争"
+
+msgctxt "#32142"
+msgid "Mystery"
+msgstr "悬疑"
+
+msgctxt "#32143"
+msgid "History"
+msgstr "历史"
+
+msgctxt "#32144"
+msgid "Music"
+msgstr "音乐"
+
+msgctxt "#32145"
+msgid "Drama"
+msgstr "剧情"
+
+msgctxt "#32146"
+msgid "Other"
+msgstr "其他"
+
+msgctxt "#32147"
+msgid "Search"
+msgstr "搜索"
+
+msgctxt "#32148"
+msgid "Genre Filter"
+msgstr "类型筛选"
+
+msgctxt "#32149"
+msgid "Match Management"
+msgstr "匹配管理"
+
+msgctxt "#32150"
+msgid "Settings"
+msgstr "设置"
+
+msgctxt "#32151"
+msgid "Continue Watching"
+msgstr "继续观看"
+
+msgctxt "#32152"
+msgid "All Videos"
+msgstr "全部影片"
+
+msgctxt "#32153"
+msgid "Movies"
+msgstr "电影"
+
+msgctxt "#32154"
+msgid "Collections"
+msgstr "系列合集"
+
+msgctxt "#32155"
+msgid "TV Shows"
+msgstr "电视剧"
+
+msgctxt "#32156"
+msgid "Concerts"
+msgstr "演唱会"
+
+msgctxt "#32157"
+msgid "Documentaries"
+msgstr "纪录片"
+
+msgctxt "#32158"
+msgid "Recently Added Movies"
+msgstr "最近加入的电影"
+
+msgctxt "#32159"
+msgid "Recently Added TV Shows"
+msgstr "最近加入的电视剧"
+
+msgctxt "#32160"
+msgid "Recently Added Concerts"
+msgstr "最近加入的演唱会"
+
+msgctxt "#32161"
+msgid "Recently Added Documentaries"
+msgstr "最近加入的纪录片"
+
+msgctxt "#32162"
+msgid "Recently Added Collections"
+msgstr "最近加入的系列电影"
+
+msgctxt "#32163"
+msgid "Rating"
+msgstr "评分"
+
+msgctxt "#32164"
+msgid "Below 6"
+msgstr "6分以下"
+
+msgctxt "#32165"
+msgid "Delete"
+msgstr "删除"
+
+msgctxt "#32166"
+msgid "Are you sure you want to delete「%s」? This will delete all related entries in the database."
+msgstr "确定要删除「%s」吗？将联级删除数据库中所有相关内容。"
+
+msgctxt "#32167"
+msgid "Deleted"
+msgstr "已删除"
+
+msgctxt "#32168"
+msgid "Delete failed:"
+msgstr "删除失败: "
+
+msgctxt "#32169"
+msgid "Unlimited"
+msgstr "无限制"
+
+msgctxt "#32170"
+msgid "48"
+msgstr "48"
+
+msgctxt "#32171"
+msgid "96"
+msgstr "96"
+
+msgctxt "#32172"
+msgid "144"
+msgstr "144"
+
+msgctxt "#32173"
+msgid "300"
+msgstr "300"
+
+msgctxt "#32174"
+msgid "600"
+msgstr "600"
+
+msgctxt "#32175"
+msgid "1200"
+msgstr "1200"
+
+msgctxt "#32180"
+msgid "Search index field"
+msgstr "搜索索引字段"
+
+msgctxt "#32181"
+msgid "Which database field to store and match the T9 search index. originaltitle is the default; sorttitle can be used as an alternative if originaltitle is needed for other purposes."
+msgstr "用于存储和匹配T9搜索索引的数据库字段。默认使用originaltitle；如果originaltitle需要用于其他用途，可改用sorttitle。"
+
+msgctxt "#32182"
+msgid "originaltitle"
+msgstr "originaltitle（原始标题）"
+
+msgctxt "#32183"
+msgid "sorttitle"
+msgstr "sorttitle（排序标题）"

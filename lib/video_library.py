@@ -1,13 +1,17 @@
 # -*- coding: utf-8 -*-
-from .common import log
+from .common import get_setting, log
 import xbmc
 import xbmcgui
 import datetime
 
 
 def get_search_field():
-    """搜索索引固定使用 Kodi 支持筛选的原始标题字段。"""
-    return 'originaltitle'
+    """T9 搜索索引字段：默认 originaltitle，可在设置中改为 sorttitle。"""
+    try:
+        value = get_setting('search_field')
+    except Exception:
+        value = ''
+    return value if value in ('originaltitle', 'sorttitle') else 'originaltitle'
 
 
 def get_filter_val(filters, key, default=None):

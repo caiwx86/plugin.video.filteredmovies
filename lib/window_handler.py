@@ -245,6 +245,41 @@ for group, data in FILTER_MAP.items():
     for val, btn_id in data['mapping'].items():
         FILTER_ID_TO_INFO_MAP[btn_id] = (group, val)
 
+# 默认按钮的显示名（海报墙窗口用 \$INFO[Window(Home).Property(MFG.Label.<id>)] 读取）
+_DEFAULT_LABELS = {
+    'filter.mediatype': '全部',
+    'filter.sort': '最新上线',
+    'filter.genre': '类型',
+    'filter.region': '地区',
+    'filter.year': '年份',
+    'filter.rating': '评分',
+}
+
+
+def _update_filter_availability():
+    """设置筛选按钮可用性属性。海报墙窗口依赖这些属性决定按钮显隐，
+    默认全部可见，避免因类型/地区名称差异导致筛选项消失。"""
+    home = xbmcgui.Window(10000)
+    home.setProperty('MFG.HasGenre', 'true')
+    home.setProperty('MFG.HasRegion', 'true')
+    for group, prefix in (('filter.genre', 'MFG.HasGenre'), ('filter.region', 'MFG.HasRegion')):
+        for btn_id in FILTER_MAP.get(group, {}).get('mapping', {}).values():
+            home.setProperty(f'{prefix}.{btn_id}', 'true')
+        default_id = FILTER_MAP.get(group, {}).get('default')
+        if default_id:
+            home.setProperty(f'{prefix}.{default_id}', 'true')
+
+
+def _set_filter_labels():
+    """把筛选按钮显示名写入窗口属性，供海报墙窗口读取（$INFO 属性）。"""
+    home = xbmcgui.Window(10000)
+    for group, data in FILTER_MAP.items():
+        for value, btn_id in data.get('mapping', {}).items():
+            home.setProperty(f"MFG.Label.{btn_id}", value)
+        default_id = data.get('default')
+        if default_id:
+            home.setProperty(f"MFG.Label.{default_id}", _DEFAULT_LABELS.get(group, ''))
+
 class FilterWindow(xbmcgui.WindowXML):
     def _set_button_state(self, btn_id, is_selected):
         color_val = 'FFEB9E17' if is_selected else 'FFFFFFFF'
@@ -260,7 +295,18 @@ class FilterWindow(xbmcgui.WindowXML):
             try:
                 decoded = base64.b64decode(blob).decode('utf-8')
                 loaded_state = json.loads(decoded)
-                
+
+                # 合并默认值，确保所有筛选组都被初始化（海报墙各页面共用状态）
+                for group, data in FILTER_MAP.items():
+                    if group not in loaded_state:
+                        default_id = data['default']
+                        _, default_val = FILTER_ID_TO_INFO_MAP[default_id]
+                        default_obj = {'id': default_id, 'value': default_val}
+                        if group == 'filter.rating':
+                            loaded_state[group] = [default_obj]
+                        else:
+                            loaded_state[group] = default_obj
+
                 self.filter_state = loaded_state
                 return
             except Exception as e:
@@ -388,6 +434,9 @@ class FilterWindow(xbmcgui.WindowXML):
         # Set property to indicate window is open
         # Clear T9 input
         self.setProperty("t9_input", "")
+        # 海报墙窗口的筛选按钮显示名与可见性
+        _set_filter_labels()
+        _update_filter_availability()
         # Load state from Skin into Python memory
         self._load_state_from_skin()
         # 立即初始化筛选高亮
@@ -535,7 +584,8 @@ class FilterWindow(xbmcgui.WindowXML):
         # 其他输入全部交给worker
         if 58 <= action_id <= 67:  # 0-9
             digit = str(action_id - 58)
-            if self._is_digit_letter_mode() and digit in _MULTITAP_MAP:
+            search_mode = xbmcgui.Window(10000).getProperty("MFG.SearchMode") == "true"
+            if self._is_digit_letter_mode() and digit in _MULTITAP_MAP and not search_mode:
                 self._open_char_selector(digit)
             else:
                 self.input_queue.put(('input', digit))
@@ -653,7 +703,10 @@ class FilterWindow(xbmcgui.WindowXML):
         return True
 
     def onClick(self, controlId):
-        
+        # 海报墙首页(5111)的类型卡片 6001-6006 由 XML 的 onclick 处理，不拦截
+        if xbmcgui.getCurrentWindowId() == 5111 and 6001 <= controlId <= 6006:
+            return
+
         # 检查是否为筛选按钮 (ID 1000-6999，排除 T9 组 6000/6050)
         if 1000 <= controlId <= 6999:
             if self._handle_filter_click(controlId):

@@ -1,6 +1,6 @@
 <addon id="plugin.video.filteredmovies"
        name="Filtered Movies"
-       version="1.6.2"
+       version="2.2.0"
        provider-name="forbxy">
 
     <requires>
@@ -22,6 +22,12 @@
                 <label>$ADDON[plugin.video.filteredmovies 32011]</label>
                 <visible>!String.IsEmpty(ListItem.Art(fanart)) + String.IsEqual(Window(home).Property(MFG.SkinID),skin.cpm.estuary.search)</visible>
             </item>
+            <item library="delete_movie.py">
+                <label lang="zh_CN">删除影片</label>
+                <label lang="zh_TW">刪除影片</label>
+                <label lang="en_GB">Delete Movie</label>
+                <visible>String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,set)</visible>
+            </item>
         </menu>
     </extension>
 
@@ -38,7 +44,8 @@
 4. 手动记录并自动跳过剧集片头和片尾。
 5. 自动加载 ISO 格式视频的外部字幕。
 6. 系统级重启Kodi,切换vs10模式,重启到安卓等接口
-需配合controller switcher插件绑定功能到按键上</description>
+需配合controller switcher插件绑定功能到按键上
+7. 海报墙多页面界面：首页（继续观看/最近加入）、全部影片、搜索、媒体类型页，右键可删除影片/清除海报缓存</description>
         <description lang="en_GB">An advanced movie/TV show filtering and enhancement tool for Kodi.
 Key features include:
 1. Interactive filter UI similar to streaming platforms.
@@ -46,7 +53,8 @@ Key features include:
 3. Quick toggles for subtitles, audio tracks, and playback speed.
 4. Manually record and automatically skip TV show intros and outros.
 5. Auto-loading of external subtitles for ISO files.
-6. Set movie fanart as the global Kodi background.</description>
+6. Set movie fanart as the global Kodi background.
+7. Poster wall UI: home (continue watching / recently added), all movies, search and media-type pages, with right-click delete and artwork cache clearing.</description>
         <platform>all</platform>
         <assets>
             <icon>icon.png</icon>

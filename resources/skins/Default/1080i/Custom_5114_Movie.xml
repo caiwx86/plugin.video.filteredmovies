@@ -1,0 +1,224 @@
+<window id="5114">
+    <defaultcontrol>9999</defaultcontrol>
+    <allowoverlay>yes</allowoverlay>
+    <onload>RunScript(plugin.video.filteredmovies,mode=get_total_count)</onload>
+    <controls>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>100%</width>
+            <height>100%</height>
+            <texture colordiffuse="FF202020">colors/fm_white.png</texture>
+        </control>
+        <include>ColoredBackgroundImages</include>
+        <control type="group" id="700">
+
+<!-- 下方海报墙 -->
+        <control type="panel" id="9999">
+            <left>30</left>
+            <top>50</top>
+            <width>2000</width>
+            <height>1050</height>
+            <wraparound>true</wraparound>
+            <onclick condition="String.IsEqual(ListItem.DBType,movie)">Action(Info)</onclick>
+            <onclick condition="String.IsEqual(ListItem.DBType,tvshow)">ActivateWindow(videos,videodb://tvshows/titles/$INFO[ListItem.DBID]/,return)</onclick>
+            <onclick condition="String.IsEqual(ListItem.DBType,set)">ActivateWindow(videos,videodb://movies/sets/$INFO[ListItem.DBID]/,return)</onclick>
+            <oncontextmenu>RunScript(plugin.video.filteredmovies,?mode=delete_movie&amp;id=$INFO[ListItem.DBID]&amp;type=$INFO[ListItem.DBType])</oncontextmenu>
+            <content>plugin://plugin.video.filteredmovies/?mode=filter_list&amp;reload=$INFO[Window(Home).Property(MFG.ReloadID)]</content>
+            <viewtype label="Posters">panel</viewtype>
+            <scrolltime>200</scrolltime>
+            <preloaditems>2</preloaditems>
+            <!-- 每个格子的高度拉高一点，给标题留空间 -->
+            <itemlayout width="310" height="511">
+                <control type="group">
+                    <width>310</width>
+                    <height>511</height>
+                    <!-- Default Version (Square) -->
+                    <control type="image">
+                        <left>10</left>
+                        <top>0</top>
+                        <width>290</width>
+                        <height>435</height>
+                        <texture fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
+                        <aspectratio>scale</aspectratio>
+                        <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
+                        <bordersize>20</bordersize>
+                    </control>
+                    <control type="label">
+                        <left>0</left>
+                        <top>456</top>
+                        <width>310</width>
+                        <height>30</height>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <font>font10</font>
+                        <textcolor>FFCCCCCC</textcolor>
+                        <label>$INFO[ListItem.Year]</label>
+                        <visible>!String.IsEmpty(ListItem.Year)</visible>
+                    </control>
+                    <control type="image">
+                        <left>206</left>
+                        <top>376</top>
+                        <width>30</width>
+                        <height>30</height>
+                        <texture>common/watched.png</texture>
+                        <visible>Integer.IsGreater(ListItem.PlayCount,0) + !Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
+                    </control>
+
+                    <!-- Rating -->
+                    <control type="label">
+                        <left>13</left>
+                        <top>370</top>
+                        <width>260</width>
+                        <height>40</height>
+                        <align>right</align>
+                        <aligny>center</aligny>
+                        <font>font12</font>
+                        <label>$INFO[ListItem.Rating]</label>
+                        <textcolor>FFFFFFFF</textcolor>
+                        <visible>!String.IsEmpty(ListItem.Rating)</visible>
+                    </control>
+                    <control type="label">
+                        <top>415</top>
+                        <width>310</width>
+                        <height>40</height>
+                        <align>center</align>
+                        <aligny>top</aligny>
+                        <wrapmultiline>true</wrapmultiline>
+                        <scroll>false</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                        <textcolor>FFFFFFFF</textcolor>
+                        <font>font13</font>
+                    </control>
+
+                    <!-- Media Type Icon: Movie -->
+                    <control type="image">
+                        <left>30</left>
+                        <top>372</top>
+                        <width>40</width>
+                        <height>40</height>
+                        <texture>common/film.png</texture>
+                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FFEB9E17) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FFEB9E17)] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set)]</visible>
+                    </control>
+                    <!-- Media Type Icon: TVShow -->
+                    <control type="image">
+                        <left>30</left>
+                        <top>372</top>
+                        <width>40</width>
+                        <height>40</height>
+                        <texture>common/tv.png</texture>
+                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FFEB9E17) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FFEB9E17)] + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)]</visible>
+                    </control>
+
+                </control>
+            </itemlayout>
+            <focusedlayout width="310" height="511">
+                <control type="group">
+                    <depth>DepthContentPopout</depth>
+                    <width>310</width>
+                    <height>511</height>
+                    <animation type="Focus">
+                        <effect type="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="auto" />
+                    </animation>
+                    <animation type="Unfocus">
+                        <effect type="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="auto" />
+                    </animation>
+                    <control type="group">
+                        <!-- Default Version (Square) -->
+                        <control type="group">
+                            <control type="image">
+                                <animation type="Unfocus">
+                                    <effect type="fade" start="100" end="0" time="0" />
+                                </animation>
+                                <left>6</left>
+                                <top>-4</top>
+                                <width>298</width>
+                                <height>443</height>
+                                <texture colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
+                                <bordersize>20</bordersize>
+                            </control>
+                            <control type="image">
+                                <left>10</left>
+                                <top>0</top>
+                                <width>290</width>
+                                <height>435</height>
+                                <texture fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio>scale</aspectratio>
+                                <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
+                                <bordersize>20</bordersize>
+                            </control>
+                        </control>
+                    </control>
+                    <control type="label">
+                        <left>0</left>
+                        <top>456</top>
+                        <width>310</width>
+                        <height>30</height>
+                        <align>center</align>
+                        <aligny>center</aligny>
+                        <font>font10</font>
+                        <textcolor>FFCCCCCC</textcolor>
+                        <label>$INFO[ListItem.Year]</label>
+                        <visible>!String.IsEmpty(ListItem.Year)</visible>
+                    </control>
+                    <control type="image">
+                        <left>206</left>
+                        <top>376</top>
+                        <width>30</width>
+                        <height>30</height>
+                        <texture>common/watched.png</texture>
+                        <visible>Integer.IsGreater(ListItem.PlayCount,0) + !Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
+                    </control>
+
+                    <!-- Rating -->
+                    <control type="label">
+                        <left>13</left>
+                        <top>370</top>
+                        <width>260</width>
+                        <height>40</height>
+                        <align>right</align>
+                        <aligny>center</aligny>
+                        <font>font12</font>
+                        <label>$INFO[ListItem.Rating]</label>
+                        <textcolor>FFFFFFFF</textcolor>
+                        <visible>!String.IsEmpty(ListItem.Rating)</visible>
+                    </control>
+                    <control type="label">
+                        <top>415</top>
+                        <width>310</width>
+                        <height>40</height>
+                        <align>center</align>
+                        <aligny>top</aligny>
+                        <wrapmultiline>true</wrapmultiline>
+                        <scroll>false</scroll>
+                        <label>$INFO[ListItem.Label]</label>
+                        <textcolor>FFFFFFFF</textcolor>
+                        <font>font13</font>
+                    </control>
+
+                    <!-- Media Type Icon: Movie -->
+                    <control type="image">
+                        <left>30</left>
+                        <top>372</top>
+                        <width>40</width>
+                        <height>40</height>
+                        <texture>common/film.png</texture>
+                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FFEB9E17) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FFEB9E17)] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set)]</visible>
+                    </control>
+                    <!-- Media Type Icon: TVShow -->
+                    <control type="image">
+                        <left>30</left>
+                        <top>372</top>
+                        <width>40</width>
+                        <height>40</height>
+                        <texture>common/tv.png</texture>
+                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FFEB9E17) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FFEB9E17)] + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)]</visible>
+                    </control>
+
+                </control>
+            </focusedlayout>
+        </control>
+                </control>
+    </controls>
+</window>

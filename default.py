@@ -11,9 +11,10 @@ import xbmc
 import xbmcgui
 import xbmcplugin
 
-from lib.common import ADDON_PATH, ADDON_DATA_PATH, get_setting, get_skin_name, jsonrpc_request, notification, log
+from lib.common import ADDON_PATH, ADDON_DATA_PATH, get_addon, get_setting, get_skin_name, jsonrpc_request, notification, log
 from lib import filter_cache, library_access
 from lib import video_library as library
+from lib import wall
 from lib.playlist_library import get_autoplay_next_values, set_autoplay_next_values
 
 if not os.path.exists(ADDON_DATA_PATH):
@@ -647,11 +648,43 @@ def set_home_background(image):
         xbmc.executebuiltin('Skin.SetString(CustomHomeBackground,)')
         notification("背景已重置, 全局背景已恢复默认")
 
-def launch_t9():
-    log("Launching T9 Input Window")
-    skin_name = get_skin_name()
+def _open_wall_window(xml_file, prefetch=True, query=None):
+    """打开海报墙窗口（5111 首页 / 5112 全部 / 5113 搜索 / 5114 类型页）。"""
+    home = xbmcgui.Window(10000)
+    home.clearProperty("MFG.T9Input")
+    home.clearProperty("MFG.IsRefreshing")
+    reload_id = "first_" + uuid.uuid4().hex
+    access = library_access.get_access()
+    if prefetch and access.available:
+        filter_cache.start(reload_id, query or _filter_query(), access)
+    try:
+        home.setProperty("MFG.ReloadID", reload_id)
+        from lib import window_handler
+        w = window_handler.FilterWindow(xml_file, ADDON_PATH, 'Default', '1080i')
+        w.doModal()
+        w.cleanup()
+    finally:
+        if prefetch and access.available:
+            filter_cache.discard(reload_id)
 
-    # 3. Set Font Properties
+
+def _wall_total_count():
+    try:
+        return wall.total_count(library_access.get_access())
+    except Exception as e:
+        log(f"Error getting total count: {e}")
+        return 0
+
+
+def launch_t9():
+    log("Launching poster wall window")
+    access = library_access.get_access()
+    if access.available and _wall_total_count() == 0:
+        log("Library empty, showing empty state")
+        _open_wall_window('Custom_1111_EmptyState.xml', prefetch=False)
+        return
+
+    skin_name = get_skin_name()
     xml_file = 'Custom_5111_MovieFilter.xml'
 
     if skin_name == "horizon":
@@ -660,7 +693,7 @@ def launch_t9():
         base_dir = os.path.join(ADDON_PATH, 'resources', 'skins', 'Default', '1080i')
         horizon_xml = 'Custom_5111_MovieFilter_Horizon.xml'
         horizon_xml_path = os.path.join(base_dir, horizon_xml)
-        
+
         if not os.path.exists(horizon_xml_path):
             log("Generating Horizon specific XML...")
             src_xml_path = os.path.join(base_dir, xml_file)
@@ -671,31 +704,153 @@ def launch_t9():
                 content = content.replace('font10', 'font_tiny')
                 content = content.replace('font12', 'font_mini')
                 content = content.replace('font13', 'font_small')
-                
+
                 with open(horizon_xml_path, 'w', encoding='utf-8') as f:
                     f.write(content)
                 log(f"Generated {horizon_xml}")
             except Exception as e:
                 log(f"Error generating Horizon XML: {e}")
-        
+
         if os.path.exists(horizon_xml_path):
             xml_file = horizon_xml
 
+    _open_wall_window(xml_file)
+
+
+def launch_all_movie():
+    """打开「全部影片」海报墙（5112）。"""
+    log("Launching all movie window")
+    xbmc.executebuiltin("Skin.SetString(MFG.State,)")
+    _open_wall_window('Custom_5112_AllMovie.xml')
+
+
+def launch_search_movie():
+    """打开「搜索」海报墙（5113），T9 输入直接过滤海报墙。"""
+    log("Launching search movie window")
     home = xbmcgui.Window(10000)
-    home.clearProperty("MFG.T9Input")
-    home.clearProperty("MFG.IsRefreshing")
-    reload_id = "first_" + uuid.uuid4().hex
-    access = library_access.get_access()
-    if access.available:
-        filter_cache.start(reload_id, _filter_query(), access)
+    home.setProperty("MFG.SearchMode", "true")
+    xbmc.executebuiltin("Skin.SetString(MFG.State,)")
     try:
-        home.setProperty("MFG.ReloadID", reload_id)
-        from lib import window_handler
-        w = window_handler.FilterWindow(xml_file, ADDON_PATH, 'Default', '1080i')
-        w.doModal()
-        w.cleanup()
+        _open_wall_window('Custom_5113_SearchMovie.xml', prefetch=False)
     finally:
-        filter_cache.discard(reload_id)
+        home.clearProperty("MFG.SearchMode")
+
+
+def launch_mediatype_view(mediatype="movie"):
+    """按媒体类型打开海报墙（5114）。"""
+    title_map = {"movie": "电影", "set": "系列合集", "tvshow": "电视剧",
+                 "concert": "演唱会", "documentary": "纪录片"}
+    api_map = {"movie": "电影", "set": "系列电影", "tvshow": "剧集",
+               "concert": "演唱会", "documentary": "纪录片"}
+    id_map = {"movie": 6002, "set": 6003, "tvshow": 6004, "concert": 6005,
+              "documentary": 6006}
+    home = xbmcgui.Window(10000)
+    home.setProperty("MFG.PageTitle", title_map.get(mediatype, "全部影片"))
+    state = json.dumps({"filter.mediatype": {
+        "id": id_map.get(mediatype, 6001),
+        "value": api_map.get(mediatype, ""),
+    }})
+    xbmc.executebuiltin(
+        'Skin.SetString(MFG.State,' + base64.b64encode(state.encode('utf-8')).decode('utf-8') + ')')
+    query = {"filters": {"filter.mediatype": api_map.get(mediatype, "")},
+             "limit": int(get_setting('filter_limit') or 300)}
+    _open_wall_window('Custom_5114_Movie.xml', query=query)
+
+
+def _emit_wall_items(items):
+    count = wall.emit(HANDLE, items)
+    log(f"Wall content emitted: {count} items")
+    return count
+
+
+def get_total_count():
+    total = _wall_total_count()
+    xbmcgui.Window(10000).setProperty("MFG.TotalCount", str(total))
+    log(f"Wall total count: {total}")
+
+
+def get_continue_watching(limit=20):
+    access = library_access.get_access()
+    items = wall.continue_watching(access, limit)
+    _emit_wall_items(items)
+    xbmcgui.Window(10000).setProperty(
+        "MFG.HasContinueWatching", "true" if items else "false")
+
+
+def get_recently_added(kind, limit=10):
+    access = library_access.get_access()
+    items = wall.recently_added(access, kind, limit)
+    _emit_wall_items(items)
+    prop = {
+        None: "MFG.HasRecent",
+        'movie': "MFG.HasRecentMovies",
+        'tvshow': "MFG.HasRecentTVShows",
+        'concert': "MFG.HasRecentConcerts",
+        'documentary': "MFG.HasRecentDocs",
+        'set': "MFG.HasRecentSets",
+    }.get(kind, "MFG.HasRecent")
+    xbmcgui.Window(10000).setProperty(prop, "true" if items else "false")
+
+
+def delete_movie(movie_id, media_type):
+    """从片库删除影片/剧集/系列（右键菜单）。"""
+    if not movie_id:
+        return
+    name_map = {"movie": "电影", "tvshow": "剧集", "set": "系列"}
+    method_map = {
+        "movie": ("VideoLibrary.RemoveMovie", "movieid"),
+        "tvshow": ("VideoLibrary.RemoveTVShow", "tvshowid"),
+        "set": ("VideoLibrary.RemoveMovieSet", "setid"),
+    }
+    if media_type not in method_map:
+        return
+    method, id_key = method_map[media_type]
+    name = name_map.get(media_type, "影片")
+    addon = get_addon()
+    if not xbmcgui.Dialog().yesno(addon.getLocalizedString(32165) + name,
+                                  addon.getLocalizedString(32166) % name):
+        return
+    try:
+        response = json.loads(xbmc.executeJSONRPC(json.dumps({
+            "jsonrpc": "2.0", "method": method,
+            "params": {id_key: int(movie_id)}, "id": 1})))
+        if "error" in response:
+            notification(addon.getLocalizedString(32168) +
+                         str(response["error"].get("message", "")), sound=True)
+            return
+        notification(addon.getLocalizedString(32167))
+        xbmcgui.Window(10000).setProperty("MFG.ReloadID", "del_" + str(time.time()))
+    except Exception as e:
+        log(f"Delete movie failed: {e}")
+        notification(addon.getLocalizedString(32168) + str(e), sound=True)
+
+
+def clear_artwork(movie_id, media_type):
+    """清除海报/艺术图缓存后刷新。"""
+    if not movie_id:
+        return
+    rpc_map = {
+        "movie": ("VideoLibrary.SetMovieDetails", "movieid"),
+        "tvshow": ("VideoLibrary.SetTVShowDetails", "tvshowid"),
+        "set": ("VideoLibrary.SetMovieSetDetails", "setid"),
+    }
+    method, id_key = rpc_map.get(media_type, rpc_map["movie"])
+    try:
+        payload = {"jsonrpc": "2.0", "method": method,
+                   "params": {id_key: int(movie_id),
+                              "art": {"poster": None, "fanart": None, "banner": None,
+                                      "thumb": None, "clearlogo": None, "clearart": None,
+                                      "discart": None, "landscape": None}},
+                   "id": 1}
+        response = json.loads(xbmc.executeJSONRPC(json.dumps(payload)))
+        if "error" in response:
+            notification("清除失败", sound=True)
+            return
+        notification("已清除海报缓存")
+        xbmcgui.Window(10000).setProperty("MFG.ReloadID", "art_" + str(time.time()))
+    except Exception as e:
+        log(f"Clear artwork failed: {e}")
+        notification("清除失败", sound=True)
 
 
 def _filter_query(t9_input=""):
@@ -1037,9 +1192,72 @@ def router(paramstring):
         launch_t9()
         return
 
+    # 右键菜单/皮肤可能直接把条目路径传入，按当前条目清除艺术图缓存
+    if paramstring.startswith("videodb://") or paramstring.startswith("plugin://"):
+        item_id = xbmc.getInfoLabel("ListItem.DBID")
+        item_type = xbmc.getInfoLabel("ListItem.DBType")
+        if item_id and item_type:
+            clear_artwork(item_id, item_type)
+        return
+
     # 解析路径，例如 plugin://..../?mode=play&movieid=1
     params = dict(urllib.parse.parse_qsl(paramstring.lstrip('?')))
     mode = params.get("mode")
+
+    # ---- 海报墙（移植自 CEBOX 定制分支）----
+    if mode == "launch_all_movie":
+        launch_all_movie()
+        return
+
+    if mode == "launch_search_movie":
+        launch_search_movie()
+        return
+
+    if mode == "launch_mediatype_view":
+        launch_mediatype_view(params.get("mediatype", "movie"))
+        return
+
+    if mode == "get_total_count":
+        get_total_count()
+        return
+
+    if mode == "get_continue_watching":
+        get_continue_watching(int(params.get("limit", 20)))
+        return
+
+    if mode == "get_recently_added":
+        get_recently_added(None, int(params.get("limit", 20)))
+        return
+
+    if mode == "get_recently_added_movies":
+        get_recently_added('movie', int(params.get("limit", 10)))
+        return
+
+    if mode == "get_recently_added_tvshows":
+        get_recently_added('tvshow', int(params.get("limit", 10)))
+        return
+
+    if mode == "get_recently_added_concerts":
+        get_recently_added('concert', int(params.get("limit", 10)))
+        return
+
+    if mode == "get_recently_added_documentaries":
+        get_recently_added('documentary', int(params.get("limit", 10)))
+        return
+
+    if mode == "get_recently_added_sets":
+        get_recently_added('set', int(params.get("limit", 10)))
+        return
+
+    if mode == "delete_movie":
+        delete_movie(params.get("id"), params.get("type", "movie"))
+        return
+
+    if mode == "clear_artwork":
+        clear_artwork(params.get("id") or xbmc.getInfoLabel("ListItem.DBID"),
+                      params.get("type") or xbmc.getInfoLabel("ListItem.DBType") or "movie")
+        return
+
     
     if mode == "select_playback_speed":
         select_playback_speed()

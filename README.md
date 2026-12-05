@@ -7,6 +7,9 @@
 > 此前从 CEBOX 导出的本地定制版 2.1.4 完整保留在 `fork-2.1.4` 分支，
 > 分支说明与同步方式见 [docs/UPSTREAM_SYNC.md](docs/UPSTREAM_SYNC.md)。
 >
+> **2.2.0 起已移植 CEBOX 定制版的海报墙功能**（见下方「海报墙界面」），
+> 上游的播放增强（字幕/音轨/倍速选择器、片头片尾跳过、VS10/重启接口）全部保留。
+>
 > **安装本仓库构建的版本**
 > - 下载 Release 中的 `plugin.video.filteredmovies-<version>.zip`，Kodi「插件 → 从 zip 文件安装」
 > - 或把 `https://raw.githubusercontent.com/caiwx86/plugin.video.filteredmovies/gh-pages/` 添加为 Kodi 文件源
@@ -21,6 +24,44 @@
 <img src="resources/filter.jpg" width="100%" />
 
 这是一个为 Kodi 设计的高级电影剧集筛选和增强工具插件。
+
+## 海报墙界面（CEBOX 定制版移植）
+
+从 2.2.0 起提供多页面海报墙，入口仍是 `RunScript(plugin.video.filteredmovies, ?mode=launch_t9)`：
+
+| 页面 | 说明 |
+|---|---|
+| 5111 海报墙首页 | 类型卡片导航 + 继续观看 + 最近加入的电影/剧集/演唱会/纪录片/系列 |
+| 5112 全部影片 | 完整筛选条 + 海报墙 |
+| 5113 搜索 | 屏幕 A–Z 键盘 + T9 数字输入直接过滤 |
+| 5114 媒体类型页 | 电影 / 系列合集 / 电视剧 / 演唱会 / 纪录片 |
+| 1111 空库引导 | 片库为空时的提示页 |
+
+新增接口（可用于皮肤/遥控按键）：
+
+```xml
+RunScript(plugin.video.filteredmovies, ?mode=launch_all_movie)
+RunScript(plugin.video.filteredmovies, ?mode=launch_search_movie)
+RunScript(plugin.video.filteredmovies, ?mode=launch_mediatype_view&mediatype=movie)   <!-- movie/set/tvshow/concert/documentary -->
+RunScript(plugin.video.filteredmovies, ?mode=get_continue_watching&limit=20)
+RunScript(plugin.video.filteredmovies, ?mode=get_recently_added_movies&limit=10)
+RunScript(plugin.video.filteredmovies, ?mode=get_recently_added_sets&limit=10)
+RunScript(plugin.video.filteredmovies, ?mode=get_total_count)
+RunScript(plugin.video.filteredmovies, ?mode=clear_artwork)
+```
+
+- 海报条目右键：**删除影片**（电影/剧集/合集，联级删除数据库记录）、**清除海报缓存**
+- 数据接口基于上游的 `library_access`，SQLite 直连与 JSON-RPC 两种片库访问方式都可用
+- 新增设置项「搜索索引字段」（originaltitle / sorttitle）
+- 新增繁體中文语言包
+
+**已知限制**
+
+- 海报墙窗口沿用 CEBOX 定制版的皮肤字体（`font10/12/13/16/20/25_narrow/60`）与皮肤 include
+  （`DefaultBackground`、`ColoredBackgroundImages`、`FullScreenDimensions`）。
+  Arctic Fuse 3 等具备这些字体的皮肤可直接使用；缺少字体的皮肤会回落到默认字体。
+- 未移植：Windows 平台透明遮罩修复、fork 的纯 SQLite 直读层（改用了上游的 SQLite/JSON-RPC 双后端）。
+- 筛选项可用性目前默认全部显示（fork 会按片库内容隐藏空筛选项）。
 
 ## 功能介绍
 

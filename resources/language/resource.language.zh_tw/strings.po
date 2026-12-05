@@ -1,0 +1,455 @@
+# Kodi Media Center language file
+# Addon Name: Filtered Movies
+# Addon id: plugin.video.filteredmovies
+msgid ""
+msgstr ""
+"Project-Id-Version: plugin.video.filteredmovies\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: caiwx86\n"
+"Language-Team: Chinese (China)\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgctxt "#32001"
+msgid "General"
+msgstr "通用"
+
+msgctxt "#32002"
+msgid "Digit key input mode"
+msgstr "數字鍵輸入模式"
+
+msgctxt "#32003"
+msgid "In pure digit mode, keys input digits directly; in digit+letter mode, keys open a character selector with cycling selection."
+msgstr "純數字模式下按鍵直接輸入數字；數字+字母模式下按鍵彈出字元選擇器，連續按鍵循環或按方向鍵選擇。"
+
+msgctxt "#32004"
+msgid "Digit + Letter"
+msgstr "數字+字母"
+
+msgctxt "#32005"
+msgid "Pure Digit"
+msgstr "純數字"
+
+msgctxt "#32006"
+msgid "UI Style"
+msgstr "介面風格"
+
+msgctxt "#32007"
+msgid "Automatically choose rounded or square based on skin, or set manually."
+msgstr "自動根據外觀選擇圓角或方角，也可手動指定。"
+
+msgctxt "#32008"
+msgid "Auto"
+msgstr "自動"
+
+msgctxt "#32009"
+msgid "Rounded"
+msgstr "圓角"
+
+msgctxt "#32010"
+msgid "Square"
+msgstr "方角"
+
+msgctxt "#32011"
+msgid "Set Global Background"
+msgstr "設定全域背景"
+
+msgctxt "#32012"
+msgid "Filter result limit"
+msgstr "篩選結果最大數量"
+
+msgctxt "#32013"
+msgid "Maximum number of items returned when browsing with filters."
+msgstr "使用篩選瀏覽時返回的最大項目數。"
+
+msgctxt "#32014"
+msgid "Search result limit"
+msgstr "搜尋結果最大數量"
+
+msgctxt "#32015"
+msgid "Maximum number of items returned when searching."
+msgstr "搜尋時返回的最大項目數。"
+
+msgctxt "#32016"
+msgid "Enable movie set search"
+msgstr "啟用系列電影搜尋"
+
+msgctxt "#32017"
+msgid "When enabled, movie sets can be searched by T9/initials. After toggling this option, enter 000000 (six zeros) in T9 input to manually rebuild or clean up the index."
+msgstr "啟用後可透過T9/首字母搜尋系列電影，但是搜尋索引會加入到系列電影介紹裡，在某些外觀上可能不太美觀。切換開關後需要在T9輸入000000（六個0）以手動清理或建立一次索引。"
+
+msgctxt "#32022"
+msgid "Auto write search index"
+msgstr "自動寫入搜尋索引"
+
+msgctxt "#32023"
+msgid "When enabled, the plugin will automatically write T9 search index data to the original titles of movies and TV shows."
+msgstr "啟用後，插件會自動將 T9 搜尋索引資料寫入電影和劇集的原始標題。"
+
+msgctxt "#32024"
+msgid "Autofill/fix playlist for current episode or folder"
+msgstr "播放時自動補全或修正目前播放劇集/資料夾內影片的播放清單"
+
+msgctxt "#32025"
+msgid "When enabled, starting an episode will automatically correct out-of-order items in the current playlist. Up to 10 episodes before and 10 after the current episode are corrected."
+msgstr "啟用後，開始播放劇集時會自動修正播放清單的亂序問題；最多修正目前播放集的前 10 集、後 10 集。"
+
+msgctxt "#32026"
+msgid "Media selector position"
+msgstr "字幕/音軌選擇器彈出位置"
+
+msgctxt "#32027"
+msgid "Set the screen position where the subtitle/audio selector appears"
+msgstr "設定字幕和音軌選擇器彈出的螢幕位置"
+
+msgctxt "#32028"
+msgid "Bottom right"
+msgstr "右下角"
+
+msgctxt "#32029"
+msgid "Bottom left"
+msgstr "左下角"
+
+msgctxt "#32030"
+msgid "Top right"
+msgstr "右上角"
+
+msgctxt "#32031"
+msgid "Top left"
+msgstr "左上角"
+
+msgctxt "#32032"
+msgid "Center"
+msgstr "置中"
+
+msgctxt "#32033"
+msgid "Media selector background opacity"
+msgstr "字幕/音軌選擇器背景不透明度"
+
+msgctxt "#32034"
+msgid "Adjust subtitle/audio selector background opacity (0-100)."
+msgstr "調整字幕/音軌選擇器背景不透明度（0-100）。"
+
+msgctxt "#32035"
+msgid "Auto-load external subtitles for ISO files"
+msgstr "自動載入 ISO 外掛字幕"
+
+msgctxt "#32036"
+msgid "When enabled, automatically load matching external subtitles from the ISO file's folder when playback starts. Changes take effect the next time playback starts."
+msgstr "啟用後，播放 ISO 影片時會自動載入同目錄下與 ISO 檔名相符的外掛字幕。變更會在下次開始播放時生效。"
+
+msgctxt "#32037"
+msgid "Video library access"
+msgstr "片庫存取方式"
+
+msgctxt "#32038"
+msgid "Choose Kodi JSON-RPC or direct access to the SQLite video database."
+msgstr "選擇透過 Kodi JSON-RPC 或直接讀寫 SQLite 影片資料庫。"
+
+msgctxt "#32039"
+msgid "JSON-RPC"
+msgstr "JSON-RPC"
+
+msgctxt "#32040"
+msgid "Direct SQLite"
+msgstr "SQLite 直連"
+
+msgctxt "#32043"
+msgid "Direct SQLite does not support the database type configured by Kodi. Select JSON-RPC in the add-on settings."
+msgstr "進階設定中的影片資料庫類型不支援 SQLite 直連，請在插件設定中選擇 JSON-RPC。"
+
+msgctxt "#32044"
+msgid "Unable to locate the SQLite video database. Check the video database configuration in Kodi advancedsettings.xml."
+msgstr "找不到 SQLite 影片資料庫，請檢查 Kodi 進階設定中的影片資料庫設定。"
+
+msgctxt "#32045"
+msgid "Unable to access the SQLite video database. Check the Kodi database version and file access."
+msgstr "無法存取 SQLite 影片資料庫，請檢查資料庫版本與檔案讀寫權限。"
+
+msgctxt "#32100"
+msgid "Date added"
+msgstr "最新加入"
+
+msgctxt "#32101"
+msgid "lastplayed"
+msgstr "最近觀看"
+
+msgctxt "#32102"
+msgid "Random"
+msgstr "隨機"
+
+msgctxt "#32103"
+msgid "Latest"
+msgstr "最新上線"
+
+msgctxt "#32104"
+msgid "Rating"
+msgstr "影片評分"
+
+msgctxt "#32110"
+msgid "Movie"
+msgstr "電影"
+
+msgctxt "#32111"
+msgid "Movie set"
+msgstr "系列電影"
+
+msgctxt "#32112"
+msgid "Tv Show"
+msgstr "劇集"
+
+msgctxt "#32113"
+msgid "Concert"
+msgstr "演唱會"
+
+msgctxt "#32114"
+msgid "Documentary"
+msgstr "紀錄片"
+
+msgctxt "#32115"
+msgid "All"
+msgstr "全部"
+
+msgctxt "#32120"
+msgid "This year"
+msgstr "今年"
+
+msgctxt "#32121"
+msgid "2020s"
+msgstr "2020年代"
+
+msgctxt "#32122"
+msgid "2010s"
+msgstr "2010年代"
+
+msgctxt "#32123"
+msgid "2000s"
+msgstr "2000年代"
+
+msgctxt "#32124"
+msgid "1990s"
+msgstr "90年代"
+
+msgctxt "#32125"
+msgid "1980s"
+msgstr "80年代"
+
+msgctxt "#32126"
+msgid "1970s"
+msgstr "70年代"
+
+msgctxt "#32127"
+msgid "1960s"
+msgstr "60年代"
+
+msgctxt "#32128"
+msgid "Older"
+msgstr "更早"
+
+msgctxt "#32129"
+msgid "Other"
+msgstr "其他"
+
+msgctxt "#32130"
+msgid "Your poster wall is empty. Please go to the \"Add Matching Directory\" section, add a media matching directory, and you will be able to browse it in the library."
+msgstr "你的海報牆內容為空。請進入「新增符合目錄」區，新增媒體比對目錄，就能在資料庫中瀏覽了。"
+
+msgctxt "#32131"
+msgid "Match Management"
+msgstr "进入匹配管理"
+
+msgctxt "#32132"
+msgid "Genre"
+msgstr "類型"
+
+msgctxt "#32133"
+msgid "Action"
+msgstr "動作"
+
+msgctxt "#32134"
+msgid "Comedy"
+msgstr "喜劇"
+
+msgctxt "#32135"
+msgid "Romance"
+msgstr "愛情"
+
+msgctxt "#32136"
+msgid "Sci-Fi"
+msgstr "科幻"
+
+msgctxt "#32137"
+msgid "Crime"
+msgstr "犯罪"
+
+msgctxt "#32138"
+msgid "Adventure"
+msgstr "冒險"
+
+msgctxt "#32139"
+msgid "Horror"
+msgstr "恐怖"
+
+msgctxt "#32140"
+msgid "Animation"
+msgstr "動畫"
+
+msgctxt "#32141"
+msgid "War"
+msgstr "戰爭"
+
+msgctxt "#32142"
+msgid "Mystery"
+msgstr "懸疑"
+
+msgctxt "#32143"
+msgid "History"
+msgstr "歷史"
+
+msgctxt "#32144"
+msgid "Music"
+msgstr "音樂"
+
+msgctxt "#32145"
+msgid "Drama"
+msgstr "劇情"
+
+msgctxt "#32146"
+msgid "Other"
+msgstr "其他"
+
+msgctxt "#32147"
+msgid "Search"
+msgstr "搜尋"
+
+msgctxt "#32148"
+msgid "Genre Filter"
+msgstr "類型篩選"
+
+msgctxt "#32149"
+msgid "Match Management"
+msgstr "匹配管理"
+
+msgctxt "#32150"
+msgid "Settings"
+msgstr "設定"
+
+msgctxt "#32151"
+msgid "Continue Watching"
+msgstr "繼續觀看"
+
+msgctxt "#32152"
+msgid "All Videos"
+msgstr "全部影片"
+
+msgctxt "#32153"
+msgid "Movies"
+msgstr "電影"
+
+msgctxt "#32154"
+msgid "Collections"
+msgstr "系列合集"
+
+msgctxt "#32155"
+msgid "TV Shows"
+msgstr "電視劇"
+
+msgctxt "#32156"
+msgid "Concerts"
+msgstr "演唱會"
+
+msgctxt "#32157"
+msgid "Documentaries"
+msgstr "紀錄片"
+
+msgctxt "#32158"
+msgid "Recently Added Movies"
+msgstr "最近加入的電影"
+
+msgctxt "#32159"
+msgid "Recently Added TV Shows"
+msgstr "最近加入的電視劇"
+
+msgctxt "#32160"
+msgid "Recently Added Concerts"
+msgstr "最近加入的演唱會"
+
+msgctxt "#32161"
+msgid "Recently Added Documentaries"
+msgstr "最近加入的紀錄片"
+
+msgctxt "#32162"
+msgid "Recently Added Collections"
+msgstr "最近加入的系列電影"
+
+msgctxt "#32163"
+msgid "Rating"
+msgstr "評分"
+
+msgctxt "#32164"
+msgid "Below 6"
+msgstr "6分以下"
+
+msgctxt "#32165"
+msgid "Delete"
+msgstr "刪除"
+
+msgctxt "#32166"
+msgid "Are you sure you want to delete「%s」? This will delete all related entries in the database."
+msgstr "確定要刪除「%s」嗎？將連帶刪除資料庫中的所有相關內容。"
+
+msgctxt "#32167"
+msgid "Deleted"
+msgstr "已刪除"
+
+msgctxt "#32168"
+msgid "Delete failed:"
+msgstr "刪除失敗: "
+
+msgctxt "#32169"
+msgid "Unlimited"
+msgstr "無限制"
+
+msgctxt "#32170"
+msgid "48"
+msgstr "48"
+
+msgctxt "#32171"
+msgid "96"
+msgstr "96"
+
+msgctxt "#32172"
+msgid "144"
+msgstr "144"
+
+msgctxt "#32173"
+msgid "300"
+msgstr "300"
+
+msgctxt "#32174"
+msgid "600"
+msgstr "600"
+
+msgctxt "#32175"
+msgid "1200"
+msgstr "1200"
+
+msgctxt "#32180"
+msgid "Search index field"
+msgstr "搜尋索引欄位"
+
+msgctxt "#32181"
+msgid "Which database field to store and match the T9 search index. originaltitle is the default; sorttitle can be used as an alternative if originaltitle is needed for other purposes."
+msgstr "用於儲存和比對T9搜尋索引的資料庫欄位。預設使用originaltitle；如果originaltitle需要用於其他用途，可改用sorttitle。"
+
+msgctxt "#32182"
+msgid "originaltitle"
+msgstr "originaltitle（原始標題）"
+
+msgctxt "#32183"
+msgid "sorttitle"
+msgstr "sorttitle（排序標題）"
