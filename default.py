@@ -893,8 +893,22 @@ def _emit_wall_items(items):
 
 
 def get_total_count():
-    total = _wall_total_count()
-    xbmcgui.Window(10000).setProperty("MFG.TotalCount", str(total))
+    home = xbmcgui.Window(10000)
+    library_tag = home.getProperty("MFG.LibraryTag")
+    if library_tag:
+        # Emby 媒体库视图：显示该库的条目数
+        try:
+            access = library_access.get_access()
+            items = library.get_items(access, filters={"filter.library": library_tag},
+                                      limit=5000)
+            total = len(items)
+        except Exception as error:
+            log(f"Emby library count failed: {error}")
+            total = 0
+    else:
+        total = _wall_total_count()
+    log(f"Wall total count: {total}")
+    home.setProperty("MFG.TotalCount", str(total))
     log(f"Wall total count: {total}")
 
 
