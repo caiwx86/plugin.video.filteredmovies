@@ -93,6 +93,10 @@ _TEXT_OPERATORS = {
     'startswith': ('LIKE', '{}%'),
     'is': ('LIKE', '{}'),
     'isnot': ('NOT LIKE', '{}'),
+    'after': ('>', '{}'),
+    'before': ('<', '{}'),
+    'greaterthan': ('>', '{}'),
+    'lessthan': ('<', '{}'),
 }
 _URL_ESCAPE = re.compile(r'%[0-9A-Fa-f]{2}')
 _URL_SCHEME = re.compile(r'^[a-z][a-z0-9+.-]*://', re.IGNORECASE)
@@ -111,6 +115,20 @@ def _filter_sql(rule, media):
             return '(' + operator.join(conditions) + ')', values
 
     field, operator, value = rule['field'], rule['operator'], rule['value']
+    if field == 'videoresolution':
+        try:
+            minimum = int(float(value))
+        except (TypeError, ValueError):
+            return '1 = 0', []
+        if media == 'movie':
+            return ('EXISTS (SELECT 1 FROM streamdetails sd WHERE sd.idFile = v.idFile '
+                    'AND sd.iStreamType = 0 AND sd.iVideoHeight >= ?)'), [minimum]
+        if media == 'tvshow':
+            return ('EXISTS (SELECT 1 FROM streamdetails sd JOIN episode e '
+                    'ON e.idFile = sd.idFile WHERE e.idShow = v.idShow '
+                    'AND sd.iStreamType = 0 AND sd.iVideoHeight >= ?)'), [minimum]
+        return '1 = 0', []
+
     if field == 'inprogress' and media == 'episode' and operator == 'true':
         return 'v.idFile IN (SELECT idFile FROM bookmark WHERE type = 1)', []
     if field in ('genre', 'country', 'tag'):

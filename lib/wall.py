@@ -156,6 +156,11 @@ def continue_watching(access, limit=20):
 def emit(handle, items):
     """把墙面条目写入 Kodi 目录（供 plugin:// 内容控件读取）。"""
     import xbmcplugin
+    try:
+        from . import emby
+        emby.enrich_play_urls(items)
+    except Exception:
+        pass
     list_items = []
     for m in items:
         li, url, is_folder = library.create_list_item(m)

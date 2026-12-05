@@ -15,11 +15,13 @@ from lib.common import ADDON_PATH, ADDON_DATA_PATH, get_addon, get_setting, get_
 from lib import filter_cache, library_access
 from lib import video_library as library
 from lib import wall
+from lib import emby
 from lib.playlist_library import get_autoplay_next_values, set_autoplay_next_values
 
 if not os.path.exists(ADDON_DATA_PATH):
     os.makedirs(ADDON_DATA_PATH)
 SKIP_DATA_FILE = os.path.join(ADDON_DATA_PATH, 'skip_intro_data.json')
+PAGER_SIZE = 300
 try:
     HANDLE = int(sys.argv[1])
 except (IndexError, ValueError):
@@ -747,6 +749,18 @@ def launch_t9():
         _open_wall_window('Custom_1111_EmptyState.xml', prefetch=False)
         return
 
+    home = xbmcgui.Window(10000)
+    home.clearProperty("MFG.LibraryTag")
+    home.setProperty("MFG.PageTitle", "全部影片")
+    try:
+        home.setProperty("MFG.HasEmbyLibraries", "true" if emby.available() else "false")
+        pending = emby.sync_pending()
+        home.setProperty("MFG.EmbySyncText",
+                         ('同步中 %d' % pending) if pending else "")
+    except Exception as error:
+        log(f"Emby detection failed: {error}")
+        home.setProperty("MFG.HasEmbyLibraries", "false")
+
     skin_name = get_skin_name()
     xml_file = 'Custom_5111_MovieFilter.xml'
 
@@ -783,7 +797,9 @@ def launch_t9():
 def launch_all_movie():
     """打开「全部影片」海报墙（5112）。"""
     log("Launching all movie window")
-    xbmc.executebuiltin("Skin.SetString(MFG.State,)")
+    home = xbmcgui.Window(10000)
+    home.clearProperty("MFG.LibraryTag")
+    home.setProperty("MFG.PageTitle", "全部影片")
     _open_wall_window('Custom_5112_AllMovie.xml')
 
 
@@ -791,6 +807,7 @@ def launch_search_movie():
     """打开「搜索」海报墙（5113），T9 输入直接过滤海报墙。"""
     log("Launching search movie window")
     home = xbmcgui.Window(10000)
+    home.clearProperty("MFG.LibraryTag")
     home.setProperty("MFG.SearchMode", "true")
     xbmc.executebuiltin("Skin.SetString(MFG.State,)")
     try:
@@ -808,6 +825,7 @@ def launch_mediatype_view(mediatype="movie"):
     id_map = {"movie": 6002, "set": 6003, "tvshow": 6004, "concert": 6005,
               "documentary": 6006}
     home = xbmcgui.Window(10000)
+    home.clearProperty("MFG.LibraryTag")
     home.setProperty("MFG.PageTitle", title_map.get(mediatype, "全部影片"))
     state = json.dumps({"filter.mediatype": {
         "id": id_map.get(mediatype, 6001),
@@ -820,6 +838,228 @@ def launch_mediatype_view(mediatype="movie"):
     _open_wall_window('Custom_5114_Movie.xml', query=query)
 
 
+def get_emby_libraries():
+    """输出 Emby 媒体库列表（服务器不可用时给出占位提示）。"""
+    home = xbmcgui.Window(10000)
+    try:
+        libraries = emby.get_libraries()
+    except Exception as error:
+        log(f"Emby libraries failed: {error}")
+        libraries = []
+    home.setProperty("MFG.HasEmbyLibraries", "true" if libraries else "false")
+
+    if not libraries:
+        addon = get_addon()
+        placeholder = xbmcgui.ListItem(label=addon.getLocalizedString(32185))
+        placeholder.setArt({'thumb': 'special://skin/extras/icons/addons.png'})
+        xbmcplugin.addDirectoryItem(
+            HANDLE, 'plugin://plugin.video.filteredmovies/?mode=noop',
+            placeholder, isFolder=True)
+        xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=True)
+        return
+
+    for library in libraries:
+        count = library.get('count') or 0
+        label = library['name']
+        if count:
+            label = '%s  ·  %d' % (label, count)
+        item = xbmcgui.ListItem(label=label)
+        art = {'thumb': library['image'], 'fanart': library['image']}
+        if library['image']:
+            art['poster'] = library['image']
+        item.setArt(art)
+        item.setProperty('IsPlayable', 'false')
+        item.setProperty('MFG.LibraryTag', library['tag'])
+        item.setProperty('MFG.LibraryTitle', library['name'])
+        tags = library.get('tags') or [library['tag']]
+        url = ('plugin://plugin.video.filteredmovies/?mode=launch_emby_library'
+               '&tags=%s&title=%s' % (urllib.parse.quote(json.dumps(tags)),
+                                      urllib.parse.quote(library['name'])))
+        xbmcplugin.addDirectoryItem(HANDLE, url, item, isFolder=True)
+    xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=True)
+
+
+def get_emby_resume(limit=24):
+    """输出 Emby 继续观看列表（可直接播放）。"""
+    try:
+        items = emby.get_resume(int(limit))
+    except Exception as error:
+        log(f"Emby resume failed: {error}")
+        items = []
+
+    if not items:
+        addon = get_addon()
+        placeholder = xbmcgui.ListItem(label=addon.getLocalizedString(32185))
+        placeholder.setArt({'thumb': 'special://skin/extras/icons/video.png'})
+        xbmcplugin.addDirectoryItem(
+            HANDLE, 'plugin://plugin.video.filteredmovies/?mode=noop',
+            placeholder, isFolder=True)
+        xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=True)
+        return
+
+    list_items = []
+    for item in items:
+        listing = xbmcgui.ListItem(label=item['label'])
+        art = {'thumb': item['image'], 'poster': item['image'],
+               'fanart': item['image']}
+        listing.setArt(art)
+        if item.get('percent'):
+            listing.setProperty('ResumePercent', str(item['percent']))
+        if item.get('kodi_id'):
+            listing.setProperty('MFG.KodiId', str(item['kodi_id']))
+        listing.setProperty('MFG.MediaType', item['type'])
+        play_url = emby.stream_url(item['emby_id'])
+        if play_url:
+            list_items.append((play_url, listing, False))
+        else:
+            url = 'plugin://plugin.video.filteredmovies/?mode=noop'
+            list_items.append((url, listing, True))
+    xbmcplugin.addDirectoryItems(HANDLE, list_items, len(list_items))
+    xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=True)
+
+
+def _video_db_path():
+    try:
+        sqlite = getattr(library_access.get_access(), 'sqlite', None)
+        if sqlite is not None:
+            return str(sqlite.path)
+    except Exception as error:
+        log(f"Video DB path failed: {error}")
+    return ''
+
+
+def _resolve_media_file(kodi_id, media_type):
+    path = _video_db_path()
+    if not path or not kodi_id:
+        return ''
+    try:
+        import sqlite3
+        connection = sqlite3.connect(path)
+        try:
+            if media_type in ("movie", "documentary", "set"):
+                query = ('SELECT f.strFilename FROM movie m '
+                         'JOIN files f ON f.idFile = m.idFile WHERE m.idMovie = ?')
+            elif media_type == "episode":
+                query = ('SELECT f.strFilename FROM episode e '
+                         'JOIN files f ON f.idFile = e.idFile WHERE e.idEpisode = ?')
+            else:
+                return ''
+            row = connection.execute(query, (int(kodi_id),)).fetchone()
+            return row[0] if row and row[0] else ''
+        finally:
+            connection.close()
+    except Exception as error:
+        log(f"Resolve media file failed: {error}")
+        return ""
+
+
+def _set_playcount(kodi_id, media_type, playcount):
+    methods = {"movie": "VideoLibrary.SetMovieDetails",
+               "documentary": "VideoLibrary.SetMovieDetails",
+               "episode": "VideoLibrary.SetEpisodeDetails",
+               "tvshow": "VideoLibrary.SetTVShowDetails"}
+    id_keys = {"movie": "movieid", "documentary": "movieid",
+               "episode": "episodeid", "tvshow": "tvshowid"}
+    method = methods.get(media_type)
+    id_key = id_keys.get(media_type)
+    if not method or not id_key or not kodi_id:
+        return
+    payload = {"jsonrpc": "2.0", "id": 1, "method": method,
+               "params": {id_key: int(kodi_id), "playcount": int(playcount)}}
+    xbmc.executeJSONRPC(json.dumps(payload))
+
+
+def play_library_item(media_type, kodi_id):
+    """使用 Kodi/Emby 插件默认播放逻辑播放片库条目；失败时回退 Emby 直连。"""
+    try:
+        item_id = int(kodi_id)
+    except (TypeError, ValueError):
+        return
+    if media_type in ("movie", "documentary"):
+        params = {"item": {"movieid": item_id}}
+    elif media_type == "episode":
+        params = {"item": {"episodeid": item_id}}
+    else:
+        return
+    log(f"play_library type={media_type} id={item_id}")
+    xbmc.executeJSONRPC(json.dumps({
+        "jsonrpc": "2.0", "id": 1, "method": "Player.Open", "params": params,
+    }))
+
+    def _fallback():
+        xbmc.sleep(4000)
+        try:
+            active = json.loads(xbmc.executeJSONRPC(
+                '{"jsonrpc":"2.0","id":1,"method":"Player.GetActivePlayers"}'))
+            if active.get("result"):
+                return
+        except Exception:
+            return
+        url = emby.stream_url_for_kodi(item_id, media_type)
+        if url:
+            log(f"play_library fallback to emby stream: {item_id}")
+            xbmc.Player().play(url)
+
+    import threading
+    threading.Thread(target=_fallback).start()
+
+
+def show_item_menu(kodi_id, media_type):
+    if not kodi_id or not media_type:
+        return
+    from lib import window_handler
+    options = [("播放", "play"), ("标记为已看", "watched"),
+               ("标记为未看", "unwatched"), ("删除", "delete")]
+    display = []
+    for label, action in options:
+        display.append({"label": label, "action": action, "is_active": False})
+    w = window_handler.DialogSelectWindow('Custom_1118_ItemMenu.xml', ADDON_PATH,
+                                          'Default', '1080i')
+    w.setItems(display)
+    w.doModal()
+    index = w.selected_index
+    del w
+    if index < 0 or index >= len(display):
+        return
+    action = display[index]["action"]
+    log(f"Item menu action={action} id={kodi_id} type={media_type}")
+    if action == "play":
+        play_library_item(media_type, kodi_id)
+    elif action == "watched":
+        _set_playcount(kodi_id, media_type, 1)
+        notification("已标记为已看")
+    elif action == "unwatched":
+        _set_playcount(kodi_id, media_type, 0)
+        notification("已标记为未看")
+    elif action == "delete":
+        xbmc.executebuiltin('RunScript(plugin.video.filteredmovies,?mode=delete_movie&id=%s&type=%s)'
+                            % (kodi_id, media_type))
+
+
+def launch_emby_library(tags, title):
+    """按 Emby 媒体库标签（一个或多个）过滤 Kodi 片库，打开海报墙。"""
+    tags = [tag for tag in tags if tag]
+    log(f"Launching Emby library: {title} (tags={tags})")
+    if not tags:
+        return
+    home = xbmcgui.Window(10000)
+    home.clearProperty("MFG.LibraryTag")
+    home.clearProperty("MFG.LibraryTags")
+    if len(tags) > 1:
+        home.setProperty("MFG.LibraryTags", json.dumps(tags))
+    else:
+        home.setProperty("MFG.LibraryTag", tags[0])
+    home.setProperty("MFG.PageTitle", title or tags[0])
+    query = {"filters": {"filter.libraries": tags} if len(tags) > 1
+             else {"filter.library": tags[0]},
+             "limit": _positive_limit('filter_limit', 300)}
+    try:
+        _open_wall_window('Custom_5112_AllMovie.xml', query=query)
+    finally:
+        home.clearProperty("MFG.LibraryTag")
+        home.clearProperty("MFG.LibraryTags")
+
+
 def _emit_wall_items(items):
     count = wall.emit(HANDLE, items)
     log(f"Wall content emitted: {count} items")
@@ -827,8 +1067,26 @@ def _emit_wall_items(items):
 
 
 def get_total_count():
-    total = _wall_total_count()
-    xbmcgui.Window(10000).setProperty("MFG.TotalCount", str(total))
+    home = xbmcgui.Window(10000)
+    library_tag = home.getProperty("MFG.LibraryTag")
+    library_tags = home.getProperty("MFG.LibraryTags")
+    if library_tag or library_tags:
+        # Emby 媒体库视图：显示该库的条目数
+        try:
+            access = library_access.get_access()
+            if library_tags:
+                filters = {"filter.libraries": json.loads(library_tags)}
+            else:
+                filters = {"filter.library": library_tag}
+            items = library.get_items(access, filters=filters, limit=5000)
+            total = len(items)
+        except Exception as error:
+            log(f"Emby library count failed: {error}")
+            total = 0
+    else:
+        total = _wall_total_count()
+    log(f"Wall total count: {total}")
+    home.setProperty("MFG.TotalCount", str(total))
     log(f"Wall total count: {total}")
 
 
@@ -942,15 +1200,42 @@ def _filter_query(t9_input=""):
                 val = obj['value']
                 if val:
                     filters[f"{group}.{val}"] = True
+        elif isinstance(item, list):
+            values = [obj.get('value') for obj in item
+                      if obj.get('value')]
+            if values:
+                filters[group] = values
         else:
             val = item['value']
             if val is not None:
                 filters[group] = val
 
+    if xbmcgui.Window(10000).getProperty("MFG.Chip.Unwatched") == "true":
+        filters["chip.unwatched"] = True
+    if xbmcgui.Window(10000).getProperty("MFG.Chip.Recent") == "true":
+        filters["chip.recent"] = True
+    if xbmcgui.Window(10000).getProperty("MFG.Chip.4k") == "true":
+        filters["chip.4k"] = True
+
+    library_tags = xbmcgui.Window(10000).getProperty("MFG.LibraryTags")
+    if library_tags:
+        try:
+            tags = json.loads(library_tags)
+            if tags:
+                filters["filter.libraries"] = tags
+        except Exception:
+            pass
+    else:
+        library_tag = xbmcgui.Window(10000).getProperty("MFG.LibraryTag")
+        if library_tag:
+            filters["filter.library"] = library_tag
+
     t9_value = t9_input.strip()
     if t9_value:
-        # T9 搜索只沿用影视范围和排序，纯数字查询限定在索引分段开头。
-        filters = {key: filters[key] for key in ("filter.mediatype", "filter.sort") if key in filters}
+        # T9 搜索只沿用影视范围、排序和 Emby 媒体库标签，纯数字查询限定在索引分段开头。
+        filters = {key: filters[key] for key in
+                   ("filter.mediatype", "filter.sort", "filter.library",
+                    "filter.libraries") if key in filters}
         filters["filter.t9"] = f"|{t9_value}" if t9_value.isdigit() else t9_value
         limit = _positive_limit('search_limit', 72)
     else:
@@ -958,30 +1243,74 @@ def _filter_query(t9_input=""):
     return {"filters": filters, "limit": limit}
 
 
-def filter_list(reload_param):
+def filter_list(reload_param, page_param=None):
     # 先清空，再填充新的，保证页面永远都是显示前两行
     if reload_param.startswith("clear_"):
         xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=False)
         return
 
+    try:
+        page = max(1, int(page_param or 1))
+    except (TypeError, ValueError):
+        page = 1
+
     home = xbmcgui.Window(10000)
     query = _filter_query(home.getProperty("MFG.T9Input"))
     access = library_access.get_access()
-    items = filter_cache.take(reload_param, query, access.cache_key)
-    if items is None:
-        items = library.get_items(access, **query)
+
+    if page > 1:
+        # 分页：只取当前页（多取 1 条判断是否还有下一页）
+        paged_query = dict(query)
+        paged_query["limit"] = page * PAGER_SIZE + 1
+        full_items = library.get_items(access, **paged_query)
+        has_more = len(full_items) > page * PAGER_SIZE
+        items = full_items[(page - 1) * PAGER_SIZE: page * PAGER_SIZE]
     else:
-        log(f"Used filter prefetch for {reload_param}: {len(items)} items")
+        full_items = filter_cache.take(reload_param, query, access.cache_key)
+        if full_items is None:
+            full_items = library.get_items(access, **query)
+        else:
+            log(f"Used filter prefetch for {reload_param}: {len(full_items)} items")
+        has_more = len(full_items) > PAGER_SIZE
+        items = full_items[:PAGER_SIZE]
     
+    if home.getProperty("MFG.SearchMode"):
+        home.setProperty("MFG.SearchCount", str(len(items)))
+
+    try:
+        emby.enrich_play_urls(items)
+    except Exception as error:
+        log(f"Emby play enrich failed: {error}")
+
+    if home.getProperty("MFG.LibraryTag") or home.getProperty("MFG.LibraryTags"):
+        # Emby 媒体库视图：海报取自 Emby 原图，数量显示为该库条目数
+        try:
+            emby.apply_emby_art(items)
+        except Exception as error:
+            log(f"Emby art apply failed: {error}")
+        home.setProperty("MFG.TotalCount", str(len(items)))
+
     list_items = []
     for m in items:
         li, url, is_folder = library.create_list_item(m)
         if li:
             list_items.append((url, li, is_folder))
-    
+
+    if has_more:
+        next_item = xbmcgui.ListItem(label="下一页")
+        next_item.setArt({'thumb': 'special://skin/extras/icons/arrow-right.png'})
+        next_url = ('plugin://plugin.video.filteredmovies/?mode=filter_list'
+                    '&reload=%s&page=%d' % (urllib.parse.quote(reload_param), page + 1))
+        list_items.append((next_url, next_item, True))
+
     xbmcplugin.addDirectoryItems(HANDLE, list_items, len(list_items))
-    # cacheToDisc=False 确保每次刷新都不保留之前的焦点位置，从而回到开头
-    xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=False)
+    if page > 1:
+        # updateListing=True 让 Kodi 把新一页追加到现有列表，而不是重建
+        xbmcplugin.endOfDirectory(HANDLE, succeeded=True, updateListing=True,
+                                  cacheToDisc=False)
+    else:
+        # cacheToDisc=False 确保每次刷新都不保留之前的焦点位置，从而回到开头
+        xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=False)
     
     if not reload_param.startswith("first_"):
         # 首次加载要的是快,不使用淡入效果
@@ -1297,6 +1626,56 @@ def router(paramstring):
         launch_mediatype_view(params.get("mediatype", "movie"))
         return
 
+    if mode == "toggle_chip":
+        home = xbmcgui.Window(10000)
+        chip = (params.get("chip") or "").strip()
+        if chip:
+            prop = "MFG.Chip." + chip.capitalize()
+            color_prop = "MFG.ChipColor." + chip.capitalize()
+            active = home.getProperty(prop) == "true"
+            home.setProperty(prop, "false" if active else "true")
+            home.setProperty(color_prop, "" if active else
+                             (home.getProperty("MFG.FocusColor") or "FFEB9E17"))
+            home.setProperty("MFG.ReloadID", "clear_" + uuid.uuid4().hex)
+            xbmc.sleep(150)
+            home.setProperty("MFG.ReloadID", uuid.uuid4().hex)
+        return
+
+    if mode == "emby_resume":
+        get_emby_resume(params.get("limit") or 24)
+        return
+
+    if mode == "play_library":
+        play_library_item(params.get("type") or "", params.get("id") or "")
+        return
+
+    if mode == "item_menu":
+        show_item_menu(params.get("id") or "", params.get("type") or "")
+        return
+
+    if mode == "emby_libraries":
+        get_emby_libraries()
+        return
+
+    if mode == "launch_emby_library":
+        raw_tags = params.get("tags") or ""
+        if raw_tags:
+            try:
+                tags = json.loads(raw_tags)
+            except Exception:
+                tags = [tag.strip() for tag in raw_tags.split(",") if tag.strip()]
+        else:
+            tags = [params.get("tag") or ""]
+        launch_emby_library(tags, params.get("title") or "")
+        if HANDLE != -1:
+            xbmcplugin.endOfDirectory(HANDLE, succeeded=False)
+        return
+
+    if mode == "noop":
+        if HANDLE != -1:
+            xbmcplugin.endOfDirectory(HANDLE, succeeded=False)
+        return
+
     if mode == "get_total_count":
         get_total_count()
         return
@@ -1366,7 +1745,7 @@ def router(paramstring):
 
     if mode == "filter_list":
         reload_param = params.get('reload', '')
-        filter_list(reload_param)
+        filter_list(reload_param, params.get('page'))
         return
 
     if mode == "open_playing_tvshow":

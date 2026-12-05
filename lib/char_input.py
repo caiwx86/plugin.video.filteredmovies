@@ -1,22 +1,34 @@
 # -*- coding: utf-8 -*-
-"""
-字母输入处理脚本
-当用户点击A-Z字母按钮时，将字母添加到T9输入框
-"""
+"""T9 搜索输入：追加字母/数字、删除、清空，并刷新海报墙。"""
 import sys
+import time
+
+import xbmc
 import xbmcgui
 
+CLEAR_TOKENS = ('CLR', 'CLEAR')
+DELETE_TOKENS = ('DEL', 'BACKSPACE', 'BKSP')
+
+
+def refresh(home):
+    home.setProperty('MFG.IsRefreshing', 'true')
+    home.setProperty('MFG.ReloadID', 'clear_' + str(time.time()))
+    xbmc.sleep(120)
+    home.setProperty('MFG.ReloadID', str(time.time()))
+    home.setProperty('MFG.IsRefreshing', 'false')
+
+
 if __name__ == '__main__':
-    # 获取传入的字母参数
-    if len(sys.argv) > 1:
-        char = sys.argv[1].upper()
-
-        # 获取当前输入内容
-        home = xbmcgui.Window(10000)
-        current_input = home.getProperty("MFG.T9Input") or ""
-
-        # 添加新字母
-        new_input = current_input + char
-
-        # 更新输入框
-        home.setProperty("MFG.T9Input", new_input)
+    if len(sys.argv) < 2:
+        raise SystemExit
+    token = sys.argv[1].upper()
+    home = xbmcgui.Window(10000)
+    current = home.getProperty('MFG.T9Input') or ''
+    if token in CLEAR_TOKENS:
+        new_value = ''
+    elif token in DELETE_TOKENS:
+        new_value = current[:-1]
+    else:
+        new_value = current + token
+    home.setProperty('MFG.T9Input', new_value)
+    refresh(home)

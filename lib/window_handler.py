@@ -246,6 +246,8 @@ for group, data in FILTER_MAP.items():
         FILTER_ID_TO_INFO_MAP[btn_id] = (group, val)
 
 # 默认按钮的显示名（海报墙窗口用 \$INFO[Window(Home).Property(MFG.Label.<id>)] 读取）
+MULTI_SELECT_GROUPS = {'filter.rating', 'filter.genre', 'filter.region', 'filter.year'}
+
 _DEFAULT_LABELS = {
     'filter.mediatype': '全部',
     'filter.sort': '最新上线',
@@ -447,7 +449,7 @@ class FilterWindow(xbmcgui.WindowXML):
                         default_id = data['default']
                         _, default_val = FILTER_ID_TO_INFO_MAP[default_id]
                         default_obj = {'id': default_id, 'value': default_val}
-                        if group == 'filter.rating':
+                        if group in MULTI_SELECT_GROUPS:
                             loaded_state[group] = [default_obj]
                         else:
                             loaded_state[group] = default_obj
@@ -463,7 +465,7 @@ class FilterWindow(xbmcgui.WindowXML):
             _, default_val = FILTER_ID_TO_INFO_MAP[default_id]
             default_obj = {'id': default_id, 'value': default_val}
             
-            if group == 'filter.rating':
+            if group in MULTI_SELECT_GROUPS:
                 self.filter_state[group] = [default_obj]
             else:
                 self.filter_state[group] = default_obj
@@ -801,9 +803,10 @@ class FilterWindow(xbmcgui.WindowXML):
         group, val = FILTER_ID_TO_INFO_MAP[controlId]
         click_obj = {'id': controlId, 'value': val}
         
-        # 处理评分筛选 (多选逻辑)
-        if group == 'filter.rating':
-            current_list = self.filter_state.get(group, [])
+        # 多选筛选组（评分/类型/地区/年份）
+        if group in MULTI_SELECT_GROUPS:
+            current = self.filter_state.get(group, [])
+            current_list = current if isinstance(current, list) else [current]
             default_id = FILTER_MAP[group]['default']
             
             # 检查当前点击的项是否已选中
@@ -856,9 +859,31 @@ class FilterWindow(xbmcgui.WindowXML):
         self.refresh_container()
         return True
 
+    def _reset_filters(self):
+        """恢复默认筛选状态。"""
+        self.filter_state = {}
+        for group, data in FILTER_MAP.items():
+            default_id = data['default']
+            _, default_val = FILTER_ID_TO_INFO_MAP[default_id]
+            default_obj = {'id': default_id, 'value': default_val}
+            if group in MULTI_SELECT_GROUPS:
+                self.filter_state[group] = [default_obj]
+            else:
+                self.filter_state[group] = default_obj
+        home = xbmcgui.Window(10000)
+        for chip in ("Unwatched", "Recent", "4k"):
+            home.clearProperty("MFG.Chip." + chip)
+            home.clearProperty("MFG.ChipColor." + chip)
+        self.update_highlights()
+        self.refresh_container()
+
     def onClick(self, controlId):
         # 海报墙首页(5111)的类型卡片 6001-6006 由 XML 的 onclick 处理，不拦截
         if xbmcgui.getCurrentWindowId() == 5111 and 6001 <= controlId <= 6006:
+            return
+
+        if controlId == 1099:
+            self._reset_filters()
             return
 
         # 检查是否为筛选按钮 (ID 1000-6999，排除 T9 组 6000/6050)

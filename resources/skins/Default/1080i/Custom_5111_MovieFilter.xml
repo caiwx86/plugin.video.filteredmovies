@@ -1,5 +1,5 @@
 <window id="5111">
-    <defaultcontrol>1003</defaultcontrol>
+    <defaultcontrol>1002</defaultcontrol>
     <allowoverlay>yes</allowoverlay>
     <controls>
         <!-- Fallback background for non-standard skins -->
@@ -29,24 +29,36 @@
 
             <!-- 动画2-5: 焦点切换时的平移动画 -->
             <!-- 使用线性缓动和极短时间，模拟自带皮肤的即时响应 -->
+            <animation type="Conditional" condition="Control.HasFocus(1003)">
+                <effect type="slide" end="0,-1060" time="250" />
+            </animation>
+
             <animation type="Conditional" condition="Control.HasFocus(1004)">
-                <effect type="slide" end="0,-500" time="250" />
+                <effect type="slide" end="0,-1340" time="250" />
             </animation>
 
             <animation type="Conditional" condition="Control.HasFocus(1005)">
-                <effect type="slide" end="0,-1100" time="250" />
+                <effect type="slide" end="0,-1940" time="250" />
             </animation>
 
             <animation type="Conditional" condition="Control.HasFocus(1006)">
-                <effect type="slide" end="0,-1700" time="250" />
+                <effect type="slide" end="0,-2540" time="250" />
             </animation>
 
             <animation type="Conditional" condition="Control.HasFocus(1007)">
-                <effect type="slide" end="0,-2300" time="250" />
+                <effect type="slide" end="0,-3140" time="250" />
             </animation>
 
             <animation type="Conditional" condition="Control.HasFocus(1008)">
-                <effect type="slide" end="0,-3000" time="250" />
+                <effect type="slide" end="0,-3740" time="250" />
+            </animation>
+
+            <animation type="Conditional" condition="Control.HasFocus(1010)">
+                <effect type="slide" end="0,-300" time="250" />
+            </animation>
+
+            <animation type="Conditional" condition="Control.HasFocus(1009)">
+                <effect type="slide" end="0,-720" time="250" />
             </animation>
 
             
@@ -71,34 +83,32 @@
                     <preloaditems>2</preloaditems>
 
                     <!-- ========== 普通状态布局 ========== -->
-                    <itemlayout width="310" height="340">
+                    <itemlayout width="260" height="120">
                         <control type="group">
                             <left>0</left>
 
                             <!-- 背景卡片 -->
                             <control type="image">
-                                <width>316</width>
-                                <height>150</height>
+                                <width>236</width>
+                                <height>104</height>
                                 <texture border="20" colordiffuse="1FFFFFFF">special://skin/media/common/box.png</texture>
-                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
-                                <bordersize>20</bordersize>
                             </control>
 
                             <!-- 类型图标 -->
                             <control type="image">
-                                <left>130</left>
-                                <top>22</top>
-                                <width>56</width>
-                                <height>56</height>
+                                <left>20</left>
+                                <top>30</top>
+                                <width>44</width>
+                                <height>44</height>
                                 <texture fallback="special://skin/extras/icons/video.png">$INFO[ListItem.Icon]</texture>
                                 <aspectratio>keep</aspectratio>
                             </control>
 
                             <!-- 类型文字 -->
                             <control type="textbox">
-                                <left>18</left>
-                                <top>88</top>
-                                <width>280</width>
+                                <left>72</left>
+                                <top>30</top>
+                                <width>144</width>
                                 <height>50</height>
                                 <label>$INFO[ListItem.Label]</label>
                                 <font>font_mini</font>
@@ -111,23 +121,18 @@
                     </itemlayout>
 
                     <!-- ========== 焦点状态布局 ========== -->
-                    <focusedlayout width="310" height="340">
+                    <focusedlayout width="260" height="120">
                         <control type="group">
-                            <depth>DepthContentPopout</depth>
-                            <left>0</left>
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                                                <left>0</left>
 
                             <!-- 焦点动画：放大到115% -->
-                            <animation type="Focus">
-                                <effect type="zoom" start="100" end="115" time="200" tween="sine" easing="inout" center="228,70" />
-                            </animation>
-                            <animation type="Unfocus">
-                                <effect type="zoom" start="115" end="100" time="200" tween="sine" easing="inout" center="228,70" />
-                            </animation>
 
                             <!-- 背景卡片 -->
                             <control type="image">
-                                <width>316</width>
-                                <height>150</height>
+                                <width>236</width>
+                                <height>104</height>
                                 <texture colordiffuse="1FFFFFFF">colors/fm_white.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
@@ -135,29 +140,29 @@
 
                             <!-- 焦点高亮层 -->
                             <control type="image">
-                                <width>316</width>
-                                <height>150</height>
-                                <texture colordiffuse="button_focus">colors/fm_white.png</texture>
+                                <width>236</width>
+                                <height>104</height>
+                                <texture border="20" colordiffuse="40FFFFFF">special://skin/media/common/box.png</texture>
                                 <bordersize>20</bordersize>
-                                <animation effect="fade" start="0" end="100" time="200">Focus</animation>
-                                <animation effect="fade" start="100" end="0" time="200">Unfocus</animation>
+                                <animation effect="fade" start="0" end="100" time="0">Focus</animation>
+                                <animation effect="fade" start="100" end="0" time="0">Unfocus</animation>
                             </control>
 
                             <!-- 类型图标 -->
                             <control type="image">
-                                <left>130</left>
-                                <top>22</top>
-                                <width>56</width>
-                                <height>56</height>
+                                <left>20</left>
+                                <top>30</top>
+                                <width>44</width>
+                                <height>44</height>
                                 <texture fallback="special://skin/extras/icons/video.png">$INFO[ListItem.Icon]</texture>
                                 <aspectratio>keep</aspectratio>
                             </control>
 
                             <!-- 类型文字 -->
                             <control type="textbox">
-                                <left>18</left>
-                                <top>88</top>
-                                <width>280</width>
+                                <left>72</left>
+                                <top>30</top>
+                                <width>144</width>
                                 <height>50</height>
                                 <label>$INFO[ListItem.Label]</label>
                                 <font>font_mini</font>
@@ -209,6 +214,7 @@
                 <control type="list" id="1002">
                     <!-- 【关键】设置为横向滚动 -->
                     <orientation>horizontal</orientation>
+                    <wraparound>true</wraparound>
         
                     <!-- 位置和尺寸 -->
                     <left>30</left>
@@ -217,35 +223,49 @@
                     <height>520</height>
         
                     <!-- 导航 -->
-                    <ondown>1003</ondown>  <!-- 向下到主海报墙 -->
+                    <oncontextmenu>RunScript(plugin.video.filteredmovies,?mode=item_menu&amp;id=$INFO[ListItem.Property(MFG.KodiId)]&amp;type=$INFO[ListItem.Property(MFG.MediaType)])</oncontextmenu>
+                    <ondown>1010</ondown>  <!-- 向下到 Emby 继续观看 -->
                     <onup>1001</onup>      <!-- 循环到自己 -->
         
                     <!-- ==================== 未选中布局 ==================== -->
                     <!-- 每个海报宽度 310，高度 520 -->
                     
-                    <itemlayout width="310" height="520">
+                    <itemlayout width="270" height="430">
                         <control type="group">
-                            <width>310</width>
-                            <height>520</height>
+                            <width>250</width>
+                            <height>430</height>
                             <!-- 方角海报 -->
         
                             <control type="image">
                                 <left>10</left>
                                 <top>0</top>
-                                <width>290</width>
-                                <height>435</height>
+                                <width>230</width>
+                                <height>345</height>
                                 <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
+                            
+
                                 <aspectratio scalediffuse="false">scale</aspectratio>
-                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
-                                <bordersize>20</bordersize>
+                            </control>
+<control type="label">
+                                <left>155</left>
+                                <top>10</top>
+                                <width>65</width>
+                                <height>30</height>
+                                <align>right</align>
+                                <aligny>center</aligny>
+                                <font>font10</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <shadowcolor>66000000</shadowcolor>
+                                <label>$INFO[ListItem.Property(ResumePercent)]%</label>
+                                <visible>!String.IsEmpty(ListItem.Property(ResumePercent))</visible>
                             </control>
         
                             <!-- 观看进度条 -->
                             <control type="progress">
                                 <visible>Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
                                 <left>30</left>
-                                <top>410</top>
-                                <width>250</width>
+                                <top>326</top>
+                                <width>210</width>
                                 <height>5</height>
                                 <info>ListItem.Property(SkinPercentPlayed)</info>
                                 <texturebg colordiffuse="20FFFFFF">colors/fm_white.png</texturebg>
@@ -267,8 +287,8 @@
                             <!-- 评分 -->
                             <control type="label">
                                 <left>13</left>
-                                <top>370</top>
-                                <width>260</width>
+                                <top>294</top>
+                                <width>210</width>
                                 <height>40</height>
                                 <align>right</align>
                                 <aligny>center</aligny>
@@ -281,7 +301,7 @@
                             <!-- 媒体类型图标 -->
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/film.png</texture>
@@ -289,7 +309,7 @@
                             </control>
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/tv.png</texture>
@@ -299,8 +319,8 @@
                             <!-- 标题 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>445</top>
-                                <width>310</width>
+                                <top>350</top>
+                                <width>250</width>
                                 <height>35</height>
                                 <align>center</align>
                                 <aligny>top</aligny>
@@ -313,8 +333,8 @@
                             <!-- 年份 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>480</top>
-                                <width>310</width>
+                                <top>392</top>
+                                <width>250</width>
                                 <height>25</height>
                                 <align>center</align>
                                 <aligny>center</aligny>
@@ -328,19 +348,14 @@
         
                     <!-- ==================== 选中布局 ==================== -->
                     <!-- 选中时放大到 110% -->
-                    <focusedlayout width="310" height="520">
+                    <focusedlayout width="270" height="430">
                         <control type="group">
-                            <depth>DepthContentPopout</depth>
-                            <width>310</width>
-                            <height>520</height>
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                                                <width>250</width>
+                            <height>430</height>
         
                             <!-- 焦点动画：放大 -->
-                            <animation type="Focus">
-                                <effect type="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="155,260" />
-                            </animation>
-                            <animation type="Unfocus">
-                                <effect type="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="155,260" />
-                            </animation>
         
                             <control type="group">
         
@@ -352,22 +367,36 @@
                                         </animation>
                                         <left>6</left>
                                         <top>-4</top>
-                                        <width>298</width>
-                                        <height>443</height>
+                                        <width>238</width>
+                                        <height>353</height>
                                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
-                                    </control>
+                                        <visible>Control.HasFocus(1002)</visible>
+                            </control>
                                     
                                     <control type="image">
                                         <left>10</left>
                                         <top>0</top>
-                                        <width>290</width>
-                                        <height>435</height>
+                                        <width>230</width>
+                                        <height>345</height>
                                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
+                                    </control>
+                                    <control type="label">
+                                        <left>155</left>
+                                        <top>14</top>
+                                        <width>70</width>
+                                        <height>30</height>
+                                        <align>right</align>
+                                        <aligny>center</aligny>
+                                        <font>font10</font>
+                                        <textcolor>FFFFFFFF</textcolor>
+                                        <shadowcolor>66000000</shadowcolor>
+                                        <label>$INFO[ListItem.Property(ResumePercent)]%</label>
+                                        <visible>!String.IsEmpty(ListItem.Property(ResumePercent))</visible>
                                     </control>
                                 </control>
                             </control>
@@ -376,8 +405,8 @@
                             <control type="progress">
                                 <visible>Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
                                 <left>30</left>
-                                <top>410</top>
-                                <width>250</width>
+                                <top>326</top>
+                                <width>210</width>
                                 <height>5</height>
                                 <info>ListItem.Property(SkinPercentPlayed)</info>
                                 <texturebg colordiffuse="20FFFFFF">colors/fm_white.png</texturebg>
@@ -389,8 +418,8 @@
                             <!-- 评分 -->
                             <control type="label">
                                 <left>13</left>
-                                <top>370</top>
-                                <width>260</width>
+                                <top>294</top>
+                                <width>210</width>
                                 <height>40</height>
                                 <align>right</align>
                                 <aligny>center</aligny>
@@ -403,7 +432,7 @@
                             <!-- 媒体类型图标 -->
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/film.png</texture>
@@ -411,7 +440,7 @@
                             </control>
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/tv.png</texture>
@@ -421,8 +450,8 @@
                             <!-- 标题 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>445</top>
-                                <width>310</width>
+                                <top>350</top>
+                                <width>250</width>
                                 <height>35</height>
                                 <align>center</align>
                                 <aligny>top</aligny>
@@ -435,8 +464,8 @@
                             <!-- 年份 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>480</top>
-                                <width>310</width>
+                                <top>392</top>
+                                <width>250</width>
                                 <height>25</height>
                                 <align>center</align>
                                 <aligny>center</aligny>
@@ -450,7 +479,10 @@
         
                     <!-- ==================== 内容源 ==================== -->
                     <!-- 来自插件的"继续观看"接口 -->
-                    <content>plugin://plugin.video.filteredmovies/?mode=get_continue_watching&amp;limit=30</content>
+                                        <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),movie)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=movie&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),documentary)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=documentary&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),episode)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=episode&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+<content>plugin://plugin.video.filteredmovies/?mode=get_continue_watching&amp;limit=30</content>
         
                     <!-- 滚动时间 -->
                     <scrolltime>200</scrolltime>
@@ -463,9 +495,218 @@
 
 
             <!-- 顶部筛选条整体 group - 改为卡片式布局 -->
+            <!-- Emby 继续观看 -->
+            <control type="group" id="810">
+                <control type="label">
+                    <left>50</left>
+                    <top>780</top>
+                    <width>900</width>
+                    <height>40</height>
+                    <font>font_head</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>$ADDON[plugin.video.filteredmovies 32187]</label>
+                </control>
+                <control type="list" id="1010">
+                    <orientation>horizontal</orientation>
+                    <wraparound>true</wraparound>
+                    <left>30</left>
+                    <top>840</top>
+                    <width>1800</width>
+                    <height>320</height>
+                    <oncontextmenu>RunScript(plugin.video.filteredmovies,?mode=item_menu&amp;id=$INFO[ListItem.Property(MFG.KodiId)]&amp;type=$INFO[ListItem.Property(MFG.MediaType)])</oncontextmenu>
+                    <ondown>1009</ondown>
+                    <onup>1002</onup>
+                                        <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),movie)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=movie&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),documentary)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=documentary&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),episode)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=episode&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+<content>plugin://plugin.video.filteredmovies/?mode=emby_resume&amp;limit=24</content>
+                    <scrolltime>200</scrolltime>
+                    <preloaditems>2</preloaditems>
+                    <itemlayout width="340" height="260">
+                        <control type="group">
+                            <width>320</width>
+                            <height>240</height>
+                            <control type="image">
+                                <left>10</left>
+                                <top>0</top>
+                                <width>300</width>
+                                <height>169</height>
+                                <texture diffuse="special://skin/media/diffuse/landscape_w480_h270.png" background="true" fallback="special://skin/media/fallback/no-results-landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
+                            </control>
+                            <control type="label">
+                                <left>0</left>
+                                <top>178</top>
+                                <width>320</width>
+                                <height>44</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <left>230</left>
+                                <top>140</top>
+                                <width>70</width>
+                                <height>28</height>
+                                <align>right</align>
+                                <aligny>center</aligny>
+                                <font>font10</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <shadowcolor>66000000</shadowcolor>
+                                <label>$INFO[ListItem.Property(ResumePercent)]%</label>
+                                <visible>!String.IsEmpty(ListItem.Property(ResumePercent))</visible>
+                            </control>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="340" height="260">
+                        <control type="group">
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <width>320</width>
+                            <height>300</height>
+                            <control type="image">
+                                <left>6</left>
+                                <top>-4</top>
+                                <width>308</width>
+                                <height>181</height>
+                                <texture diffuse="special://skin/media/diffuse/landscape_w480_h270.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
+                                <bordersize>20</bordersize>
+                                <visible>Control.HasFocus(1010)</visible>
+                            </control>
+                            <control type="image">
+                                <left>10</left>
+                                <top>0</top>
+                                <width>300</width>
+                                <height>169</height>
+                                <texture diffuse="special://skin/media/diffuse/landscape_w480_h270.png" background="true" fallback="special://skin/media/fallback/no-results-landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
+                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
+                                <bordersize>20</bordersize>
+                            </control>
+                            <control type="label">
+                                <left>0</left>
+                                <top>178</top>
+                                <width>320</width>
+                                <height>44</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <left>230</left>
+                                <top>140</top>
+                                <width>70</width>
+                                <height>28</height>
+                                <align>right</align>
+                                <aligny>center</aligny>
+                                <font>font10</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <shadowcolor>66000000</shadowcolor>
+                                <label>$INFO[ListItem.Property(ResumePercent)]%</label>
+                                <visible>!String.IsEmpty(ListItem.Property(ResumePercent))</visible>
+                            </control>
+                        </control>
+                    </focusedlayout>
+                </control>
+            </control>
+            <!-- Emby 媒体库 -->
+            <control type="group" id="808">
+                <control type="label">
+                    <left>50</left>
+                    <top>1200</top>
+                    <width>900</width>
+                    <height>40</height>
+                    <font>font_head</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>$ADDON[plugin.video.filteredmovies 32184]</label>
+                </control>
+                <control type="list" id="1009">
+                    <orientation>horizontal</orientation>
+                    <wraparound>true</wraparound>
+                    <left>30</left>
+                    <top>1260</top>
+                    <width>1800</width>
+                    <height>320</height>
+                    <ondown>1003</ondown>
+                    <onup>1010</onup>
+                    <onclick>RunScript(plugin.video.filteredmovies,?mode=launch_emby_library&amp;tag=$INFO[ListItem.Property(MFG.LibraryTag)]&amp;title=$INFO[ListItem.Property(MFG.LibraryTitle)])</onclick>
+                    <content>plugin://plugin.video.filteredmovies/?mode=emby_libraries</content>
+                    <scrolltime>200</scrolltime>
+                    <preloaditems>2</preloaditems>
+                    <itemlayout width="340" height="260">
+                        <control type="group">
+                            <width>320</width>
+                            <height>240</height>
+                            <control type="image">
+                                <left>10</left>
+                                <top>0</top>
+                                <width>300</width>
+                                <height>169</height>
+                                <texture diffuse="special://skin/media/diffuse/landscape_w480_h270.png" background="true" fallback="special://skin/media/fallback/no-results-landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
+                            </control>
+                            <control type="label">
+                                <left>0</left>
+                                <top>178</top>
+                                <width>320</width>
+                                <height>44</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="340" height="260">
+                        <control type="group">
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <width>320</width>
+                            <height>300</height>
+                            <control type="image">
+                                <left>6</left>
+                                <top>-4</top>
+                                <width>308</width>
+                                <height>181</height>
+                                <texture diffuse="special://skin/media/diffuse/landscape_w480_h270.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
+                                <bordersize>20</bordersize>
+                                <visible>Control.HasFocus(1009)</visible>
+                            </control>
+                            <control type="image">
+                                <left>10</left>
+                                <top>0</top>
+                                <width>300</width>
+                                <height>169</height>
+                                <texture diffuse="special://skin/media/diffuse/landscape_w480_h270.png" background="true" fallback="special://skin/media/fallback/no-results-landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
+                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
+                                <bordersize>20</bordersize>
+                            </control>
+                            <control type="label">
+                                <left>0</left>
+                                <top>178</top>
+                                <width>320</width>
+                                <height>44</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                        </control>
+                    </focusedlayout>
+                </control>
+            </control>
             <control type="group" id="802">
                 <left>30</left>
-                <top>760</top>
+                <top>1600</top>
                 <width>1820</width>
                 <height>200</height>
 
@@ -477,39 +718,37 @@
                     <height>200</height>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">500</scrolltime>
-                    <onup>1002</onup>
+                    <onup>1009</onup>
                     <ondown>1004</ondown>
                     <preloaditems>2</preloaditems>
 
                     <!-- ========== 普通状态布局 ========== -->
-                    <itemlayout width="310" height="340">
+                    <itemlayout width="270" height="180">
                         <control type="group">
                             <left>0</left>
 
                             <!-- 背景卡片 -->
                             <control type="image">
-                                <width>316</width>
-                                <height>200</height>
+                                <width>246</width>
+                                <height>140</height>
                                 <texture border="20" colordiffuse="1FFFFFFF">special://skin/media/common/box.png</texture>
-                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
-                                <bordersize>20</bordersize>
                             </control>
 
                             <!-- 类型图标 -->
                             <control type="image">
-                                <left>122</left>
-                                <top>24</top>
-                                <width>72</width>
-                                <height>72</height>
+                                <left>96</left>
+                                <top>14</top>
+                                <width>54</width>
+                                <height>54</height>
                                 <texture fallback="special://skin/extras/icons/video.png">$INFO[ListItem.Icon]</texture>
                                 <aspectratio>keep</aspectratio>
                             </control>
 
                             <!-- 类型文字 -->
                             <control type="textbox">
-                                <left>18</left>
-                                <top>112</top>
-                                <width>280</width>
+                                <left>13</left>
+                                <top>80</top>
+                                <width>220</width>
                                 <height>60</height>
                                 <label>$INFO[ListItem.Label]</label>
                                 <font>font_mini</font>
@@ -522,23 +761,18 @@
                     </itemlayout>
 
                     <!-- ========== 焦点状态布局 ========== -->
-                    <focusedlayout width="310" height="340">
+                    <focusedlayout width="270" height="180">
                         <control type="group">
-                            <depth>DepthContentPopout</depth>
-                            <left>0</left>
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                                                <left>0</left>
 
                             <!-- 焦点动画：放大到115% -->
-                            <animation type="Focus">
-                                <effect type="zoom" start="100" end="115" time="200" tween="sine" easing="inout" center="228,70" />
-                            </animation>
-                            <animation type="Unfocus">
-                                <effect type="zoom" start="115" end="100" time="200" tween="sine" easing="inout" center="228,70" />
-                            </animation>
 
                             <!-- 背景卡片 -->
                             <control type="image">
-                                <width>316</width>
-                                <height>200</height>
+                                <width>246</width>
+                                <height>140</height>
                                 <texture colordiffuse="1FFFFFFF">colors/fm_white.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
@@ -546,29 +780,29 @@
 
                             <!-- 焦点高亮层 -->
                             <control type="image">
-                                <width>316</width>
-                                <height>200</height>
-                                <texture colordiffuse="button_focus">colors/fm_white.png</texture>
+                                <width>246</width>
+                                <height>140</height>
+                                <texture border="20" colordiffuse="40FFFFFF">special://skin/media/common/box.png</texture>
                                 <bordersize>20</bordersize>
-                                <animation effect="fade" start="0" end="100" time="200">Focus</animation>
-                                <animation effect="fade" start="100" end="0" time="200">Unfocus</animation>
+                                <animation effect="fade" start="0" end="100" time="0">Focus</animation>
+                                <animation effect="fade" start="100" end="0" time="0">Unfocus</animation>
                             </control>
 
                             <!-- 类型图标 -->
                             <control type="image">
-                                <left>122</left>
-                                <top>24</top>
-                                <width>72</width>
-                                <height>72</height>
+                                <left>96</left>
+                                <top>14</top>
+                                <width>54</width>
+                                <height>54</height>
                                 <texture fallback="special://skin/extras/icons/video.png">$INFO[ListItem.Icon]</texture>
                                 <aspectratio>keep</aspectratio>
                             </control>
 
                             <!-- 类型文字 -->
                             <control type="textbox">
-                                <left>18</left>
-                                <top>112</top>
-                                <width>280</width>
+                                <left>13</left>
+                                <top>80</top>
+                                <width>220</width>
                                 <height>60</height>
                                 <label>$INFO[ListItem.Label]</label>
                                 <font>font_mini</font>
@@ -621,7 +855,7 @@
             <control type="group" id="803">
                 <control type="label">
                         <left>50</left>
-                        <top>980</top>
+                        <top>1820</top>
                         <width>900</width>
                         <height>40</height>
                         <font>font_head</font>
@@ -631,10 +865,11 @@
                 <control type="list" id="1004">
                     <!-- 【关键】设置为横向滚动 -->
                     <orientation>horizontal</orientation>
+                    <wraparound>true</wraparound>
         
                     <!-- 位置和尺寸 -->
                     <left>30</left>
-                    <top>1040</top>
+                    <top>1880</top>
                     <width>1800</width>
                     <height>520</height>
         
@@ -646,29 +881,27 @@
                     <!-- 每个海报宽度 310，高度 520 -->
                     <!-- ==================== "继续观看"标题 ==================== -->
                     
-                    <itemlayout width="310" height="520">
+                    <itemlayout width="270" height="430">
                         <control type="group">
-                            <width>310</width>
-                            <height>520</height>
+                            <width>250</width>
+                            <height>430</height>
                             <!-- 方角海报 -->
         
                             <control type="image">
                                 <left>10</left>
                                 <top>0</top>
-                                <width>290</width>
-                                <height>435</height>
+                                <width>230</width>
+                                <height>345</height>
                                 <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
-                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
-                                <bordersize>20</bordersize>
                             </control>
         
                             <!-- 观看进度条 -->
                             <control type="progress">
                                 <visible>Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
                                 <left>30</left>
-                                <top>410</top>
-                                <width>250</width>
+                                <top>326</top>
+                                <width>210</width>
                                 <height>5</height>
                                 <info>ListItem.Property(SkinPercentPlayed)</info>
                                 <texturebg colordiffuse="20FFFFFF">colors/fm_white.png</texturebg>
@@ -690,8 +923,8 @@
                             <!-- 评分 -->
                             <control type="label">
                                 <left>13</left>
-                                <top>370</top>
-                                <width>260</width>
+                                <top>294</top>
+                                <width>210</width>
                                 <height>40</height>
                                 <align>right</align>
                                 <aligny>center</aligny>
@@ -704,7 +937,7 @@
                             <!-- 媒体类型图标 -->
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/film.png</texture>
@@ -712,7 +945,7 @@
                             </control>
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/tv.png</texture>
@@ -722,8 +955,8 @@
                             <!-- 标题 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>445</top>
-                                <width>310</width>
+                                <top>350</top>
+                                <width>250</width>
                                 <height>35</height>
                                 <align>center</align>
                                 <aligny>top</aligny>
@@ -736,8 +969,8 @@
                             <!-- 年份 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>480</top>
-                                <width>310</width>
+                                <top>392</top>
+                                <width>250</width>
                                 <height>25</height>
                                 <align>center</align>
                                 <aligny>center</aligny>
@@ -751,19 +984,14 @@
         
                     <!-- ==================== 选中布局 ==================== -->
                     <!-- 选中时放大到 110% -->
-                    <focusedlayout width="310" height="520">
+                    <focusedlayout width="270" height="430">
                         <control type="group">
-                            <depth>DepthContentPopout</depth>
-                            <width>310</width>
-                            <height>520</height>
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                                                <width>250</width>
+                            <height>430</height>
         
                             <!-- 焦点动画：放大 -->
-                            <animation type="Focus">
-                                <effect type="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="155,260" />
-                            </animation>
-                            <animation type="Unfocus">
-                                <effect type="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="155,260" />
-                            </animation>
         
                             <control type="group">
         
@@ -775,18 +1003,19 @@
                                         </animation>
                                         <left>6</left>
                                         <top>-4</top>
-                                        <width>298</width>
-                                        <height>443</height>
+                                        <width>238</width>
+                                        <height>353</height>
                                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
-                                    </control>
+                                        <visible>Control.HasFocus(1004)</visible>
+                            </control>
                                     
                                     <control type="image">
                                         <left>10</left>
                                         <top>0</top>
-                                        <width>290</width>
-                                        <height>435</height>
+                                        <width>230</width>
+                                        <height>345</height>
                                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
@@ -799,8 +1028,8 @@
                             <control type="progress">
                                 <visible>Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
                                 <left>30</left>
-                                <top>410</top>
-                                <width>250</width>
+                                <top>326</top>
+                                <width>210</width>
                                 <height>5</height>
                                 <info>ListItem.Property(SkinPercentPlayed)</info>
                                 <texturebg colordiffuse="20FFFFFF">colors/fm_white.png</texturebg>
@@ -812,8 +1041,8 @@
                             <!-- 评分 -->
                             <control type="label">
                                 <left>13</left>
-                                <top>370</top>
-                                <width>260</width>
+                                <top>294</top>
+                                <width>210</width>
                                 <height>40</height>
                                 <align>right</align>
                                 <aligny>center</aligny>
@@ -826,7 +1055,7 @@
                             <!-- 媒体类型图标 -->
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/film.png</texture>
@@ -834,7 +1063,7 @@
                             </control>
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/tv.png</texture>
@@ -844,8 +1073,8 @@
                             <!-- 标题 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>445</top>
-                                <width>310</width>
+                                <top>350</top>
+                                <width>250</width>
                                 <height>35</height>
                                 <align>center</align>
                                 <aligny>top</aligny>
@@ -858,8 +1087,8 @@
                             <!-- 年份 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>480</top>
-                                <width>310</width>
+                                <top>392</top>
+                                <width>250</width>
                                 <height>25</height>
                                 <align>center</align>
                                 <aligny>center</aligny>
@@ -874,7 +1103,10 @@
                     <!-- ==================== 内容源 ==================== -->
                     <!-- 调用插件接口获取最近加入的10部影片 -->
                     <onclick condition="String.IsEqual(ListItem.DBType,movie)">Action(Info)</onclick>
-                    <content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_movies&amp;limit=10</content>
+                                        <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),movie)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=movie&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),documentary)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=documentary&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),episode)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=episode&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+<content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_movies&amp;limit=10</content>
         
                     <!-- 滚动时间 -->
                     <scrolltime>200</scrolltime>
@@ -889,7 +1121,7 @@
             <control type="group" id="804">
                 <control type="label">
                         <left>50</left>
-                        <top>1580</top>
+                        <top>2420</top>
                         <width>900</width>
                         <height>40</height>
                         <font>font_head</font>
@@ -899,10 +1131,11 @@
                 <control type="list" id="1005">
                     <!-- 【关键】设置为横向滚动 -->
                     <orientation>horizontal</orientation>
+                    <wraparound>true</wraparound>
         
                     <!-- 位置和尺寸 -->
                     <left>30</left>
-                    <top>1640</top>
+                    <top>2480</top>
                     <width>1800</width>
                     <height>520</height>
         
@@ -914,29 +1147,27 @@
                     <!-- 每个海报宽度 310，高度 520 -->
                     <!-- ==================== "继续观看"标题 ==================== -->
                     
-                    <itemlayout width="310" height="520">
+                    <itemlayout width="270" height="430">
                         <control type="group">
-                            <width>310</width>
-                            <height>520</height>
+                            <width>250</width>
+                            <height>430</height>
                             <!-- 方角海报 -->
         
                             <control type="image">
                                 <left>10</left>
                                 <top>0</top>
-                                <width>290</width>
-                                <height>435</height>
+                                <width>230</width>
+                                <height>345</height>
                                 <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
-                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
-                                <bordersize>20</bordersize>
                             </control>
         
                             <!-- 观看进度条 -->
                             <control type="progress">
                                 <visible>Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
                                 <left>30</left>
-                                <top>410</top>
-                                <width>250</width>
+                                <top>326</top>
+                                <width>210</width>
                                 <height>5</height>
                                 <info>ListItem.Property(SkinPercentPlayed)</info>
                                 <texturebg colordiffuse="20FFFFFF">colors/fm_white.png</texturebg>
@@ -958,8 +1189,8 @@
                             <!-- 评分 -->
                             <control type="label">
                                 <left>13</left>
-                                <top>370</top>
-                                <width>260</width>
+                                <top>294</top>
+                                <width>210</width>
                                 <height>40</height>
                                 <align>right</align>
                                 <aligny>center</aligny>
@@ -972,7 +1203,7 @@
                             <!-- 媒体类型图标 -->
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/film.png</texture>
@@ -980,7 +1211,7 @@
                             </control>
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/tv.png</texture>
@@ -990,8 +1221,8 @@
                             <!-- 标题 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>445</top>
-                                <width>310</width>
+                                <top>350</top>
+                                <width>250</width>
                                 <height>35</height>
                                 <align>center</align>
                                 <aligny>top</aligny>
@@ -1004,8 +1235,8 @@
                             <!-- 年份 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>480</top>
-                                <width>310</width>
+                                <top>392</top>
+                                <width>250</width>
                                 <height>25</height>
                                 <align>center</align>
                                 <aligny>center</aligny>
@@ -1019,19 +1250,14 @@
         
                     <!-- ==================== 选中布局 ==================== -->
                     <!-- 选中时放大到 110% -->
-                    <focusedlayout width="310" height="520">
+                    <focusedlayout width="270" height="430">
                         <control type="group">
-                            <depth>DepthContentPopout</depth>
-                            <width>310</width>
-                            <height>520</height>
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                                                <width>250</width>
+                            <height>430</height>
         
                             <!-- 焦点动画：放大 -->
-                            <animation type="Focus">
-                                <effect type="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="155,260" />
-                            </animation>
-                            <animation type="Unfocus">
-                                <effect type="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="155,260" />
-                            </animation>
         
                             <control type="group">
         
@@ -1043,18 +1269,19 @@
                                         </animation>
                                         <left>6</left>
                                         <top>-4</top>
-                                        <width>298</width>
-                                        <height>443</height>
+                                        <width>238</width>
+                                        <height>353</height>
                                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
-                                    </control>
+                                        <visible>Control.HasFocus(1005)</visible>
+                            </control>
                                     
                                     <control type="image">
                                         <left>10</left>
                                         <top>0</top>
-                                        <width>290</width>
-                                        <height>435</height>
+                                        <width>230</width>
+                                        <height>345</height>
                                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
@@ -1067,8 +1294,8 @@
                             <control type="progress">
                                 <visible>Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
                                 <left>30</left>
-                                <top>410</top>
-                                <width>250</width>
+                                <top>326</top>
+                                <width>210</width>
                                 <height>5</height>
                                 <info>ListItem.Property(SkinPercentPlayed)</info>
                                 <texturebg colordiffuse="20FFFFFF">colors/fm_white.png</texturebg>
@@ -1080,8 +1307,8 @@
                             <!-- 评分 -->
                             <control type="label">
                                 <left>13</left>
-                                <top>370</top>
-                                <width>260</width>
+                                <top>294</top>
+                                <width>210</width>
                                 <height>40</height>
                                 <align>right</align>
                                 <aligny>center</aligny>
@@ -1094,7 +1321,7 @@
                             <!-- 媒体类型图标 -->
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/film.png</texture>
@@ -1102,7 +1329,7 @@
                             </control>
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/tv.png</texture>
@@ -1112,8 +1339,8 @@
                             <!-- 标题 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>445</top>
-                                <width>310</width>
+                                <top>350</top>
+                                <width>250</width>
                                 <height>35</height>
                                 <align>center</align>
                                 <aligny>top</aligny>
@@ -1126,8 +1353,8 @@
                             <!-- 年份 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>480</top>
-                                <width>310</width>
+                                <top>392</top>
+                                <width>250</width>
                                 <height>25</height>
                                 <align>center</align>
                                 <aligny>center</aligny>
@@ -1141,7 +1368,10 @@
         
                     <!-- ==================== 内容源 ==================== -->
                     <!-- 调用插件接口获取最近加入的10部影片 -->
-                    <content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_tvshows&amp;limit=10</content>
+                                        <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),movie)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=movie&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),documentary)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=documentary&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),episode)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=episode&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+<content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_tvshows&amp;limit=10</content>
         
                     <!-- 滚动时间 -->
                     <scrolltime>200</scrolltime>
@@ -1156,7 +1386,7 @@
             <control type="group" id="805">
                 <control type="label">
                         <left>50</left>
-                        <top>2180</top>
+                        <top>3020</top>
                         <width>900</width>
                         <height>40</height>
                         <font>font_head</font>
@@ -1166,10 +1396,11 @@
                 <control type="list" id="1006">
                     <!-- 【关键】设置为横向滚动 -->
                     <orientation>horizontal</orientation>
+                    <wraparound>true</wraparound>
         
                     <!-- 位置和尺寸 -->
                     <left>30</left>
-                    <top>2240</top>
+                    <top>3080</top>
                     <width>1800</width>
                     <height>520</height>
         
@@ -1181,29 +1412,27 @@
                     <!-- 每个海报宽度 310，高度 520 -->
                     <!-- ==================== "继续观看"标题 ==================== -->
                     
-                    <itemlayout width="310" height="520">
+                    <itemlayout width="270" height="430">
                         <control type="group">
-                            <width>310</width>
-                            <height>520</height>
+                            <width>250</width>
+                            <height>430</height>
                             <!-- 方角海报 -->
         
                             <control type="image">
                                 <left>10</left>
                                 <top>0</top>
-                                <width>290</width>
-                                <height>435</height>
+                                <width>230</width>
+                                <height>345</height>
                                 <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
-                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
-                                <bordersize>20</bordersize>
                             </control>
         
                             <!-- 观看进度条 -->
                             <control type="progress">
                                 <visible>Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
                                 <left>30</left>
-                                <top>410</top>
-                                <width>250</width>
+                                <top>326</top>
+                                <width>210</width>
                                 <height>5</height>
                                 <info>ListItem.Property(SkinPercentPlayed)</info>
                                 <texturebg colordiffuse="20FFFFFF">colors/fm_white.png</texturebg>
@@ -1225,8 +1454,8 @@
                             <!-- 评分 -->
                             <control type="label">
                                 <left>13</left>
-                                <top>370</top>
-                                <width>260</width>
+                                <top>294</top>
+                                <width>210</width>
                                 <height>40</height>
                                 <align>right</align>
                                 <aligny>center</aligny>
@@ -1239,7 +1468,7 @@
                             <!-- 媒体类型图标 -->
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/film.png</texture>
@@ -1247,7 +1476,7 @@
                             </control>
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/tv.png</texture>
@@ -1257,8 +1486,8 @@
                             <!-- 标题 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>445</top>
-                                <width>310</width>
+                                <top>350</top>
+                                <width>250</width>
                                 <height>35</height>
                                 <align>center</align>
                                 <aligny>top</aligny>
@@ -1271,8 +1500,8 @@
                             <!-- 年份 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>480</top>
-                                <width>310</width>
+                                <top>392</top>
+                                <width>250</width>
                                 <height>25</height>
                                 <align>center</align>
                                 <aligny>center</aligny>
@@ -1286,19 +1515,14 @@
         
                     <!-- ==================== 选中布局 ==================== -->
                     <!-- 选中时放大到 110% -->
-                    <focusedlayout width="310" height="520">
+                    <focusedlayout width="270" height="430">
                         <control type="group">
-                            <depth>DepthContentPopout</depth>
-                            <width>310</width>
-                            <height>520</height>
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                                                <width>250</width>
+                            <height>430</height>
         
                             <!-- 焦点动画：放大 -->
-                            <animation type="Focus">
-                                <effect type="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="155,260" />
-                            </animation>
-                            <animation type="Unfocus">
-                                <effect type="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="155,260" />
-                            </animation>
         
                             <control type="group">
         
@@ -1310,18 +1534,19 @@
                                         </animation>
                                         <left>6</left>
                                         <top>-4</top>
-                                        <width>298</width>
-                                        <height>443</height>
+                                        <width>238</width>
+                                        <height>353</height>
                                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
-                                    </control>
+                                        <visible>Control.HasFocus(1006)</visible>
+                            </control>
                                     
                                     <control type="image">
                                         <left>10</left>
                                         <top>0</top>
-                                        <width>290</width>
-                                        <height>435</height>
+                                        <width>230</width>
+                                        <height>345</height>
                                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
@@ -1334,8 +1559,8 @@
                             <control type="progress">
                                 <visible>Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
                                 <left>30</left>
-                                <top>410</top>
-                                <width>250</width>
+                                <top>326</top>
+                                <width>210</width>
                                 <height>5</height>
                                 <info>ListItem.Property(SkinPercentPlayed)</info>
                                 <texturebg colordiffuse="20FFFFFF">colors/fm_white.png</texturebg>
@@ -1347,8 +1572,8 @@
                             <!-- 评分 -->
                             <control type="label">
                                 <left>13</left>
-                                <top>370</top>
-                                <width>260</width>
+                                <top>294</top>
+                                <width>210</width>
                                 <height>40</height>
                                 <align>right</align>
                                 <aligny>center</aligny>
@@ -1361,7 +1586,7 @@
                             <!-- 媒体类型图标 -->
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/film.png</texture>
@@ -1369,7 +1594,7 @@
                             </control>
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/tv.png</texture>
@@ -1379,8 +1604,8 @@
                             <!-- 标题 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>445</top>
-                                <width>310</width>
+                                <top>350</top>
+                                <width>250</width>
                                 <height>35</height>
                                 <align>center</align>
                                 <aligny>top</aligny>
@@ -1393,8 +1618,8 @@
                             <!-- 年份 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>480</top>
-                                <width>310</width>
+                                <top>392</top>
+                                <width>250</width>
                                 <height>25</height>
                                 <align>center</align>
                                 <aligny>center</aligny>
@@ -1409,7 +1634,10 @@
                     <!-- ==================== 内容源 ==================== -->
                     <!-- 调用插件接口获取最近加入的10部影片 -->
                     
-                    <content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_concerts&amp;limit=10</content>
+                                        <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),movie)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=movie&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),documentary)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=documentary&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),episode)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=episode&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+<content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_concerts&amp;limit=10</content>
         
                     <!-- 滚动时间 -->
                     <scrolltime>200</scrolltime>
@@ -1424,7 +1652,7 @@
             <control type="group" id="806">
                 <control type="label">
                         <left>50</left>
-                        <top>2780</top>
+                        <top>3620</top>
                         <width>900</width>
                         <height>40</height>
                         <font>font_head</font>
@@ -1434,10 +1662,11 @@
                 <control type="list" id="1007">
                     <!-- 【关键】设置为横向滚动 -->
                     <orientation>horizontal</orientation>
+                    <wraparound>true</wraparound>
         
                     <!-- 位置和尺寸 -->
                     <left>30</left>
-                    <top>2840</top>
+                    <top>3680</top>
                     <width>1800</width>
                     <height>520</height>
         
@@ -1449,29 +1678,27 @@
                     <!-- 每个海报宽度 310，高度 520 -->
                     <!-- ==================== "继续观看"标题 ==================== -->
                     
-                    <itemlayout width="310" height="520">
+                    <itemlayout width="270" height="430">
                         <control type="group">
-                            <width>310</width>
-                            <height>520</height>
+                            <width>250</width>
+                            <height>430</height>
                             <!-- 方角海报 -->
         
                             <control type="image">
                                 <left>10</left>
                                 <top>0</top>
-                                <width>290</width>
-                                <height>435</height>
+                                <width>230</width>
+                                <height>345</height>
                                 <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
-                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
-                                <bordersize>20</bordersize>
                             </control>
         
                             <!-- 观看进度条 -->
                             <control type="progress">
                                 <visible>Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
                                 <left>30</left>
-                                <top>410</top>
-                                <width>250</width>
+                                <top>326</top>
+                                <width>210</width>
                                 <height>5</height>
                                 <info>ListItem.Property(SkinPercentPlayed)</info>
                                 <texturebg colordiffuse="20FFFFFF">colors/fm_white.png</texturebg>
@@ -1493,8 +1720,8 @@
                             <!-- 评分 -->
                             <control type="label">
                                 <left>13</left>
-                                <top>370</top>
-                                <width>260</width>
+                                <top>294</top>
+                                <width>210</width>
                                 <height>40</height>
                                 <align>right</align>
                                 <aligny>center</aligny>
@@ -1507,7 +1734,7 @@
                             <!-- 媒体类型图标 -->
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/film.png</texture>
@@ -1515,7 +1742,7 @@
                             </control>
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/tv.png</texture>
@@ -1525,8 +1752,8 @@
                             <!-- 标题 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>445</top>
-                                <width>310</width>
+                                <top>350</top>
+                                <width>250</width>
                                 <height>35</height>
                                 <align>center</align>
                                 <aligny>top</aligny>
@@ -1539,8 +1766,8 @@
                             <!-- 年份 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>480</top>
-                                <width>310</width>
+                                <top>392</top>
+                                <width>250</width>
                                 <height>25</height>
                                 <align>center</align>
                                 <aligny>center</aligny>
@@ -1554,19 +1781,14 @@
         
                     <!-- ==================== 选中布局 ==================== -->
                     <!-- 选中时放大到 110% -->
-                    <focusedlayout width="310" height="520">
+                    <focusedlayout width="270" height="430">
                         <control type="group">
-                            <depth>DepthContentPopout</depth>
-                            <width>310</width>
-                            <height>520</height>
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                                                <width>250</width>
+                            <height>430</height>
         
                             <!-- 焦点动画：放大 -->
-                            <animation type="Focus">
-                                <effect type="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="155,260" />
-                            </animation>
-                            <animation type="Unfocus">
-                                <effect type="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="155,260" />
-                            </animation>
         
                             <control type="group">
         
@@ -1578,18 +1800,19 @@
                                         </animation>
                                         <left>6</left>
                                         <top>-4</top>
-                                        <width>298</width>
-                                        <height>443</height>
+                                        <width>238</width>
+                                        <height>353</height>
                                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
-                                    </control>
+                                        <visible>Control.HasFocus(1007)</visible>
+                            </control>
                                     
                                     <control type="image">
                                         <left>10</left>
                                         <top>0</top>
-                                        <width>290</width>
-                                        <height>435</height>
+                                        <width>230</width>
+                                        <height>345</height>
                                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
@@ -1602,8 +1825,8 @@
                             <control type="progress">
                                 <visible>Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
                                 <left>30</left>
-                                <top>410</top>
-                                <width>250</width>
+                                <top>326</top>
+                                <width>210</width>
                                 <height>5</height>
                                 <info>ListItem.Property(SkinPercentPlayed)</info>
                                 <texturebg colordiffuse="20FFFFFF">colors/fm_white.png</texturebg>
@@ -1615,8 +1838,8 @@
                             <!-- 评分 -->
                             <control type="label">
                                 <left>13</left>
-                                <top>370</top>
-                                <width>260</width>
+                                <top>294</top>
+                                <width>210</width>
                                 <height>40</height>
                                 <align>right</align>
                                 <aligny>center</aligny>
@@ -1629,7 +1852,7 @@
                             <!-- 媒体类型图标 -->
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/film.png</texture>
@@ -1637,7 +1860,7 @@
                             </control>
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/tv.png</texture>
@@ -1647,8 +1870,8 @@
                             <!-- 标题 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>445</top>
-                                <width>310</width>
+                                <top>350</top>
+                                <width>250</width>
                                 <height>35</height>
                                 <align>center</align>
                                 <aligny>top</aligny>
@@ -1661,8 +1884,8 @@
                             <!-- 年份 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>480</top>
-                                <width>310</width>
+                                <top>392</top>
+                                <width>250</width>
                                 <height>25</height>
                                 <align>center</align>
                                 <aligny>center</aligny>
@@ -1676,7 +1899,10 @@
         
                     <!-- ==================== 内容源 ==================== -->
                     <!-- 调用插件接口获取最近加入的10部影片 -->
-                    <content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_documentaries&amp;limit=10</content>
+                                        <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),movie)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=movie&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),documentary)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=documentary&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),episode)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=episode&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+<content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_documentaries&amp;limit=10</content>
         
                     <!-- 滚动时间 -->
                     <scrolltime>200</scrolltime>
@@ -1691,7 +1917,7 @@
             <control type="group" id="807">
                 <control type="label">
                         <left>50</left>
-                        <top>3380</top>
+                        <top>4220</top>
                         <width>900</width>
                         <height>40</height>
                         <font>font_head</font>
@@ -1701,44 +1927,43 @@
                 <control type="list" id="1008">
                     <!-- 【关键】设置为横向滚动 -->
                     <orientation>horizontal</orientation>
+                    <wraparound>true</wraparound>
         
                     <!-- 位置和尺寸 -->
                     <left>30</left>
-                    <top>3440</top>
+                    <top>4280</top>
                     <width>1800</width>
                     <height>520</height>
         
                     <!-- 导航 -->
-                    <ondown>1001</ondown>  <!-- 向下到主海报墙 -->
+                    <ondown>1001</ondown>  <!-- 向下到 Emby 媒体库 -->
                     <onup>1007</onup>      <!-- 循环到自己 -->
         
                     <!-- ==================== 未选中布局 ==================== -->
                     <!-- 每个海报宽度 310，高度 520 -->
                     <!-- ==================== "继续观看"标题 ==================== -->
                     
-                    <itemlayout width="310" height="520">
+                    <itemlayout width="270" height="430">
                         <control type="group">
-                            <width>310</width>
-                            <height>520</height>
+                            <width>250</width>
+                            <height>430</height>
                             <!-- 方角海报 -->
         
                             <control type="image">
                                 <left>10</left>
                                 <top>0</top>
-                                <width>290</width>
-                                <height>435</height>
+                                <width>230</width>
+                                <height>345</height>
                                 <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
-                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
-                                <bordersize>20</bordersize>
                             </control>
         
                             <!-- 观看进度条 -->
                             <control type="progress">
                                 <visible>Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
                                 <left>30</left>
-                                <top>410</top>
-                                <width>250</width>
+                                <top>326</top>
+                                <width>210</width>
                                 <height>5</height>
                                 <info>ListItem.Property(SkinPercentPlayed)</info>
                                 <texturebg colordiffuse="20FFFFFF">colors/fm_white.png</texturebg>
@@ -1760,8 +1985,8 @@
                             <!-- 评分 -->
                             <control type="label">
                                 <left>13</left>
-                                <top>370</top>
-                                <width>260</width>
+                                <top>294</top>
+                                <width>210</width>
                                 <height>40</height>
                                 <align>right</align>
                                 <aligny>center</aligny>
@@ -1774,7 +1999,7 @@
                             <!-- 媒体类型图标 -->
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/film.png</texture>
@@ -1782,7 +2007,7 @@
                             </control>
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/tv.png</texture>
@@ -1792,8 +2017,8 @@
                             <!-- 标题 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>445</top>
-                                <width>310</width>
+                                <top>350</top>
+                                <width>250</width>
                                 <height>35</height>
                                 <align>center</align>
                                 <aligny>top</aligny>
@@ -1806,8 +2031,8 @@
                             <!-- 年份 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>480</top>
-                                <width>310</width>
+                                <top>392</top>
+                                <width>250</width>
                                 <height>25</height>
                                 <align>center</align>
                                 <aligny>center</aligny>
@@ -1821,19 +2046,14 @@
         
                     <!-- ==================== 选中布局 ==================== -->
                     <!-- 选中时放大到 110% -->
-                    <focusedlayout width="310" height="520">
+                    <focusedlayout width="270" height="430">
                         <control type="group">
-                            <depth>DepthContentPopout</depth>
-                            <width>310</width>
-                            <height>520</height>
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                                                <width>250</width>
+                            <height>430</height>
         
                             <!-- 焦点动画：放大 -->
-                            <animation type="Focus">
-                                <effect type="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="155,260" />
-                            </animation>
-                            <animation type="Unfocus">
-                                <effect type="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="155,260" />
-                            </animation>
         
                             <control type="group">
         
@@ -1845,18 +2065,19 @@
                                         </animation>
                                         <left>6</left>
                                         <top>-4</top>
-                                        <width>298</width>
-                                        <height>443</height>
+                                        <width>238</width>
+                                        <height>353</height>
                                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
-                                    </control>
+                                        <visible>Control.HasFocus(1008)</visible>
+                            </control>
                                     
                                     <control type="image">
                                         <left>10</left>
                                         <top>0</top>
-                                        <width>290</width>
-                                        <height>435</height>
+                                        <width>230</width>
+                                        <height>345</height>
                                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
@@ -1869,8 +2090,8 @@
                             <control type="progress">
                                 <visible>Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
                                 <left>30</left>
-                                <top>410</top>
-                                <width>250</width>
+                                <top>326</top>
+                                <width>210</width>
                                 <height>5</height>
                                 <info>ListItem.Property(SkinPercentPlayed)</info>
                                 <texturebg colordiffuse="20FFFFFF">colors/fm_white.png</texturebg>
@@ -1882,8 +2103,8 @@
                             <!-- 评分 -->
                             <control type="label">
                                 <left>13</left>
-                                <top>370</top>
-                                <width>260</width>
+                                <top>294</top>
+                                <width>210</width>
                                 <height>40</height>
                                 <align>right</align>
                                 <aligny>center</aligny>
@@ -1896,7 +2117,7 @@
                             <!-- 媒体类型图标 -->
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/film.png</texture>
@@ -1904,7 +2125,7 @@
                             </control>
                             <control type="image">
                                 <left>30</left>
-                                <top>372</top>
+                                <top>296</top>
                                 <width>40</width>
                                 <height>40</height>
                                 <texture>common/tv.png</texture>
@@ -1914,8 +2135,8 @@
                             <!-- 标题 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>445</top>
-                                <width>310</width>
+                                <top>350</top>
+                                <width>250</width>
                                 <height>35</height>
                                 <align>center</align>
                                 <aligny>top</aligny>
@@ -1928,8 +2149,8 @@
                             <!-- 年份 -->
                             <control type="label">
                                 <left>0</left>
-                                <top>480</top>
-                                <width>310</width>
+                                <top>392</top>
+                                <width>250</width>
                                 <height>25</height>
                                 <align>center</align>
                                 <aligny>center</aligny>
@@ -1943,7 +2164,10 @@
         
                     <!-- ==================== 内容源 ==================== -->
                     <!-- 调用插件接口获取最近加入的10部影片 -->
-                    <content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_sets&amp;limit=10</content>
+                                        <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),movie)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=movie&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),documentary)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=documentary&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),episode)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=episode&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+<content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_sets&amp;limit=10</content>
         
                     <!-- 滚动时间 -->
                     <scrolltime>200</scrolltime>
