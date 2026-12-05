@@ -902,6 +902,9 @@ def get_emby_resume(limit=24):
         listing.setArt(art)
         if item.get('percent'):
             listing.setProperty('ResumePercent', str(item['percent']))
+        if item.get('kodi_id'):
+            listing.setProperty('MFG.KodiId', str(item['kodi_id']))
+        listing.setProperty('MFG.MediaType', item['type'])
         file_path = item.get('file') or ''
         if file_path:
             listing.setProperty('IsPlayable', 'true')
@@ -911,6 +914,93 @@ def get_emby_resume(limit=24):
             list_items.append((url, listing, True))
     xbmcplugin.addDirectoryItems(HANDLE, list_items, len(list_items))
     xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=True)
+
+
+def _video_db_path():
+    try:
+        sqlite = getattr(library_access.get_access(), 'sqlite', None)
+        if sqlite is not None:
+            return str(sqlite.path)
+    except Exception as error:
+        log(f"Video DB path failed: {error}")
+    return ''
+
+
+def _resolve_media_file(kodi_id, media_type):
+    path = _video_db_path()
+    if not path or not kodi_id:
+        return ''
+    try:
+        import sqlite3
+        connection = sqlite3.connect(path)
+        try:
+            if media_type in ("movie", "documentary", "set"):
+                query = ('SELECT f.strFilename FROM movie m '
+                         'JOIN files f ON f.idFile = m.idFile WHERE m.idMovie = ?')
+            elif media_type == "episode":
+                query = ('SELECT f.strFilename FROM episode e '
+                         'JOIN files f ON f.idFile = e.idFile WHERE e.idEpisode = ?')
+            else:
+                return ''
+            row = connection.execute(query, (int(kodi_id),)).fetchone()
+            return row[0] if row and row[0] else ''
+        finally:
+            connection.close()
+    except Exception as error:
+        log(f"Resolve media file failed: {error}")
+        return ""
+
+
+def _set_playcount(kodi_id, media_type, playcount):
+    methods = {"movie": "VideoLibrary.SetMovieDetails",
+               "documentary": "VideoLibrary.SetMovieDetails",
+               "episode": "VideoLibrary.SetEpisodeDetails",
+               "tvshow": "VideoLibrary.SetTVShowDetails"}
+    id_keys = {"movie": "movieid", "documentary": "movieid",
+               "episode": "episodeid", "tvshow": "tvshowid"}
+    method = methods.get(media_type)
+    id_key = id_keys.get(media_type)
+    if not method or not id_key or not kodi_id:
+        return
+    payload = {"jsonrpc": "2.0", "id": 1, "method": method,
+               "params": {id_key: int(kodi_id), "playcount": int(playcount)}}
+    xbmc.executeJSONRPC(json.dumps(payload))
+
+
+def show_item_menu(kodi_id, media_type):
+    if not kodi_id or not media_type:
+        return
+    from lib import window_handler
+    options = [("播放", "play"), ("标记为已看", "watched"),
+               ("标记为未看", "unwatched"), ("删除", "delete")]
+    display = []
+    for label, action in options:
+        display.append({"label": label, "action": action, "is_active": False})
+    w = window_handler.DialogSelectWindow('Custom_1118_ItemMenu.xml', ADDON_PATH,
+                                          'Default', '1080i')
+    w.setItems(display)
+    w.doModal()
+    index = w.selected_index
+    del w
+    if index < 0 or index >= len(display):
+        return
+    action = display[index]["action"]
+    log(f"Item menu action={action} id={kodi_id} type={media_type}")
+    if action == "play":
+        target = _resolve_media_file(kodi_id, media_type)
+        if target:
+            xbmc.Player().play(target)
+        else:
+            notification("无法找到播放文件")
+    elif action == "watched":
+        _set_playcount(kodi_id, media_type, 1)
+        notification("已标记为已看")
+    elif action == "unwatched":
+        _set_playcount(kodi_id, media_type, 0)
+        notification("已标记为未看")
+    elif action == "delete":
+        xbmc.executebuiltin('RunScript(plugin.video.filteredmovies,?mode=delete_movie&id=%s&type=%s)'
+                            % (kodi_id, media_type))
 
 
 def launch_emby_library(tags, title):
@@ -1485,7 +1575,11 @@ def router(paramstring):
         get_emby_resume(params.get("limit") or 24)
         return
 
-    if mode == "emby_libraries":
+    if mode == "item_menu":
+        show_item_menu(params.get("id") or "", params.get("type") or "")
+        return
+
+
         get_emby_libraries()
         return
 

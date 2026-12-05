@@ -222,6 +222,7 @@
                     <height>520</height>
         
                     <!-- 导航 -->
+                    <oncontextmenu>RunScript(plugin.video.filteredmovies,?mode=item_menu&amp;id=$INFO[ListItem.Property(MFG.KodiId)]&amp;type=$INFO[ListItem.Property(MFG.MediaType)])</oncontextmenu>
                     <ondown>1010</ondown>  <!-- 向下到 Emby 继续观看 -->
                     <onup>1001</onup>      <!-- 循环到自己 -->
         
@@ -505,6 +506,7 @@
                     <top>840</top>
                     <width>1800</width>
                     <height>320</height>
+                    <oncontextmenu>RunScript(plugin.video.filteredmovies,?mode=item_menu&amp;id=$INFO[ListItem.Property(MFG.KodiId)]&amp;type=$INFO[ListItem.Property(MFG.MediaType)])</oncontextmenu>
                     <ondown>1009</ondown>
                     <onup>1002</onup>
                     <content>plugin://plugin.video.filteredmovies/?mode=emby_resume&amp;limit=24</content>

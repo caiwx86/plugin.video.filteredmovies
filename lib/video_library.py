@@ -860,6 +860,12 @@ def get_items(access, filters=None, limit=500):
 def create_list_item(m):
     li = xbmcgui.ListItem(label=m["title"])
     li.setContentLookup(False)
+    media_type_value = m.get("media_type", "movie")
+    kodi_id = m.get("movieid") if media_type_value in ("movie", "documentary") else (
+        m.get("tvshowid") if media_type_value == "tvshow" else m.get("setid"))
+    if kodi_id:
+        li.setProperty("MFG.KodiId", str(kodi_id))
+    li.setProperty("MFG.MediaType", media_type_value)
     # 续看进度百分比（继续观看卡片使用）
     try:
         resume = float(m.get("resume") or 0)
