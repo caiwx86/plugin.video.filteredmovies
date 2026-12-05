@@ -111,6 +111,14 @@ def build_filter(filters=None, media_type=None):
             "value": library_tag,
         })
 
+    # 快捷筛选：未看
+    if get_filter_val(filters, "chip.unwatched") and media_type in ("movie", "tvshow"):
+        rules.append({
+            "field": "playcount",
+            "operator": "is",
+            "value": "0",
+        })
+
     # 类型（genre，支持多选）
     genre_val = get_filter_val(filters, "filter.genre")
     if genre_val and genre_val != "类型":

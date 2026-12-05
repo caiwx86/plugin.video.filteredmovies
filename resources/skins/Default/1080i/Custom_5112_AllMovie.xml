@@ -244,6 +244,19 @@
                         <label>$INFO[Window(Home).Property(MFG.Label.6006)]</label>
                     </control>
                     <!-- 纪录片 (Documentary) - Selected -->
+                    <control type="button" id="9001">
+                        <width>100</width>
+                        <height>32</height>
+                        <font>font13</font>
+                        <textcolor>$INFO[Window(Home).Property(MFG.ChipColor.Unwatched)]</textcolor>
+                        <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
+                        <texturefocus></texturefocus>
+                        <texturenofocus></texturenofocus>
+                        <textoffsetx>5</textoffsetx>
+                        <align>left</align>
+                        <onclick>RunScript(plugin.video.filteredmovies,?mode=toggle_chip&amp;chip=unwatched)</onclick>
+                        <label>未看</label>
+                    </control>
                     <control type="button" id="1099">
                         <width>110</width>
                         <height>32</height>

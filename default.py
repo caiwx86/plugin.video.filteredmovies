@@ -1050,6 +1050,9 @@ def _filter_query(t9_input=""):
             if val is not None:
                 filters[group] = val
 
+    if xbmcgui.Window(10000).getProperty("MFG.Chip.Unwatched") == "true":
+        filters["chip.unwatched"] = True
+
     library_tags = xbmcgui.Window(10000).getProperty("MFG.LibraryTags")
     if library_tags:
         try:
@@ -1424,6 +1427,21 @@ def router(paramstring):
 
     if mode == "launch_mediatype_view":
         launch_mediatype_view(params.get("mediatype", "movie"))
+        return
+
+    if mode == "toggle_chip":
+        home = xbmcgui.Window(10000)
+        chip = (params.get("chip") or "").strip()
+        if chip:
+            prop = "MFG.Chip." + chip.capitalize()
+            color_prop = "MFG.ChipColor." + chip.capitalize()
+            active = home.getProperty(prop) == "true"
+            home.setProperty(prop, "false" if active else "true")
+            home.setProperty(color_prop, "" if active else
+                             (home.getProperty("MFG.FocusColor") or "FFEB9E17"))
+            home.setProperty("MFG.ReloadID", "clear_" + uuid.uuid4().hex)
+            xbmc.sleep(150)
+            home.setProperty("MFG.ReloadID", uuid.uuid4().hex)
         return
 
     if mode == "emby_libraries":
