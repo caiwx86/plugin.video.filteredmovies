@@ -42,9 +42,28 @@ def load_skip_data():
         log(f"Error loading skip data: {e}")
         return {}
 
+class TransparentOverlay(xbmcgui.WindowXML):
+    """Windows 平台的透明遮罩：PGS 字幕在缩放的画面里被裁切时的修复用窗口。"""
+
+    def __init__(self, *args, **kwargs):
+        self.should_close = False
+        self.close_action_id = None
+        xbmcgui.WindowXML.__init__(self, *args, **kwargs)
+
+    def onInit(self):
+        pass
+
+    def onAction(self, action):
+        # 收到任何按键操作就关闭自己，由 PlayerMonitor 转发给播放器
+        self.close_action_id = action.getId()
+        self.should_close = True
+
+
 class PlayerMonitor(xbmc.Player):
     def __init__(self):
         xbmc.Player.__init__(self)
+        self.transparent_overlay = None
+        self.last_overlay_close_time = 0
         self.current_outro_time = None
         self.outro_triggered = False
         self.outro_countdown_start = None
@@ -296,6 +315,110 @@ class PlayerMonitor(xbmc.Player):
         except Exception as e:
             log(f"Error loading ISO subtitles: {e}")
 
+    def get_video_zoom(self):
+        try:
+            result = json.loads(xbmc.executeJSONRPC(json.dumps({
+                "jsonrpc": "2.0", "method": "Player.GetViewMode", "id": "viewmode"})))
+            if 'result' in result and 'zoom' in result['result']:
+                return float(result['result']['zoom'])
+        except Exception:
+            pass
+        return 1.0
+
+    def get_screen_aspect_ratio(self):
+        try:
+            width = float(xbmc.getInfoLabel('System.ScreenWidth'))
+            height = float(xbmc.getInfoLabel('System.ScreenHeight'))
+            if height > 0:
+                return width / height
+        except Exception:
+            pass
+        return 0.0
+
+    def close_transparent_overlay(self):
+        if not self.transparent_overlay:
+            return
+        try:
+            self.transparent_overlay.close()
+        except Exception as e:
+            log(f"Error closing transparent overlay: {e}", xbmc.LOGERROR)
+        finally:
+            self.transparent_overlay = None
+
+    def show_transparent_overlay(self):
+        if self.transparent_overlay:
+            return
+        try:
+            self.transparent_overlay = TransparentOverlay(
+                'script-transparent-overlay.xml', ADDON_PATH, 'Default', '1080i')
+            self.transparent_overlay.show()
+        except Exception as e:
+            log(f"Error showing transparent overlay: {e}", xbmc.LOGERROR)
+
+    def check_overlay_visibility(self):
+        """Windows 平台：画面缩放且无其他 OSD 时显示透明遮罩，并把按键转发给播放器。"""
+        if self.transparent_overlay and self.transparent_overlay.should_close:
+            action_id = self.transparent_overlay.close_action_id
+            self.close_transparent_overlay()
+            self.last_overlay_close_time = time.time()
+            if xbmcgui.getCurrentWindowId() == 10000:
+                xbmc.executebuiltin("ActivateWindow(fullscreenvideo)")
+            action_map = {
+                1: "stepback", 2: "stepforward", 3: "bigstepforward", 4: "bigstepback",
+                5: "pageup", 6: "pagedown", 7: "osd", 8: "highlight", 9: "parentdir",
+                10: "back", 11: "info", 13: "stop", 14: "skipnext", 15: "skipprevious",
+                18: "fullscreen", 19: "aspectratio", 20: "stepforward", 21: "stepback",
+                22: "bigstepforward", 23: "bigstepback", 24: "osd", 25: "showsubtitles",
+                26: "nextsubtitle", 36: "fullscreen", 76: "smallstepback",
+                77: "fastforward", 78: "rewind", 79: "play", 88: "volumeup",
+                89: "volumedown", 91: "mute", 92: "back",
+                100: "leftclick", 101: "rightclick", 102: "middleclick",
+                103: "doubleclick", 104: "wheelup", 105: "wheeldown",
+                106: "mousedrag", 107: "mousemove",
+            }
+            action_str = action_map.get(action_id)
+            if action_str:
+                xbmc.executebuiltin(f"Action({action_str})")
+            else:
+                log(f"Unmapped overlay action ID: {action_id}", xbmc.LOGWARNING)
+            return
+
+        if time.time() - self.last_overlay_close_time < 1.5:
+            return
+
+        # 仅 Windows 平台启用
+        if not xbmc.getCondVisibility("System.Platform.Windows"):
+            return
+
+        if not self.isPlayingVideo():
+            if self.transparent_overlay:
+                self.close_transparent_overlay()
+            return
+
+        should_show = False
+        if self.get_screen_aspect_ratio() > 1.8 and self.get_video_zoom() > 1.01:
+            if xbmc.getCondVisibility("Window.IsActive(fullscreenvideo)"):
+                has_osd = xbmc.getCondVisibility("Window.IsVisible(videoosd)")
+                has_seekbar = (xbmc.getCondVisibility("Window.IsVisible(seekbar)") or
+                               xbmc.getCondVisibility("Window.IsVisible(playercontrols)"))
+                has_dialog = xbmc.getCondVisibility("System.HasActiveModalDialog")
+                should_show = not (has_osd or has_seekbar or has_dialog)
+            elif self.transparent_overlay:
+                should_show = True
+
+        if self.transparent_overlay:
+            if not should_show:
+                self.close_transparent_overlay()
+        elif should_show:
+            self.show_transparent_overlay()
+
+    def onPlayBackStopped(self):
+        self.close_transparent_overlay()
+
+    def onPlayBackEnded(self):
+        self.close_transparent_overlay()
+
+
 class SkipCountdownWindow(xbmcgui.WindowXMLDialog):
     def __init__(self, *args, **kwargs):
         xbmcgui.WindowXMLDialog.__init__(self, *args, **kwargs)
@@ -392,6 +515,17 @@ if __name__ == '__main__':
     threading.Thread(target=warmup_xml_cache).start()
 
     init_skin_properties()
+
+    # 预热筛选按钮可用性（按片库内容隐藏空筛选项），避免首次打开窗口卡顿
+    def _warmup_availability():
+        try:
+            from lib.window_handler import _update_filter_availability
+            _update_filter_availability(force=True)
+            log("Filter availability pre-warmed")
+        except Exception as error:
+            log(f"Filter availability pre-warm failed: {error}")
+
+    threading.Thread(target=_warmup_availability).start()
     monitor = xbmc.Monitor()
     player = PlayerMonitor()
     
@@ -420,6 +554,12 @@ if __name__ == '__main__':
             log(f"Style setting changed from {last_style} to {current_style}. Re-evaluating rounded settings.")
             last_style = current_style
             set_rounded()
+
+        # Windows 透明遮罩修复（其他平台内部直接返回）
+        try:
+            player.check_overlay_visibility()
+        except Exception as error:
+            log(f"Overlay check failed: {error}", xbmc.LOGERROR)
 
         current_tick_time = time.time()
         dt = current_tick_time - last_tick_time

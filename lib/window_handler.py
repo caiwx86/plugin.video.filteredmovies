@@ -256,18 +256,162 @@ _DEFAULT_LABELS = {
 }
 
 
-def _update_filter_availability():
-    """设置筛选按钮可用性属性。海报墙窗口依赖这些属性决定按钮显隐，
-    默认全部可见，避免因类型/地区名称差异导致筛选项消失。"""
+_AVAIL_CACHE_TIME = 0
+_AVAIL_CACHE_TTL = 300
+
+# 类型别名：数据库里可能是中文或英文名称
+_GENRE_ALIASES = {
+    '动作': ('动作', 'action'),
+    '喜剧': ('喜剧', 'comedy'),
+    '爱情': ('爱情', 'romance'),
+    '科幻': ('科幻', 'science fiction', 'sci-fi', 'sci-fi & fantasy'),
+    '犯罪': ('犯罪', 'crime'),
+    '冒险': ('冒险', 'adventure'),
+    '剧情': ('剧情', 'drama'),
+    '恐怖': ('恐怖', 'horror'),
+    '动画': ('动画', 'animation', 'anime'),
+    '战争': ('战争', 'war', 'war & politics'),
+    '悬疑': ('悬疑', 'mystery', 'thriller'),
+    '历史': ('历史', 'history'),
+    '音乐': ('音乐', 'music'),
+}
+
+# 地区别名：界面用中文，数据库一般是英文国家名
+_REGION_ALIASES = {
+    '内地': ('china', 'cn'),
+    '中国香港': ('hong kong', 'hk'),
+    '中国台湾': ('taiwan', 'tw'),
+    '美国': ('united states', 'usa', 'us'),
+    '日本': ('japan', 'jp'),
+    '韩国': ('south korea', 'korea', 'kr'),
+    '泰国': ('thailand', 'th'),
+    '印度': ('india', 'in'),
+    '英国': ('united kingdom', 'uk', 'gb'),
+    '法国': ('france', 'fr'),
+    '德国': ('germany', 'de'),
+    '俄罗斯': ('russia', 'ru'),
+    '加拿大': ('canada', 'ca'),
+}
+
+
+def _split_multi_value(value):
+    return [part.strip() for part in str(value or '').split('/') if part.strip()]
+
+
+def _scan_sqlite(access):
+    """SQLite 直连时直接读库，返回 (genres, regions)。"""
+    sqlite = getattr(access, 'sqlite', None)
+    if not sqlite:
+        return None, None
+    import sqlite3
+    try:
+        connection = sqlite3.connect(str(sqlite.path))
+    except Exception as error:
+        log(f"Availability SQLite open failed: {error}")
+        return None, None
+    try:
+        genres = set()
+        for table in ('movie_view', 'tvshow_view'):
+            try:
+                for (value,) in connection.execute(f'SELECT c14 FROM {table} WHERE c14 IS NOT NULL'):
+                    genres.update(_split_multi_value(value))
+            except Exception:
+                continue
+        regions = set()
+        try:
+            for (value,) in connection.execute('SELECT c21 FROM movie_view WHERE c21 IS NOT NULL'):
+                regions.update(_split_multi_value(value))
+        except Exception:
+            pass
+        return genres, regions
+    finally:
+        connection.close()
+
+
+def _scan_jsonrpc(access):
+    """JSON-RPC 模式：用 GetGenres 拿类型；地区不做扫描（保持全部可见）。"""
+    if not access or not access.available:
+        return None
+    genres = set()
+    for media in ('movie', 'tvshow'):
+        data = access.read({
+            "jsonrpc": "2.0", "id": "genres_" + media,
+            "method": "VideoLibrary.GetGenres", "params": {"type": media},
+        }) or {}
+        for item in data.get('genres') or []:
+            label = (item.get('label') or '').strip()
+            if label:
+                genres.add(label)
+    return genres or None
+
+
+def _match_aliases(values, aliases):
+    lowered = {str(v).strip().lower() for v in values}
+    return any(alias in lowered for alias in aliases)
+
+
+def _update_filter_availability(force=False):
+    """按片库内容设置筛选按钮可见性（MFG.HasGenre.* / MFG.HasRegion.*）。"""
+    global _AVAIL_CACHE_TIME
+    now = time.time()
+    if not force and now - _AVAIL_CACHE_TIME < _AVAIL_CACHE_TTL:
+        return
+    _AVAIL_CACHE_TIME = now
+
+    from . import library_access
+    access = library_access.get_access()
+    genres, regions = _scan_sqlite(access)
+    if genres is None:
+        genres = _scan_jsonrpc(access)
+
     home = xbmcgui.Window(10000)
     home.setProperty('MFG.HasGenre', 'true')
     home.setProperty('MFG.HasRegion', 'true')
-    for group, prefix in (('filter.genre', 'MFG.HasGenre'), ('filter.region', 'MFG.HasRegion')):
-        for btn_id in FILTER_MAP.get(group, {}).get('mapping', {}).values():
-            home.setProperty(f'{prefix}.{btn_id}', 'true')
-        default_id = FILTER_MAP.get(group, {}).get('default')
-        if default_id:
-            home.setProperty(f'{prefix}.{default_id}', 'true')
+
+    genre_map = FILTER_MAP.get('filter.genre', {}).get('mapping', {})
+    all_genre_aliases = set()
+    for aliases in _GENRE_ALIASES.values():
+        all_genre_aliases.update(aliases)
+    known_genres = set()
+    for value, btn_id in genre_map.items():
+        if value == '其他':
+            continue
+        aliases = _GENRE_ALIASES.get(value, (value,))
+        known_genres.update(aliases)
+        visible = 'true' if not genres else ('true' if _match_aliases(genres, aliases) else 'false')
+        home.setProperty(f'MFG.HasGenre.{btn_id}', visible)
+    other_genre_id = genre_map.get('其他')
+    if other_genre_id:
+        if not genres:
+            home.setProperty(f'MFG.HasGenre.{other_genre_id}', 'true')
+        else:
+            unmapped = {g for g in genres if g.lower() not in known_genres}
+            home.setProperty(f'MFG.HasGenre.{other_genre_id}', 'true' if unmapped else 'false')
+    genre_default = FILTER_MAP.get('filter.genre', {}).get('default')
+    if genre_default:
+        home.setProperty(f'MFG.HasGenre.{genre_default}', 'true')
+
+    region_map = FILTER_MAP.get('filter.region', {}).get('mapping', {})
+    known_regions = set()
+    for value, btn_id in region_map.items():
+        if value == '其他':
+            continue
+        aliases = _REGION_ALIASES.get(value, (value,))
+        known_regions.update(aliases)
+        visible = 'true' if not regions else ('true' if _match_aliases(regions, aliases) else 'false')
+        home.setProperty(f'MFG.HasRegion.{btn_id}', visible)
+    other_region_id = region_map.get('其他')
+    if other_region_id:
+        if not regions:
+            home.setProperty(f'MFG.HasRegion.{other_region_id}', 'true')
+        else:
+            unmapped = {r for r in regions if r.lower() not in known_regions}
+            home.setProperty(f'MFG.HasRegion.{other_region_id}', 'true' if unmapped else 'false')
+    region_default = FILTER_MAP.get('filter.region', {}).get('default')
+    if region_default:
+        home.setProperty(f'MFG.HasRegion.{region_default}', 'true')
+
+    log(f"[AVAIL] genres={len(genres or ())} regions={len(regions or ())}")
 
 
 def _set_filter_labels():
