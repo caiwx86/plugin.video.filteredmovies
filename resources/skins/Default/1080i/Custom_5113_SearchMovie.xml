@@ -112,7 +112,7 @@
                     <onright>9000</onright>
                     <ondown>SetFocus(9999,0)</ondown>
                     <orientation>vertical</orientation>
-                    <itemlayout width="95" height="65">
+                    <itemlayout width="95" height="400">
                         <control type="image">
                             <width>88</width>
                             <height>62</height>
@@ -124,11 +124,12 @@
                             <align>center</align>
                             <aligny>center</aligny>
                             <font>font_mini</font>
-                            <label>$INFO[ListItem.Label]</label>
+                            <top>0</top>
+                                <label>$INFO[ListItem.Label]</label>
                             <textcolor>FFFFFFFF</textcolor>
                         </control>
                     </itemlayout>
-                    <focusedlayout width="95" height="65">
+                    <focusedlayout width="95" height="400">
                         <control type="image">
                             <width>88</width>
                             <height>62</height>
@@ -140,7 +141,8 @@
                             <align>center</align>
                             <aligny>center</aligny>
                             <font>font_mini</font>
-                            <label>$INFO[ListItem.Label]</label>
+                            <top>0</top>
+                                <label>$INFO[ListItem.Label]</label>
                             <textcolor>FFFFFFFF</textcolor>
                         </control>
                     </focusedlayout>
@@ -217,7 +219,7 @@
             </animation>
             <scrolltime>200</scrolltime>
             <!-- 每个格子的高度拉高一点，给标题留空间 -->
-            <itemlayout width="235" height="387">
+            <itemlayout width="235" height="400">
                 <control type="group">
                     <width>235</width>
                     <height>387</height>
@@ -273,9 +275,9 @@
                     </control>
                     <control type="label">
                         <left>1</left>
-                        <top>346</top>
+                        <top>372</top>
                         <width>235</width>
-                        <height>23</height>
+                        <height>22</height>
                         <align>center</align>
                         <aligny>center</aligny>
                         <font>font10</font>
@@ -315,9 +317,9 @@
                         <visible>!String.IsEmpty(ListItem.Rating)</visible>
                     </control>
                     <control type="label">
-                        <top>315</top>
+                        <top>334</top>
                         <width>235</width>
-                        <height>30</height>
+                        <height>34</height>
                         <align>center</align>
                         <aligny>top</aligny>
                         <wrapmultiline>true</wrapmultiline>
@@ -360,7 +362,7 @@
 
                 </control>
             </itemlayout>
-            <focusedlayout width="235" height="387">
+            <focusedlayout width="235" height="400">
                 <control type="group">
                                 <width>235</width>
                     <height>387</height>
@@ -448,9 +450,9 @@
                     </control>
                     <control type="label">
                         <left>1</left>
-                        <top>346</top>
+                        <top>372</top>
                         <width>235</width>
-                        <height>23</height>
+                        <height>22</height>
                         <align>center</align>
                         <aligny>center</aligny>
                         <font>font10</font>
@@ -490,9 +492,9 @@
                         <visible>!String.IsEmpty(ListItem.Rating)</visible>
                     </control>
                     <control type="label">
-                        <top>315</top>
+                        <top>334</top>
                         <width>235</width>
-                        <height>30</height>
+                        <height>34</height>
                         <align>center</align>
                         <aligny>top</aligny>
                         <wrapmultiline>true</wrapmultiline>
