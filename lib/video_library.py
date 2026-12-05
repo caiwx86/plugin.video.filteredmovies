@@ -111,112 +111,95 @@ def build_filter(filters=None, media_type=None):
             "value": library_tag,
         })
 
-    # 类型（genre）
-    genre = get_filter_val(filters, "filter.genre")
-    if genre and genre != "类型": # 默认值
-        if genre == "其他":
-            # 静态定义的“其他”类型列表 (数据库中存在，但不在常规筛选按钮中的类型)
-            # 逻辑：只要包含这些类型中的任意一个，就显示在“其他”里
-            other_genres = [
-                "奇幻", "家庭", "西部", "电视电影", 
-                "Sci-Fi & Fantasy", "War & Politics", "惊悚"
-            ]
-            
-            or_rules = []
-            for og in other_genres:
-                or_rules.append({
-                    "field": "genre",
-                    "operator": "contains",
-                    "value": og
-                })
-            
-            if or_rules:
-                rules.append({"or": or_rules})
-        else:
-            # 处理特殊类型的映射 (例如 Kodi 剧集中的英文组合类型)
+    # 类型（genre，支持多选）
+    genre_val = get_filter_val(filters, "filter.genre")
+    if genre_val and genre_val != "类型":
+        genre_values = genre_val if isinstance(genre_val, list) else [genre_val]
+        genre_rules = []
+        other_genres = ["奇幻", "家庭", "西部", "电视电影",
+                        "Sci-Fi & Fantasy", "War & Politics", "惊悚"]
+        for genre in genre_values:
+            if not genre:
+                continue
+            if genre == "其他":
+                for other in other_genres:
+                    genre_rules.append({
+                        "field": "genre",
+                        "operator": "contains",
+                        "value": other,
+                    })
+                continue
             search_values = [genre]
             if genre == "科幻":
                 search_values.append("Sci-Fi & Fantasy")
             elif genre == "战争":
                 search_values.append("War & Politics")
-            
-            if len(search_values) == 1:
-                rules.append({
+            for value in search_values:
+                genre_rules.append({
                     "field": "genre",
-                    "operator": "contains", 
-                    "value": genre
+                    "operator": "contains",
+                    "value": value,
                 })
+        if genre_rules:
+            if len(genre_rules) == 1:
+                rules.append(genre_rules[0])
             else:
-                or_rules = []
-                for v in search_values:
-                    or_rules.append({
-                        "field": "genre",
-                        "operator": "contains",
-                        "value": v
-                    })
-                rules.append({"or": or_rules})
+                rules.append({"or": genre_rules})
 
-    # 地区（region）
-    # 尝试对所有类型应用地区筛选
-    region = get_filter_val(filters, "filter.region")
-    if region and region != "地区": # 默认值
-        if region == "其他":
-            # 排除列表中的所有已知国家/地区
-            # 注意：这里要排除的是 Skin 中已有的选项对应的 Kodi 数据库值
-            exclude_regions = [
-                "China", "Hong Kong", "Taiwan", 
-                "United States", "Japan", "South Korea", 
-                "Thailand", "India", "United Kingdom", 
-                "France", "Germany", "Russia", "Canada"
-            ]
-            for er in exclude_regions:
-                if media_type == "tvshow":
-                    rules.append({
-                        "field": "tag",
-                        "operator": "doesnotcontain",
-                        "value": er
-                    })
-                elif media_type == "set":
-                    pass # 电影集单独处理
-                else:
-                    rules.append({
-                        "field": "country",
-                        "operator": "doesnotcontain",
-                        "value": er
-                    })
-        else:
-            # 映射常见国家/地区名称差异 (Skin -> Kodi DB)
-            if region == "内地": region = "China" # 或者 "China"，取决于数据库
-            elif region == "中国香港": region = "Hong Kong"
-            elif region == "中国台湾": region = "Taiwan"
-            elif region == "美国": region = "United States"
-            elif region == "日本": region = "Japan"
-            elif region == "韩国": region = "South Korea"
-            elif region == "泰国": region = "Thailand"
-            elif region == "印度": region = "India"
-            elif region == "英国": region = "United Kingdom"
-            elif region == "法国": region = "France"
-            elif region == "德国": region = "Germany"
-            elif region == "俄罗斯": region = "Russia"
-            elif region == "加拿大": region = "Canada"
-            
-            # 如果数据库使用 "China" 但界面发送 "内地"，则回退处理
-            # 假设数据库使用英文名称，基于之前的代码 "USA" -> "United States"
-            
+    # 地区（region，支持多选）
+    region_val = get_filter_val(filters, "filter.region")
+    if region_val and region_val != "地区":
+        region_values = region_val if isinstance(region_val, list) else [region_val]
+        region_rules = []
+        region_alias = {
+            "内地": "China",
+            "中国香港": "Hong Kong",
+            "中国台湾": "Taiwan",
+            "美国": "United States",
+            "日本": "Japan",
+            "韩国": "South Korea",
+            "泰国": "Thailand",
+            "印度": "India",
+            "英国": "United Kingdom",
+            "法国": "France",
+            "德国": "Germany",
+            "俄罗斯": "Russia",
+            "加拿大": "Canada",
+        }
+        exclude_regions = ["China", "Hong Kong", "Taiwan", "United States",
+                           "Japan", "South Korea", "Thailand", "India",
+                           "United Kingdom", "France", "Germany", "Russia",
+                           "Canada"]
+        for region in region_values:
+            if not region:
+                continue
+            if region == "其他":
+                for name in exclude_regions:
+                    if media_type == "tvshow":
+                        region_rules.append({
+                            "field": "tag", "operator": "doesnotcontain",
+                            "value": name})
+                    elif media_type == "set":
+                        continue
+                    else:
+                        region_rules.append({
+                            "field": "country", "operator": "doesnotcontain",
+                            "value": name})
+                continue
+            mapped = region_alias.get(region, region)
             if media_type == "tvshow":
-                rules.append({
-                    "field": "tag",
-                    "operator": "contains",
-                    "value": region
-                })
+                region_rules.append({
+                    "field": "tag", "operator": "contains", "value": mapped})
             elif media_type == "set":
-                pass # 电影集单独处理
+                continue
             else:
-                rules.append({
-                    "field": "country",
-                    "operator": "contains",
-                    "value": region
-                })
+                region_rules.append({
+                    "field": "country", "operator": "contains", "value": mapped})
+        if region_rules:
+            if len(region_rules) == 1:
+                rules.append(region_rules[0])
+            else:
+                rules.append({"or": region_rules})
 
     # 首字母（title startswith）
     letter = get_filter_val(filters, "filter.letter")
@@ -227,28 +210,47 @@ def build_filter(filters=None, media_type=None):
             "value": letter
         })
 
-    # 年份（year）
+    # 年份（year，支持多选）
     year_val = get_filter_val(filters, "filter.year")
-    if year_val and year_val != "年份": # 默认值
+    if year_val and year_val != "年份":
+        year_values = year_val if isinstance(year_val, list) else [year_val]
         current_year = datetime.datetime.now().year
-        if year_val == "今年":
-            rules.append({"field": "year", "operator": "is", "value": str(current_year)})
-        elif year_val == "2020年代":
-            rules.append({"field": "year", "operator": "between", "value": ["2020", "2029"]})
-        elif year_val == "2010年代":
-            rules.append({"field": "year", "operator": "between", "value": ["2010", "2019"]})
-        elif year_val == "2000年代":
-            rules.append({"field": "year", "operator": "between", "value": ["2000", "2009"]})
-        elif year_val == "90年代":
-            rules.append({"field": "year", "operator": "between", "value": ["1990", "1999"]})
-        elif year_val == "80年代":
-            rules.append({"field": "year", "operator": "between", "value": ["1980", "1989"]})
-        elif year_val == "70年代":
-            rules.append({"field": "year", "operator": "between", "value": ["1970", "1979"]})
-        elif year_val == "60年代":
-            rules.append({"field": "year", "operator": "between", "value": ["1960", "1969"]})
-        elif year_val == "更早":
-            rules.append({"field": "year", "operator": "lessthan", "value": "1960"})
+        year_rules = []
+        for value in year_values:
+            if not value:
+                continue
+            if value == "今年":
+                year_rules.append({"field": "year", "operator": "is",
+                                   "value": str(current_year)})
+            elif value == "2020年代":
+                year_rules.append({"field": "year", "operator": "between",
+                                   "value": ["2020", "2029"]})
+            elif value == "2010年代":
+                year_rules.append({"field": "year", "operator": "between",
+                                   "value": ["2010", "2019"]})
+            elif value == "2000年代":
+                year_rules.append({"field": "year", "operator": "between",
+                                   "value": ["2000", "2009"]})
+            elif value == "90年代":
+                year_rules.append({"field": "year", "operator": "between",
+                                   "value": ["1990", "1999"]})
+            elif value == "80年代":
+                year_rules.append({"field": "year", "operator": "between",
+                                   "value": ["1980", "1989"]})
+            elif value == "70年代":
+                year_rules.append({"field": "year", "operator": "between",
+                                   "value": ["1970", "1979"]})
+            elif value == "60年代":
+                year_rules.append({"field": "year", "operator": "between",
+                                   "value": ["1960", "1969"]})
+            elif value == "更早":
+                year_rules.append({"field": "year", "operator": "lessthan",
+                                   "value": "1960"})
+        if year_rules:
+            if len(year_rules) == 1:
+                rules.append(year_rules[0])
+            else:
+                rules.append({"or": year_rules})
 
     # 评分 (rating) - Multi-select
     def check_rating(key):

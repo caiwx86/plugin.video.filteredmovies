@@ -1040,6 +1040,11 @@ def _filter_query(t9_input=""):
                 val = obj['value']
                 if val:
                     filters[f"{group}.{val}"] = True
+        elif isinstance(item, list):
+            values = [obj.get('value') for obj in item
+                      if obj.get('value')]
+            if values:
+                filters[group] = values
         else:
             val = item['value']
             if val is not None:
