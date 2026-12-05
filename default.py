@@ -869,6 +869,8 @@ def get_emby_libraries():
             art['poster'] = library['image']
         item.setArt(art)
         item.setProperty('IsPlayable', 'false')
+        item.setProperty('MFG.LibraryTag', library['tag'])
+        item.setProperty('MFG.LibraryTitle', library['name'])
         tags = library.get('tags') or [library['tag']]
         url = ('plugin://plugin.video.filteredmovies/?mode=launch_emby_library'
                '&tags=%s&title=%s' % (urllib.parse.quote(json.dumps(tags)),
