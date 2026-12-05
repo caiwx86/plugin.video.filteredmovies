@@ -1,0 +1,133 @@
+name: Build & release (Kodi 19+ / CoreELEC)
+
+# Every push to main builds the add-on and publishes an installable version:
+#   * GitHub Release  -> plugin.video.filteredmovies-<version>.zip
+#                        (+ addons.xml / addons.xml.md5 for a Kodi file repository)
+#   * gh-pages branch -> Kodi file repository (addons.xml + plugin.video.filteredmovies-<version>.zip)
+#                        usable as a Kodi "file source":
+#                        https://raw.githubusercontent.com/<owner>/<repo>/gh-pages/
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    env:
+      ADDON_ID: plugin.video.filteredmovies
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve version
+        id: ver
+        run: |
+          set -euo pipefail
+          base="$(python3 -c 'import xml.etree.ElementTree as ET; print(ET.parse("addon.xml").getroot().get("version", ""))')"
+          if [ -z "$base" ]; then echo "addon.xml version not found" >&2; exit 1; fi
+          version="${base}.${GITHUB_RUN_NUMBER}"
+          echo "base=${base}" >> "$GITHUB_OUTPUT"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "Building ${version} (base ${base})"
+
+      - name: Skip if already released
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.ver.outputs.version }}" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build add-on zip and Kodi repository files
+        if: steps.check.outputs.exists != 'true'
+        run: |
+          set -euo pipefail
+          version="${{ steps.ver.outputs.version }}"
+          addon="$ADDON_ID"
+          rm -rf build dist repo
+          mkdir -p "build/$addon" dist "repo/$addon" repo/zips
+          rsync -a \
+            --exclude '.git' --exclude '.github' --exclude '.gitignore' \
+            --exclude 'build' --exclude 'dist' --exclude 'repo' \
+            --exclude '__pycache__' --exclude '*.pyc' --exclude '*.zip' --exclude '.DS_Store' \
+            ./ "build/$addon"/
+          python3 - "build/$addon/addon.xml" "$version" <<'PY'
+          import re, sys
+          path, version = sys.argv[1], sys.argv[2]
+          text = open(path, encoding="utf-8").read()
+          new, n = re.subn(r'(<addon\b[^>]*\bversion=")[^"]+"', r'\g<1>' + version + '"', text, count=1)
+          if n != 1:
+              raise SystemExit("could not patch addon version")
+          open(path, "w", encoding="utf-8").write(new)
+          PY
+          ( cd build && zip -qr "../dist/${addon}-${version}.zip" "$addon" )
+          cp "dist/${addon}-${version}.zip" "repo/$addon/"
+          cp "dist/${addon}-${version}.zip" repo/zips/
+          {
+            echo '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            echo '<addons>'
+            cat "build/$addon/addon.xml"
+            printf '\n</addons>\n'
+          } > repo/addons.xml
+          md5sum repo/addons.xml | awk '{print $1}' > repo/addons.xml.md5
+          cp repo/addons.xml repo/addons.xml.md5 dist/
+          ls -l dist "repo/$addon"
+
+      - name: Create GitHub release
+        if: steps.check.outputs.exists != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${{ steps.ver.outputs.version }}"
+          addon="$ADDON_ID"
+          notes="$(git log --pretty='- %s' -n 20 | head -20)"
+          {
+            echo "Kodi 19+ / CoreELEC build **v${version}**."
+            echo
+            echo "Install **${addon}-${version}.zip** with *Add-ons > Install from zip file*."
+            echo
+            echo "Kodi file source (auto-updates): \`https://raw.githubusercontent.com/$GITHUB_REPOSITORY/gh-pages/\`"
+            echo
+            echo "Changes:"
+            echo "$notes"
+          } > "$RUNNER_TEMP/notes.md"
+          args=()
+          for f in dist/*.zip; do args+=("$f"); done
+          args+=("dist/addons.xml" "dist/addons.xml.md5")
+          gh release create "v$version" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "v$version - Kodi 19+ / CoreELEC" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            "${args[@]}"
+
+      - name: Publish update repository to gh-pages
+        if: steps.check.outputs.exists != 'true'
+        run: |
+          set -euo pipefail
+          version="${{ steps.ver.outputs.version }}"
+          cp -R repo "$RUNNER_TEMP/kodi-repo"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan gh-pages-release
+          git rm -rf . >/dev/null 2>&1 || true
+          git clean -fdx >/dev/null
+          cp -R "$RUNNER_TEMP/kodi-repo/." .
+          git add -A
+          git commit -m "Kodi repository: $ADDON_ID v${version}"
+          git push -f origin "gh-pages-release:gh-pages"
