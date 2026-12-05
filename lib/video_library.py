@@ -111,6 +111,14 @@ def build_filter(filters=None, media_type=None):
             "value": library_tag,
         })
 
+    # 快捷筛选：4K
+    if get_filter_val(filters, "chip.4k") and media_type in ("movie", "tvshow"):
+        rules.append({
+            "field": "videoresolution",
+            "operator": "greaterthan",
+            "value": "2000",
+        })
+
     # 快捷筛选：最近添加（30 天）
     if get_filter_val(filters, "chip.recent") and media_type in ("movie", "tvshow"):
         cutoff = (datetime.datetime.now() -

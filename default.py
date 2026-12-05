@@ -1181,6 +1181,8 @@ def _filter_query(t9_input=""):
         filters["chip.unwatched"] = True
     if xbmcgui.Window(10000).getProperty("MFG.Chip.Recent") == "true":
         filters["chip.recent"] = True
+    if xbmcgui.Window(10000).getProperty("MFG.Chip.4k") == "true":
+        filters["chip.4k"] = True
 
     library_tags = xbmcgui.Window(10000).getProperty("MFG.LibraryTags")
     if library_tags:
