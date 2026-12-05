@@ -50,24 +50,24 @@
             <scrolltime>200</scrolltime>
             <preloaditems>2</preloaditems>
             <!-- 每个格子的高度拉高一点，给标题留空间 -->
-            <itemlayout width="310" height="511">
+            <itemlayout width="235" height="387">
                 <control type="group">
-                    <width>310</width>
-                    <height>511</height>
+                    <width>235</width>
+                    <height>387</height>
                     <!-- Default Version (Square) -->
                     <control type="image">
-                        <left>10</left>
-                        <top>0</top>
-                        <width>290</width>
-                        <height>435</height>
+                        <left>8</left>
+                        <top>1</top>
+                        <width>220</width>
+                        <height>330</height>
                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
                         <aspectratio scalediffuse="false">scale</aspectratio>
                     </control>
                     <control type="label">
-                        <left>0</left>
-                        <top>456</top>
-                        <width>310</width>
-                        <height>30</height>
+                        <left>1</left>
+                        <top>346</top>
+                        <width>235</width>
+                        <height>23</height>
                         <align>center</align>
                         <aligny>center</aligny>
                         <font>font10</font>
@@ -76,20 +76,20 @@
                         <visible>!String.IsEmpty(ListItem.Year)</visible>
                     </control>
                     <control type="image">
-                        <left>206</left>
-                        <top>376</top>
-                        <width>30</width>
-                        <height>30</height>
+                        <left>156</left>
+                        <top>285</top>
+                        <width>23</width>
+                        <height>23</height>
                         <texture>common/watched.png</texture>
                         <visible>Integer.IsGreater(ListItem.PlayCount,0) + !Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
                     </control>
 
                     <!-- Rating -->
                     <control type="label">
-                        <left>13</left>
-                        <top>370</top>
-                        <width>260</width>
-                        <height>40</height>
+                        <left>10</left>
+                        <top>280</top>
+                        <width>197</width>
+                        <height>30</height>
                         <align>right</align>
                         <aligny>center</aligny>
                         <font>font12</font>
@@ -98,9 +98,9 @@
                         <visible>!String.IsEmpty(ListItem.Rating)</visible>
                     </control>
                     <control type="label">
-                        <top>415</top>
-                        <width>310</width>
-                        <height>40</height>
+                        <top>315</top>
+                        <width>235</width>
+                        <height>30</height>
                         <align>center</align>
                         <aligny>top</aligny>
                         <wrapmultiline>true</wrapmultiline>
@@ -112,29 +112,29 @@
 
                     <!-- Media Type Icon: Movie -->
                     <control type="image">
-                        <left>30</left>
-                        <top>372</top>
-                        <width>40</width>
-                        <height>40</height>
+                        <left>23</left>
+                        <top>282</top>
+                        <width>30</width>
+                        <height>30</height>
                         <texture>common/film.png</texture>
                         <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FFEB9E17) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FFEB9E17)] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set)]</visible>
                     </control>
                     <!-- Media Type Icon: TVShow -->
                     <control type="image">
-                        <left>30</left>
-                        <top>372</top>
-                        <width>40</width>
-                        <height>40</height>
+                        <left>23</left>
+                        <top>282</top>
+                        <width>30</width>
+                        <height>30</height>
                         <texture>common/tv.png</texture>
                         <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FFEB9E17) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FFEB9E17)] + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)]</visible>
                     </control>
 
                 </control>
             </itemlayout>
-            <focusedlayout width="310" height="511">
+            <focusedlayout width="235" height="387">
                 <control type="group">
-                                <width>310</width>
-                    <height>511</height>
+                                <width>235</width>
+                    <height>387</height>
                     <control type="group">
                         <!-- Default Version (Square) -->
                         <control type="group">
@@ -142,20 +142,20 @@
                                 <animation type="Unfocus">
                                     <effect type="fade" start="100" end="0" time="0" />
                                 </animation>
-                                <left>6</left>
+                                <left>5</left>
                                 <top>-4</top>
-                                <width>298</width>
-                                <height>443</height>
+                                <width>226</width>
+                                <height>336</height>
                                 <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                                 <visible>Control.HasFocus(9999)</visible>
                             </control>
                             <control type="image">
-                                <left>10</left>
-                                <top>0</top>
-                                <width>290</width>
-                                <height>435</height>
+                                <left>8</left>
+                                <top>1</top>
+                                <width>220</width>
+                                <height>330</height>
                                 <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
@@ -164,10 +164,10 @@
                         </control>
                     </control>
                     <control type="label">
-                        <left>0</left>
-                        <top>456</top>
-                        <width>310</width>
-                        <height>30</height>
+                        <left>1</left>
+                        <top>346</top>
+                        <width>235</width>
+                        <height>23</height>
                         <align>center</align>
                         <aligny>center</aligny>
                         <font>font10</font>
@@ -176,20 +176,20 @@
                         <visible>!String.IsEmpty(ListItem.Year)</visible>
                     </control>
                     <control type="image">
-                        <left>206</left>
-                        <top>376</top>
-                        <width>30</width>
-                        <height>30</height>
+                        <left>156</left>
+                        <top>285</top>
+                        <width>23</width>
+                        <height>23</height>
                         <texture>common/watched.png</texture>
                         <visible>Integer.IsGreater(ListItem.PlayCount,0) + !Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
                     </control>
 
                     <!-- Rating -->
                     <control type="label">
-                        <left>13</left>
-                        <top>370</top>
-                        <width>260</width>
-                        <height>40</height>
+                        <left>10</left>
+                        <top>280</top>
+                        <width>197</width>
+                        <height>30</height>
                         <align>right</align>
                         <aligny>center</aligny>
                         <font>font12</font>
@@ -198,9 +198,9 @@
                         <visible>!String.IsEmpty(ListItem.Rating)</visible>
                     </control>
                     <control type="label">
-                        <top>415</top>
-                        <width>310</width>
-                        <height>40</height>
+                        <top>315</top>
+                        <width>235</width>
+                        <height>30</height>
                         <align>center</align>
                         <aligny>top</aligny>
                         <wrapmultiline>true</wrapmultiline>
@@ -212,19 +212,19 @@
 
                     <!-- Media Type Icon: Movie -->
                     <control type="image">
-                        <left>30</left>
-                        <top>372</top>
-                        <width>40</width>
-                        <height>40</height>
+                        <left>23</left>
+                        <top>282</top>
+                        <width>30</width>
+                        <height>30</height>
                         <texture>common/film.png</texture>
                         <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FFEB9E17) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FFEB9E17)] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set)]</visible>
                     </control>
                     <!-- Media Type Icon: TVShow -->
                     <control type="image">
-                        <left>30</left>
-                        <top>372</top>
-                        <width>40</width>
-                        <height>40</height>
+                        <left>23</left>
+                        <top>282</top>
+                        <width>30</width>
+                        <height>30</height>
                         <texture>common/tv.png</texture>
                         <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FFEB9E17) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FFEB9E17)] + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)]</visible>
                     </control>
