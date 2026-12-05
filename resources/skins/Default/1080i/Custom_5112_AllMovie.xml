@@ -49,7 +49,7 @@
                 
                 <control type="grouplist" id="1001">
                     <orientation>horizontal</orientation>
-                    <itemgap>-10</itemgap>
+                    <itemgap>0</itemgap>
                     <width>1600</width>
                     <height>32</height>
                     <onleft>SetFocus(6050,2)</onleft>
@@ -136,7 +136,7 @@
                 <control type="grouplist" id="1006">
                     <top>45</top>
                     <orientation>horizontal</orientation>
-                    <itemgap>-10</itemgap>
+                    <itemgap>0</itemgap>
                     <width>1600</width>
                     <height>32</height>
                     <onleft>SetFocus(6050,5)</onleft>
@@ -300,7 +300,7 @@
                 <control type="grouplist" id="1002">
                     <top>90</top>
                     <orientation>horizontal</orientation>
-                    <itemgap>-10</itemgap>
+                    <itemgap>0</itemgap>
                     <width>1600</width>
                     <height>32</height>
                     <onleft>SetFocus(6050,5)</onleft>
@@ -582,8 +582,8 @@
                 <control type="grouplist" id="1003">
                     <top>135</top>
                     <orientation>horizontal</orientation>
-                    <itemgap>-10</itemgap>
-                    <width>1600</width>
+                    <itemgap>0</itemgap>
+                    <width>1590</width>
                     <height>32</height>
                     <onleft>SetFocus(6050,8)</onleft>
                     <onright>noop</onright>
@@ -592,7 +592,7 @@
                     <align>left</align>
                     <!-- 地区 (Default) - Unselected -->
                     <control type="button" id="3001">
-                        <width>100</width>
+                        <width>90</width>
                         <height>32</height>
                         <visible>!String.IsEqual(Window(Home).Property(MFG.HasRegion.3001),false)</visible>
                         <onup>2001</onup>
@@ -609,7 +609,7 @@
                     <!-- 地区 (Default) - Selected -->
                     <!-- 中国内地 (China) - Unselected -->
                     <control type="button" id="3002">
-                        <width>150</width>
+                        <width>140</width>
                         <height>32</height>
                         <visible>!String.IsEqual(Window(Home).Property(MFG.HasRegion.3002),false)</visible>
                         <onup>2002</onup>
@@ -626,7 +626,7 @@
                     <!-- 中国内地 (China) - Selected -->
                     <!-- 中国香港 (Hong Kong) - Unselected -->
                     <control type="button" id="3003">
-                        <width>150</width>
+                        <width>140</width>
                         <height>32</height>
                         <visible>!String.IsEqual(Window(Home).Property(MFG.HasRegion.3003),false)</visible>
                         <onup>2003</onup>
@@ -643,7 +643,7 @@
                     <!-- 中国香港 (Hong Kong) - Selected -->
                     <!-- 中国台湾 (Taiwan) - Unselected -->
                     <control type="button" id="3004">
-                        <width>150</width>
+                        <width>140</width>
                         <height>32</height>
                         <visible>!String.IsEqual(Window(Home).Property(MFG.HasRegion.3004),false)</visible>
                         <onup>SetFocus($INFO[Window(Home).Property(Return_3004)])</onup>
@@ -660,7 +660,7 @@
                     <!-- 中国台湾 (Taiwan) - Selected -->
                     <!-- 美国 (USA) - Unselected -->
                     <control type="button" id="3005">
-                        <width>100</width>
+                        <width>90</width>
                         <height>32</height>
                         <visible>!String.IsEqual(Window(Home).Property(MFG.HasRegion.3005),false)</visible>
                         <onup>2006</onup>
@@ -678,7 +678,7 @@
                     <!-- 美国 (USA) - Selected -->
                     <!-- 日本 (Japan) - Unselected -->
                     <control type="button" id="3006">
-                        <width>100</width>
+                        <width>90</width>
                         <height>32</height>
                         <visible>!String.IsEqual(Window(Home).Property(MFG.HasRegion.3006),false)</visible>
                         <onup>2007</onup>
@@ -696,7 +696,7 @@
                     <!-- 日本 (Japan) - Selected -->
                     <!-- 韩国 (Korea) - Unselected -->
                     <control type="button" id="3007">
-                        <width>100</width>
+                        <width>90</width>
                         <height>32</height>
                         <visible>!String.IsEqual(Window(Home).Property(MFG.HasRegion.3007),false)</visible>
                         <onup>2014</onup>
@@ -713,7 +713,7 @@
                     <!-- 韩国 (Korea) - Selected -->
                     <!-- 泰国 (Thailand) - Unselected -->
                     <control type="button" id="3008">
-                        <width>100</width>
+                        <width>90</width>
                         <height>32</height>
                         <visible>!String.IsEqual(Window(Home).Property(MFG.HasRegion.3008),false)</visible>
                         <onup>2008</onup>
@@ -731,7 +731,7 @@
                     <!-- 泰国 (Thailand) - Selected -->
                     <!-- 印度 (India) - Unselected -->
                     <control type="button" id="3009">
-                        <width>100</width>
+                        <width>90</width>
                         <height>32</height>
                         <visible>!String.IsEqual(Window(Home).Property(MFG.HasRegion.3009),false)</visible>
                         <onup>2009</onup>
@@ -749,7 +749,7 @@
                     <!-- 印度 (India) - Selected -->
                     <!-- 英国 (UK) - Unselected -->
                     <control type="button" id="3010">
-                        <width>100</width>
+                        <width>90</width>
                         <height>32</height>
                         <visible>!String.IsEqual(Window(Home).Property(MFG.HasRegion.3010),false)</visible>
                         <onup>2010</onup>
@@ -766,7 +766,7 @@
                     <!-- 英国 (UK) - Selected -->
                     <!-- 法国 (France) - Unselected -->
                     <control type="button" id="3011">
-                        <width>100</width>
+                        <width>90</width>
                         <height>32</height>
                         <visible>!String.IsEqual(Window(Home).Property(MFG.HasRegion.3011),false)</visible>
                         <onup>2011</onup>
@@ -783,7 +783,7 @@
                     <!-- 法国 (France) - Selected -->
                     <!-- 德国 (Germany) - Unselected -->
                     <control type="button" id="3012">
-                        <width>100</width>
+                        <width>90</width>
                         <height>32</height>
                         <visible>!String.IsEqual(Window(Home).Property(MFG.HasRegion.3012),false)</visible>
                         <onup>2012</onup>
@@ -801,7 +801,7 @@
                     <!-- 德国 (Germany) - Selected -->
                     <!-- 俄罗斯 (Russia) - Unselected -->
                     <control type="button" id="3014">
-                        <width>120</width>
+                        <width>110</width>
                         <height>32</height>
                         <visible>!String.IsEqual(Window(Home).Property(MFG.HasRegion.3014),false)</visible>
                         <onup>2013</onup>
@@ -820,7 +820,7 @@
                     <!-- 俄罗斯 (Russia) - Selected -->
                     <!-- 加拿大 (Canada) - Unselected -->
                     <control type="button" id="3015">
-                        <width>120</width>
+                        <width>110</width>
                         <height>32</height>
                         <visible>!String.IsEqual(Window(Home).Property(MFG.HasRegion.3015),false)</visible>
                         <onup>2015</onup>
@@ -838,7 +838,7 @@
                     <!-- 加拿大 (Canada) - Selected -->
                     <!-- 其他 (Other) - Unselected -->
                     <control type="button" id="3013">
-                        <width>100</width>
+                        <width>90</width>
                         <height>32</height>
                         <visible>!String.IsEqual(Window(Home).Property(MFG.HasRegion.3013),false)</visible>
                         <onup>2015</onup>
@@ -859,7 +859,7 @@
                 <control type="grouplist" id="1004">
                     <top>180</top>
                     <orientation>horizontal</orientation>
-                    <itemgap>-10</itemgap>
+                    <itemgap>0</itemgap>
                     <width>1600</width>
                     <height>32</height>
                     <onleft>SetFocus(6050,11)</onleft>
@@ -1034,7 +1034,7 @@
                 <control type="grouplist" id="1005">
                     <top>225</top>
                     <orientation>horizontal</orientation>
-                    <itemgap>-10</itemgap>
+                    <itemgap>0</itemgap>
                     <width>1600</width>
                     <height>32</height>
                     <onleft>SetFocus(6050,11)</onleft>
@@ -1156,11 +1156,14 @@
             </animation>
             <onup>9998</onup>
             <wraparound>true</wraparound>
-            <onclick condition="String.IsEqual(ListItem.DBType,movie)">Action(Info)</onclick>
+            
             <onclick condition="String.IsEqual(ListItem.DBType,tvshow)">ActivateWindow(videos,videodb://tvshows/titles/$INFO[ListItem.DBID]/,return)</onclick>
             <onclick condition="String.IsEqual(ListItem.DBType,set)">ActivateWindow(videos,videodb://movies/sets/$INFO[ListItem.DBID]/,return)</onclick>
             <oncontextmenu>RunScript(plugin.video.filteredmovies,?mode=item_menu&amp;id=$INFO[ListItem.Property(MFG.KodiId)]&amp;type=$INFO[ListItem.Property(MFG.MediaType)])</oncontextmenu>
-            <content>plugin://plugin.video.filteredmovies/?mode=filter_list&amp;reload=$INFO[Window(Home).Property(MFG.ReloadID)]</content>
+                                <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),movie)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=movie&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),documentary)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=documentary&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),episode)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=episode&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+<content>plugin://plugin.video.filteredmovies/?mode=filter_list&amp;reload=$INFO[Window(Home).Property(MFG.ReloadID)]</content>
             <viewtype label="Posters">panel</viewtype>
             <animation type="Conditional" condition="Window.IsVisible(movieinformation) | Window.IsVisible(DialogVideoInfo.xml)" reversible="true">
                 <effect type="fade" start="100" end="0" time="200" />
@@ -1267,6 +1270,7 @@
                                 <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
+                                <visible>Control.HasFocus(9999)</visible>
                             </control>
                             <control type="image">
                                 <left>10</left>

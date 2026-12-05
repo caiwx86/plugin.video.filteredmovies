@@ -967,6 +967,41 @@ def _set_playcount(kodi_id, media_type, playcount):
     xbmc.executeJSONRPC(json.dumps(payload))
 
 
+def play_library_item(media_type, kodi_id):
+    """使用 Kodi/Emby 插件默认播放逻辑播放片库条目；失败时回退 Emby 直连。"""
+    try:
+        item_id = int(kodi_id)
+    except (TypeError, ValueError):
+        return
+    if media_type in ("movie", "documentary"):
+        params = {"item": {"movieid": item_id}}
+    elif media_type == "episode":
+        params = {"item": {"episodeid": item_id}}
+    else:
+        return
+    log(f"play_library type={media_type} id={item_id}")
+    xbmc.executeJSONRPC(json.dumps({
+        "jsonrpc": "2.0", "id": 1, "method": "Player.Open", "params": params,
+    }))
+
+    def _fallback():
+        xbmc.sleep(4000)
+        try:
+            active = json.loads(xbmc.executeJSONRPC(
+                '{"jsonrpc":"2.0","id":1,"method":"Player.GetActivePlayers"}'))
+            if active.get("result"):
+                return
+        except Exception:
+            return
+        url = emby.stream_url_for_kodi(item_id, media_type)
+        if url:
+            log(f"play_library fallback to emby stream: {item_id}")
+            xbmc.Player().play(url)
+
+    import threading
+    threading.Thread(target=_fallback).start()
+
+
 def show_item_menu(kodi_id, media_type):
     if not kodi_id or not media_type:
         return
@@ -987,11 +1022,7 @@ def show_item_menu(kodi_id, media_type):
     action = display[index]["action"]
     log(f"Item menu action={action} id={kodi_id} type={media_type}")
     if action == "play":
-        target = emby.stream_url_for_kodi(kodi_id, media_type) or _resolve_media_file(kodi_id, media_type)
-        if target:
-            xbmc.Player().play(target)
-        else:
-            notification("无法找到播放文件")
+        play_library_item(media_type, kodi_id)
     elif action == "watched":
         _set_playcount(kodi_id, media_type, 1)
         notification("已标记为已看")
@@ -1610,6 +1641,10 @@ def router(paramstring):
 
     if mode == "emby_resume":
         get_emby_resume(params.get("limit") or 24)
+        return
+
+    if mode == "play_library":
+        play_library_item(params.get("type") or "", params.get("id") or "")
         return
 
     if mode == "item_menu":

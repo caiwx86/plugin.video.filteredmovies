@@ -207,6 +207,9 @@
             <onclick condition="String.IsEqual(ListItem.DBType,set)">ActivateWindow(videos,videodb://movies/sets/$INFO[ListItem.DBID]/,return)</onclick>
             <onclick condition="String.IsEqual(ListItem.DBType,movie)">Action(Info)</onclick>
             <oncontextmenu>RunScript(plugin.video.filteredmovies,?mode=delete_movie&amp;id=$INFO[ListItem.DBID]&amp;type=$INFO[ListItem.DBType])</oncontextmenu>
+            <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),movie)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=movie&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+            <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),documentary)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=documentary&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+            <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),episode)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=episode&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
             <content>plugin://plugin.video.filteredmovies/?mode=filter_list&amp;reload=$INFO[Window(Home).Property(MFG.ReloadID)]</content>
             <viewtype label="Posters">panel</viewtype>
             <animation type="Conditional" condition="Window.IsVisible(movieinformation) | Window.IsVisible(DialogVideoInfo.xml)" reversible="true">
@@ -377,6 +380,7 @@
                                 <texture diffuse="diffuse/poster_mask_round.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
+                                <visible>Control.HasFocus(9999)</visible>
                             </control>
                             <control type="image">
                                 <left>10</left>

@@ -367,7 +367,8 @@
                                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
-                                    </control>
+                                        <visible>Control.HasFocus(1002)</visible>
+                            </control>
                                     
                                     <control type="image">
                                         <left>10</left>
@@ -473,7 +474,10 @@
         
                     <!-- ==================== 内容源 ==================== -->
                     <!-- 来自插件的"继续观看"接口 -->
-                    <content>plugin://plugin.video.filteredmovies/?mode=get_continue_watching&amp;limit=30</content>
+                                        <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),movie)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=movie&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),documentary)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=documentary&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),episode)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=episode&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+<content>plugin://plugin.video.filteredmovies/?mode=get_continue_watching&amp;limit=30</content>
         
                     <!-- 滚动时间 -->
                     <scrolltime>200</scrolltime>
@@ -507,7 +511,10 @@
                     <oncontextmenu>RunScript(plugin.video.filteredmovies,?mode=item_menu&amp;id=$INFO[ListItem.Property(MFG.KodiId)]&amp;type=$INFO[ListItem.Property(MFG.MediaType)])</oncontextmenu>
                     <ondown>1009</ondown>
                     <onup>1002</onup>
-                    <content>plugin://plugin.video.filteredmovies/?mode=emby_resume&amp;limit=24</content>
+                                        <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),movie)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=movie&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),documentary)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=documentary&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),episode)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=episode&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+<content>plugin://plugin.video.filteredmovies/?mode=emby_resume&amp;limit=24</content>
                     <scrolltime>200</scrolltime>
                     <preloaditems>2</preloaditems>
                     <itemlayout width="420" height="300">
@@ -560,6 +567,7 @@
                                 <texture diffuse="special://skin/media/diffuse/landscape_w480_h270.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
+                                <visible>Control.HasFocus(1010)</visible>
                             </control>
                             <control type="image">
                                 <left>10</left>
@@ -659,6 +667,7 @@
                                 <texture diffuse="special://skin/media/diffuse/landscape_w480_h270.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
+                                <visible>Control.HasFocus(1009)</visible>
                             </control>
                             <control type="image">
                                 <left>10</left>
@@ -985,7 +994,8 @@
                                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
-                                    </control>
+                                        <visible>Control.HasFocus(1004)</visible>
+                            </control>
                                     
                                     <control type="image">
                                         <left>10</left>
@@ -1079,7 +1089,10 @@
                     <!-- ==================== 内容源 ==================== -->
                     <!-- 调用插件接口获取最近加入的10部影片 -->
                     <onclick condition="String.IsEqual(ListItem.DBType,movie)">Action(Info)</onclick>
-                    <content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_movies&amp;limit=10</content>
+                                        <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),movie)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=movie&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),documentary)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=documentary&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),episode)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=episode&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+<content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_movies&amp;limit=10</content>
         
                     <!-- 滚动时间 -->
                     <scrolltime>200</scrolltime>
@@ -1245,7 +1258,8 @@
                                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
-                                    </control>
+                                        <visible>Control.HasFocus(1005)</visible>
+                            </control>
                                     
                                     <control type="image">
                                         <left>10</left>
@@ -1338,7 +1352,10 @@
         
                     <!-- ==================== 内容源 ==================== -->
                     <!-- 调用插件接口获取最近加入的10部影片 -->
-                    <content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_tvshows&amp;limit=10</content>
+                                        <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),movie)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=movie&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),documentary)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=documentary&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),episode)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=episode&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+<content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_tvshows&amp;limit=10</content>
         
                     <!-- 滚动时间 -->
                     <scrolltime>200</scrolltime>
@@ -1504,7 +1521,8 @@
                                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
-                                    </control>
+                                        <visible>Control.HasFocus(1006)</visible>
+                            </control>
                                     
                                     <control type="image">
                                         <left>10</left>
@@ -1598,7 +1616,10 @@
                     <!-- ==================== 内容源 ==================== -->
                     <!-- 调用插件接口获取最近加入的10部影片 -->
                     
-                    <content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_concerts&amp;limit=10</content>
+                                        <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),movie)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=movie&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),documentary)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=documentary&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),episode)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=episode&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+<content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_concerts&amp;limit=10</content>
         
                     <!-- 滚动时间 -->
                     <scrolltime>200</scrolltime>
@@ -1764,7 +1785,8 @@
                                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
-                                    </control>
+                                        <visible>Control.HasFocus(1007)</visible>
+                            </control>
                                     
                                     <control type="image">
                                         <left>10</left>
@@ -1857,7 +1879,10 @@
         
                     <!-- ==================== 内容源 ==================== -->
                     <!-- 调用插件接口获取最近加入的10部影片 -->
-                    <content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_documentaries&amp;limit=10</content>
+                                        <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),movie)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=movie&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),documentary)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=documentary&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),episode)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=episode&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+<content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_documentaries&amp;limit=10</content>
         
                     <!-- 滚动时间 -->
                     <scrolltime>200</scrolltime>
@@ -2023,7 +2048,8 @@
                                         <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
-                                    </control>
+                                        <visible>Control.HasFocus(1008)</visible>
+                            </control>
                                     
                                     <control type="image">
                                         <left>10</left>
@@ -2116,7 +2142,10 @@
         
                     <!-- ==================== 内容源 ==================== -->
                     <!-- 调用插件接口获取最近加入的10部影片 -->
-                    <content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_sets&amp;limit=10</content>
+                                        <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),movie)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=movie&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),documentary)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=documentary&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),episode)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=episode&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+<content>plugin://plugin.video.filteredmovies/?mode=get_recently_added_sets&amp;limit=10</content>
         
                     <!-- 滚动时间 -->
                     <scrolltime>200</scrolltime>
