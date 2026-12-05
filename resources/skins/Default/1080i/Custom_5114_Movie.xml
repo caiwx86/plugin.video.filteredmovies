@@ -152,7 +152,7 @@
                                 <top>-4</top>
                                 <width>298</width>
                                 <height>443</height>
-                                <texture colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                             </control>

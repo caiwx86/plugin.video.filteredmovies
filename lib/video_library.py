@@ -96,6 +96,15 @@ def build_filter(filters=None, media_type=None):
                 "value": raw_t9
             })
     
+    # Emby 媒体库（同步到 Kodi 的标签）
+    library_tag = get_filter_val(filters, "filter.library")
+    if library_tag and media_type in ("movie", "tvshow"):
+        rules.append({
+            "field": "tag",
+            "operator": "is",
+            "value": library_tag,
+        })
+
     # 类型（genre）
     genre = get_filter_val(filters, "filter.genre")
     if genre and genre != "类型": # 默认值

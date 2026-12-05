@@ -453,3 +453,12 @@ msgstr "originaltitle"
 msgctxt "#32183"
 msgid "sorttitle"
 msgstr "sorttitle"
+
+msgctxt "#32184"
+msgid "Emby Libraries"
+msgstr "Emby Libraries"
+
+msgctxt "#32185"
+msgid "Emby server not available"
+msgstr "Emby server not available"
+

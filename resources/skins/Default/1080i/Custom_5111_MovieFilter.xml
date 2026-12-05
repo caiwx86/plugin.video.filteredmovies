@@ -49,6 +49,10 @@
                 <effect type="slide" end="0,-3000" time="250" />
             </animation>
 
+            <animation type="Conditional" condition="Control.HasFocus(1009)">
+                <effect type="slide" end="0,-3600" time="250" />
+            </animation>
+
             
 
             <!-- 横向搜索 筛选面板 -->
@@ -1709,7 +1713,7 @@
                     <height>520</height>
         
                     <!-- 导航 -->
-                    <ondown>1001</ondown>  <!-- 向下到主海报墙 -->
+                    <ondown>1009</ondown>  <!-- 向下到 Emby 媒体库 -->
                     <onup>1007</onup>      <!-- 循环到自己 -->
         
                     <!-- ==================== 未选中布局 ==================== -->
@@ -1951,6 +1955,100 @@
                     <!-- 点击行为 -->
                     <onclick condition="String.IsEqual(ListItem.DBType,tvshow)">ActivateWindow(videos,videodb://tvshows/titles/$INFO[ListItem.DBID]/,return)</onclick>
                     <onclick condition="String.IsEqual(ListItem.DBType,set)">ActivateWindow(videos,videodb://movies/sets/$INFO[ListItem.DBID]/,return)</onclick>
+                </control>
+            </control>
+            <!-- Emby 媒体库 -->
+            <control type="group" id="808">
+                <visible>String.IsEqual(Window(Home).Property(MFG.HasEmbyLibraries),true)</visible>
+                <control type="label">
+                    <left>50</left>
+                    <top>3980</top>
+                    <width>900</width>
+                    <height>40</height>
+                    <font>font_head</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>$ADDON[plugin.video.filteredmovies 32184]</label>
+                </control>
+                <control type="list" id="1009">
+                    <orientation>horizontal</orientation>
+                    <left>30</left>
+                    <top>4040</top>
+                    <width>1800</width>
+                    <height>300</height>
+                    <ondown>1001</ondown>
+                    <onup>1008</onup>
+                    <content>plugin://plugin.video.filteredmovies/?mode=emby_libraries</content>
+                    <scrolltime>200</scrolltime>
+                    <preloaditems>2</preloaditems>
+                    <itemlayout width="310" height="260">
+                        <control type="group">
+                            <width>310</width>
+                            <height>260</height>
+                            <control type="image">
+                                <left>10</left>
+                                <top>0</top>
+                                <width>290</width>
+                                <height>163</height>
+                                <texture diffuse="special://skin/media/diffuse/landscape_w480_h270.png" background="true" fallback="special://skin/media/fallback/no-results-landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
+                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
+                                <bordersize>20</bordersize>
+                            </control>
+                            <control type="label">
+                                <left>0</left>
+                                <top>180</top>
+                                <width>310</width>
+                                <height>40</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="310" height="260">
+                        <control type="group">
+                            <width>310</width>
+                            <height>260</height>
+                            <animation type="Focus">
+                                <effect type="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="auto" />
+                            </animation>
+                            <animation type="Unfocus">
+                                <effect type="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="auto" />
+                            </animation>
+                            <control type="image">
+                                <left>6</left>
+                                <top>-4</top>
+                                <width>298</width>
+                                <height>171</height>
+                                <texture diffuse="special://skin/media/diffuse/landscape_w480_h270.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
+                                <bordersize>20</bordersize>
+                            </control>
+                            <control type="image">
+                                <left>10</left>
+                                <top>0</top>
+                                <width>290</width>
+                                <height>163</height>
+                                <texture diffuse="special://skin/media/diffuse/landscape_w480_h270.png" background="true" fallback="special://skin/media/fallback/no-results-landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
+                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
+                                <bordersize>20</bordersize>
+                            </control>
+                            <control type="label">
+                                <left>0</left>
+                                <top>180</top>
+                                <width>310</width>
+                                <height>40</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                        </control>
+                    </focusedlayout>
                 </control>
             </control>
             <!-- 焦点转发器 -->

@@ -15,6 +15,7 @@ from lib.common import ADDON_PATH, ADDON_DATA_PATH, get_addon, get_setting, get_
 from lib import filter_cache, library_access
 from lib import video_library as library
 from lib import wall
+from lib import emby
 from lib.playlist_library import get_autoplay_next_values, set_autoplay_next_values
 
 if not os.path.exists(ADDON_DATA_PATH):
@@ -747,6 +748,15 @@ def launch_t9():
         _open_wall_window('Custom_1111_EmptyState.xml', prefetch=False)
         return
 
+    home = xbmcgui.Window(10000)
+    home.clearProperty("MFG.LibraryTag")
+    home.setProperty("MFG.PageTitle", "全部影片")
+    try:
+        home.setProperty("MFG.HasEmbyLibraries", "true" if emby.available() else "false")
+    except Exception as error:
+        log(f"Emby detection failed: {error}")
+        home.setProperty("MFG.HasEmbyLibraries", "false")
+
     skin_name = get_skin_name()
     xml_file = 'Custom_5111_MovieFilter.xml'
 
@@ -783,6 +793,9 @@ def launch_t9():
 def launch_all_movie():
     """打开「全部影片」海报墙（5112）。"""
     log("Launching all movie window")
+    home = xbmcgui.Window(10000)
+    home.clearProperty("MFG.LibraryTag")
+    home.setProperty("MFG.PageTitle", "全部影片")
     xbmc.executebuiltin("Skin.SetString(MFG.State,)")
     _open_wall_window('Custom_5112_AllMovie.xml')
 
@@ -791,6 +804,7 @@ def launch_search_movie():
     """打开「搜索」海报墙（5113），T9 输入直接过滤海报墙。"""
     log("Launching search movie window")
     home = xbmcgui.Window(10000)
+    home.clearProperty("MFG.LibraryTag")
     home.setProperty("MFG.SearchMode", "true")
     xbmc.executebuiltin("Skin.SetString(MFG.State,)")
     try:
@@ -808,6 +822,7 @@ def launch_mediatype_view(mediatype="movie"):
     id_map = {"movie": 6002, "set": 6003, "tvshow": 6004, "concert": 6005,
               "documentary": 6006}
     home = xbmcgui.Window(10000)
+    home.clearProperty("MFG.LibraryTag")
     home.setProperty("MFG.PageTitle", title_map.get(mediatype, "全部影片"))
     state = json.dumps({"filter.mediatype": {
         "id": id_map.get(mediatype, 6001),
@@ -818,6 +833,57 @@ def launch_mediatype_view(mediatype="movie"):
     query = {"filters": {"filter.mediatype": api_map.get(mediatype, "")},
              "limit": _positive_limit('filter_limit', 300)}
     _open_wall_window('Custom_5114_Movie.xml', query=query)
+
+
+def get_emby_libraries():
+    """输出 Emby 媒体库列表（服务器不可用时给出占位提示）。"""
+    home = xbmcgui.Window(10000)
+    try:
+        libraries = emby.get_libraries()
+    except Exception as error:
+        log(f"Emby libraries failed: {error}")
+        libraries = []
+    home.setProperty("MFG.HasEmbyLibraries", "true" if libraries else "false")
+
+    if not libraries:
+        addon = get_addon()
+        placeholder = xbmcgui.ListItem(label=addon.getLocalizedString(32185))
+        placeholder.setArt({'thumb': 'special://skin/extras/icons/addons.png'})
+        xbmcplugin.addDirectoryItem(
+            HANDLE, 'plugin://plugin.video.filteredmovies/?mode=noop',
+            placeholder, isFolder=True)
+        xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=True)
+        return
+
+    for library in libraries:
+        item = xbmcgui.ListItem(label=library['name'])
+        art = {'thumb': library['image'], 'fanart': library['image']}
+        if library['image']:
+            art['poster'] = library['image']
+        item.setArt(art)
+        item.setProperty('IsPlayable', 'false')
+        url = ('plugin://plugin.video.filteredmovies/?mode=launch_emby_library'
+               '&tag=%s&title=%s' % (urllib.parse.quote(library['tag']),
+                                     urllib.parse.quote(library['name'])))
+        xbmcplugin.addDirectoryItem(HANDLE, url, item, isFolder=True)
+    xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=True)
+
+
+def launch_emby_library(tag, title):
+    """按 Emby 媒体库标签过滤 Kodi 片库，打开海报墙。"""
+    log(f"Launching Emby library: {title} (tag={tag})")
+    if not tag:
+        return
+    home = xbmcgui.Window(10000)
+    home.setProperty("MFG.LibraryTag", tag)
+    home.setProperty("MFG.PageTitle", title or tag)
+    xbmc.executebuiltin("Skin.SetString(MFG.State,)")
+    query = {"filters": {"filter.library": tag},
+             "limit": _positive_limit('filter_limit', 300)}
+    try:
+        _open_wall_window('Custom_5112_AllMovie.xml', query=query)
+    finally:
+        home.clearProperty("MFG.LibraryTag")
 
 
 def _emit_wall_items(items):
@@ -947,10 +1013,15 @@ def _filter_query(t9_input=""):
             if val is not None:
                 filters[group] = val
 
+    library_tag = xbmcgui.Window(10000).getProperty("MFG.LibraryTag")
+    if library_tag:
+        filters["filter.library"] = library_tag
+
     t9_value = t9_input.strip()
     if t9_value:
-        # T9 搜索只沿用影视范围和排序，纯数字查询限定在索引分段开头。
-        filters = {key: filters[key] for key in ("filter.mediatype", "filter.sort") if key in filters}
+        # T9 搜索只沿用影视范围、排序和 Emby 媒体库标签，纯数字查询限定在索引分段开头。
+        filters = {key: filters[key] for key in
+                   ("filter.mediatype", "filter.sort", "filter.library") if key in filters}
         filters["filter.t9"] = f"|{t9_value}" if t9_value.isdigit() else t9_value
         limit = _positive_limit('search_limit', 72)
     else:
@@ -973,6 +1044,10 @@ def filter_list(reload_param):
     else:
         log(f"Used filter prefetch for {reload_param}: {len(items)} items")
     
+    if xbmcgui.Window(10000).getProperty("MFG.LibraryTag"):
+        # Emby 媒体库视图：数量显示为该库条目数
+        xbmcgui.Window(10000).setProperty("MFG.TotalCount", str(len(items)))
+
     list_items = []
     for m in items:
         li, url, is_folder = library.create_list_item(m)
@@ -1295,6 +1370,21 @@ def router(paramstring):
 
     if mode == "launch_mediatype_view":
         launch_mediatype_view(params.get("mediatype", "movie"))
+        return
+
+    if mode == "emby_libraries":
+        get_emby_libraries()
+        return
+
+    if mode == "launch_emby_library":
+        launch_emby_library(params.get("tag") or "", params.get("title") or "")
+        if HANDLE != -1:
+            xbmcplugin.endOfDirectory(HANDLE, succeeded=False)
+        return
+
+    if mode == "noop":
+        if HANDLE != -1:
+            xbmcplugin.endOfDirectory(HANDLE, succeeded=False)
         return
 
     if mode == "get_total_count":
