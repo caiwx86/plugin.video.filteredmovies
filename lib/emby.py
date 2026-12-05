@@ -138,5 +138,77 @@ def get_libraries(force=False):
     return libraries
 
 
+def _database_path(server):
+    return xbmcvfs.translatePath(
+        f'special://profile/Database/emby_{server["ServerId"]}.db')
+
+
+def _emby_image_url(server, emby_id):
+    base = server['ServerUrl'].rstrip('/')
+    return (f"{base}/emby/Items/{emby_id}/Images/Primary"
+            f"?maxHeight=520&quality=90&api_key={server['AccessToken']}")
+
+
+def _kodi_emby_map(kodi_ids, table):
+    """Kodi 条目 ID -> Emby 图片地址。"""
+    server = _server()
+    identifiers = {int(value) for value in kodi_ids if str(value).isdigit()}
+    if not server or not identifiers:
+        return {}
+    database = _database_path(server)
+    if not os.path.exists(database):
+        return {}
+    mapping = {}
+    try:
+        connection = sqlite3.connect(database)
+        try:
+            items = list(identifiers)
+            for start in range(0, len(items), 400):
+                chunk = items[start:start + 400]
+                placeholders = ','.join('?' * len(chunk))
+                query = (f'SELECT KodiId, EmbyId FROM {table} '
+                         f'WHERE KodiId IN ({placeholders})')
+                for kodi_id, emby_id in connection.execute(query, chunk):
+                    if emby_id:
+                        mapping[int(kodi_id)] = _emby_image_url(server, emby_id)
+        finally:
+            connection.close()
+    except Exception as error:
+        log(f"Emby art mapping failed: {error}")
+    return mapping
+
+
+def apply_emby_art(items):
+    """把海报墙条目的海报替换为 Emby 服务器上的原始海报。"""
+    movie_ids, show_ids = [], []
+    for item in items:
+        media_type = item.get('media_type') or ''
+        if media_type in ('movie', 'documentary'):
+            movie_ids.append(item.get('movieid'))
+        elif media_type == 'tvshow':
+            show_ids.append(item.get('tvshowid'))
+    movie_map = _kodi_emby_map(movie_ids, 'Movie')
+    show_map = _kodi_emby_map(show_ids, 'Series')
+
+    changed = 0
+    for item in items:
+        media_type = item.get('media_type') or ''
+        image = None
+        if media_type in ('movie', 'documentary'):
+            image = movie_map.get(int(item.get('movieid') or 0))
+        elif media_type == 'tvshow':
+            image = show_map.get(int(item.get('tvshowid') or 0))
+        if not image:
+            continue
+        art = dict(item.get('art') or {})
+        art['poster'] = image
+        art['thumb'] = image
+        item['art'] = art
+        changed += 1
+    if changed:
+        log(f"Emby art applied: {changed}/{len(items)}")
+    return changed
+
+
 def available():
     return bool(get_libraries())

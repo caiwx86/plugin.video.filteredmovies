@@ -132,15 +132,8 @@
             </itemlayout>
             <focusedlayout width="310" height="511">
                 <control type="group">
-                    <depth>DepthContentPopout</depth>
-                    <width>310</width>
+                                <width>310</width>
                     <height>511</height>
-                    <animation type="Focus">
-                        <effect type="zoom" start="100" end="110" time="200" tween="sine" easing="inout" center="auto" />
-                    </animation>
-                    <animation type="Unfocus">
-                        <effect type="zoom" start="110" end="100" time="200" tween="sine" easing="inout" center="auto" />
-                    </animation>
                     <control type="group">
                         <!-- Default Version (Square) -->
                         <control type="group">

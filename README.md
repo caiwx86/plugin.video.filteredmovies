@@ -68,10 +68,13 @@ RunScript(plugin.video.filteredmovies, ?mode=clear_artwork)
   服务启动时会自动迁移为 `1200`，无需手动处理。
 - 海报墙首页（5111）原先只在方角模式下显示海报，现已改为两种模式都显示（上游会按皮肤启用圆角风格）。
 - **Emby 媒体库**：检测 `plugin.service.emby-next-gen`（Emby for Kodi Next Gen），读取其服务器配置并调用
-  Emby API `/Users/{id}/Views` 获取已同步进 Kodi 的媒体库（按 Kodi 标签校验），在首页新增「Emby 媒体库」行：
-  库海报 + 名称，点击后按库标签过滤打开海报墙，可继续用类型/地区/年份/评分/排序筛选；
-  Emby 未安装或服务器不可达时该行显示占位提示。
-- 焦点框统一使用海报同款圆角遮罩（5111/5112/5113/5114）。
+  Emby API `/Users/{id}/Views` 获取已同步进 Kodi 的媒体库（按 Kodi 标签校验），在「继续观看」下方新增
+  「Emby 媒体库」行（420×300 横版卡片，库海报 + 名称）。点击后按库标签过滤打开海报墙，
+  可继续用类型/地区/年份/评分/排序做库内分类查询；库内海报通过 Emby 数据库
+  `emby_<ServerId>.db`（Movie/Series 的 KodiId→EmbyId）映射，直接取 Emby 服务器原图。
+  Emby 未安装或服务器不可达时行内显示占位提示。
+- 焦点框统一使用海报同款圆角遮罩（5111/5112/5113/5114），并去掉了聚焦缩放动画，
+  避免聚焦时图标/海报被放大裁切或错位。
 - **Arctic Fuse 适配**：窗口字体改用皮肤字体（`font_title_midi`/`font23_narrow`/`font_mini`/`font_main`），
   卡片背景使用皮肤 `common/box.png` 九宫格，海报使用皮肤 `diffuse/poster_w430_h612.png` 圆角遮罩与
   `fallback/no-results-poster.png` 缺省图，图标使用 `extras/icons/*.png`，阴影改用圆角阴影。
