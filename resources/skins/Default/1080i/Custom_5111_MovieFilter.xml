@@ -236,6 +236,20 @@
                                 <width>290</width>
                                 <height>435</height>
                                 <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
+                            <control type="label">
+                                <left>195</left>
+                                <top>14</top>
+                                <width>85</width>
+                                <height>30</height>
+                                <align>right</align>
+                                <aligny>center</aligny>
+                                <font>font10</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <shadowcolor>66000000</shadowcolor>
+                                <label>$INFO[ListItem.Property(ResumePercent)]%</label>
+                                <visible>!String.IsEmpty(ListItem.Property(ResumePercent))</visible>
+                            </control>
+
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
@@ -363,6 +377,19 @@
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
                                     </control>
+                                    <control type="label">
+                                        <left>195</left>
+                                        <top>14</top>
+                                        <width>85</width>
+                                        <height>30</height>
+                                        <align>right</align>
+                                        <aligny>center</aligny>
+                                        <font>font10</font>
+                                        <textcolor>FFFFFFFF</textcolor>
+                                        <shadowcolor>66000000</shadowcolor>
+                                        <label>$INFO[ListItem.Property(ResumePercent)]%</label>
+                                        <visible>!String.IsEmpty(ListItem.Property(ResumePercent))</visible>
+                                    </control>
                                 </control>
                             </control>
         
@@ -467,6 +494,15 @@
                     <font>font_head</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <label>$ADDON[plugin.video.filteredmovies 32184]</label>
+                </control>
+                <control type="label">
+                    <left>300</left>
+                    <top>786</top>
+                    <width>420</width>
+                    <height>30</height>
+                    <font>font_mini</font>
+                    <textcolor>FF8C8C8C</textcolor>
+                    <label>$INFO[Window(Home).Property(MFG.EmbySyncText)]</label>
                 </control>
                 <control type="list" id="1009">
                     <orientation>horizontal</orientation>

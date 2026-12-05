@@ -753,6 +753,9 @@ def launch_t9():
     home.setProperty("MFG.PageTitle", "全部影片")
     try:
         home.setProperty("MFG.HasEmbyLibraries", "true" if emby.available() else "false")
+        pending = emby.sync_pending()
+        home.setProperty("MFG.EmbySyncText",
+                         ('同步中 %d' % pending) if pending else "")
     except Exception as error:
         log(f"Emby detection failed: {error}")
         home.setProperty("MFG.HasEmbyLibraries", "false")
@@ -796,7 +799,6 @@ def launch_all_movie():
     home = xbmcgui.Window(10000)
     home.clearProperty("MFG.LibraryTag")
     home.setProperty("MFG.PageTitle", "全部影片")
-    xbmc.executebuiltin("Skin.SetString(MFG.State,)")
     _open_wall_window('Custom_5112_AllMovie.xml')
 
 
@@ -856,34 +858,42 @@ def get_emby_libraries():
         return
 
     for library in libraries:
-        item = xbmcgui.ListItem(label=library['name'])
+        count = library.get('count') or 0
+        label = library['name']
+        if count:
+            label = '%s  ·  %d' % (label, count)
+        item = xbmcgui.ListItem(label=label)
         art = {'thumb': library['image'], 'fanart': library['image']}
         if library['image']:
             art['poster'] = library['image']
         item.setArt(art)
         item.setProperty('IsPlayable', 'false')
+        tags = library.get('tags') or [library['tag']]
         url = ('plugin://plugin.video.filteredmovies/?mode=launch_emby_library'
-               '&tag=%s&title=%s' % (urllib.parse.quote(library['tag']),
-                                     urllib.parse.quote(library['name'])))
+               '&tags=%s&title=%s' % (urllib.parse.quote(json.dumps(tags)),
+                                      urllib.parse.quote(library['name'])))
         xbmcplugin.addDirectoryItem(HANDLE, url, item, isFolder=True)
     xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=True)
 
 
-def launch_emby_library(tag, title):
-    """按 Emby 媒体库标签过滤 Kodi 片库，打开海报墙。"""
-    log(f"Launching Emby library: {title} (tag={tag})")
-    if not tag:
+def launch_emby_library(tags, title):
+    """按 Emby 媒体库标签（一个或多个）过滤 Kodi 片库，打开海报墙。"""
+    tags = [tag for tag in tags if tag]
+    log(f"Launching Emby library: {title} (tags={tags})")
+    if not tags:
         return
     home = xbmcgui.Window(10000)
-    home.setProperty("MFG.LibraryTag", tag)
-    home.setProperty("MFG.PageTitle", title or tag)
-    xbmc.executebuiltin("Skin.SetString(MFG.State,)")
-    query = {"filters": {"filter.library": tag},
+    home.setProperty("MFG.LibraryTag", tags[0])
+    home.setProperty("MFG.LibraryTags", json.dumps(tags))
+    home.setProperty("MFG.PageTitle", title or tags[0])
+    query = {"filters": {"filter.libraries": tags} if len(tags) > 1
+             else {"filter.library": tags[0]},
              "limit": _positive_limit('filter_limit', 300)}
     try:
         _open_wall_window('Custom_5112_AllMovie.xml', query=query)
     finally:
         home.clearProperty("MFG.LibraryTag")
+        home.clearProperty("MFG.LibraryTags")
 
 
 def _emit_wall_items(items):
@@ -895,12 +905,16 @@ def _emit_wall_items(items):
 def get_total_count():
     home = xbmcgui.Window(10000)
     library_tag = home.getProperty("MFG.LibraryTag")
-    if library_tag:
+    library_tags = home.getProperty("MFG.LibraryTags")
+    if library_tag or library_tags:
         # Emby 媒体库视图：显示该库的条目数
         try:
             access = library_access.get_access()
-            items = library.get_items(access, filters={"filter.library": library_tag},
-                                      limit=5000)
+            if library_tags:
+                filters = {"filter.libraries": json.loads(library_tags)}
+            else:
+                filters = {"filter.library": library_tag}
+            items = library.get_items(access, filters=filters, limit=5000)
             total = len(items)
         except Exception as error:
             log(f"Emby library count failed: {error}")
@@ -1027,6 +1041,14 @@ def _filter_query(t9_input=""):
             if val is not None:
                 filters[group] = val
 
+    library_tags = xbmcgui.Window(10000).getProperty("MFG.LibraryTags")
+    if library_tags:
+        try:
+            tags = json.loads(library_tags)
+            if tags:
+                filters["filter.libraries"] = tags
+        except Exception:
+            pass
     library_tag = xbmcgui.Window(10000).getProperty("MFG.LibraryTag")
     if library_tag:
         filters["filter.library"] = library_tag
@@ -1035,7 +1057,8 @@ def _filter_query(t9_input=""):
     if t9_value:
         # T9 搜索只沿用影视范围、排序和 Emby 媒体库标签，纯数字查询限定在索引分段开头。
         filters = {key: filters[key] for key in
-                   ("filter.mediatype", "filter.sort", "filter.library") if key in filters}
+                   ("filter.mediatype", "filter.sort", "filter.library",
+                    "filter.libraries") if key in filters}
         filters["filter.t9"] = f"|{t9_value}" if t9_value.isdigit() else t9_value
         limit = _positive_limit('search_limit', 72)
     else:
@@ -1058,7 +1081,7 @@ def filter_list(reload_param):
     else:
         log(f"Used filter prefetch for {reload_param}: {len(items)} items")
     
-    if home.getProperty("MFG.LibraryTag"):
+    if home.getProperty("MFG.LibraryTag") or home.getProperty("MFG.LibraryTags"):
         # Emby 媒体库视图：海报取自 Emby 原图，数量显示为该库条目数
         try:
             emby.apply_emby_art(items)
@@ -1395,7 +1418,15 @@ def router(paramstring):
         return
 
     if mode == "launch_emby_library":
-        launch_emby_library(params.get("tag") or "", params.get("title") or "")
+        raw_tags = params.get("tags") or ""
+        if raw_tags:
+            try:
+                tags = json.loads(raw_tags)
+            except Exception:
+                tags = [tag.strip() for tag in raw_tags.split(",") if tag.strip()]
+        else:
+            tags = [params.get("tag") or ""]
+        launch_emby_library(tags, params.get("title") or "")
         if HANDLE != -1:
             xbmcplugin.endOfDirectory(HANDLE, succeeded=False)
         return

@@ -69,7 +69,7 @@ def _request(url):
 def _image_url(server, item_id, tag):
     base = server['ServerUrl'].rstrip('/')
     return (f"{base}/emby/Items/{item_id}/Images/Primary?maxHeight=320"
-            f"&tag={tag}&quality=90&api_key={server['AccessToken']}")
+            f"&maxWidth=560&tag={tag}&quality=88&api_key={server['AccessToken']}")
 
 
 def _kodi_tags():
@@ -97,6 +97,11 @@ def get_libraries(force=False):
     now = time.time()
     if not force and _CACHE['libraries'] and now - _CACHE['time'] < _CACHE_TTL:
         return _CACHE['libraries']
+    if not force:
+        cached = _read_disk_cache()
+        if cached:
+            _CACHE.update({'time': now, 'libraries': cached})
+            return cached
 
     libraries = []
     if _addon_available():
@@ -133,7 +138,24 @@ def get_libraries(force=False):
                     'image': _image_url(server, item_id, image_tag) if image_tag else '',
                 })
 
+    tag_counts = _kodi_tag_counts()
+    for library in libraries:
+        library['count'] = tag_counts.get(library['name'], 0)
+
+    # 汇总入口：全部 Emby 媒体库
+    if len(libraries) > 1:
+        libraries.insert(0, {
+            'id': 'all',
+            'name': '全部 Emby',
+            'type': 'all',
+            'tag': '',
+            'tags': [library['name'] for library in libraries],
+            'count': sum(library.get('count', 0) for library in libraries),
+            'image': 'special://skin/extras/icons/video.png',
+        })
+
     _CACHE.update({'time': now, 'libraries': libraries})
+    _write_disk_cache(libraries)
     log(f"Emby libraries: {[library['name'] for library in libraries]}")
     return libraries
 
@@ -143,10 +165,83 @@ def _database_path(server):
         f'special://profile/Database/emby_{server["ServerId"]}.db')
 
 
+def _cache_path():
+    return xbmcvfs.translatePath(
+        'special://profile/addon_data/plugin.video.filteredmovies/emby_libraries.json')
+
+
+def _read_disk_cache():
+    try:
+        with open(_cache_path(), 'r', encoding='utf-8') as handle:
+            data = json.load(handle)
+        if time.time() - data.get('time', 0) < _CACHE_TTL:
+            return data.get('libraries') or None
+    except Exception:
+        pass
+    return None
+
+
+def _write_disk_cache(libraries):
+    try:
+        folder = os.path.dirname(_cache_path())
+        if not os.path.exists(folder):
+            os.makedirs(folder)
+        with open(_cache_path(), 'w', encoding='utf-8') as handle:
+            json.dump({'time': time.time(), 'libraries': libraries}, handle)
+    except Exception as error:
+        log(f"Emby cache write failed: {error}")
+
+
+def _kodi_tag_counts():
+    """Kodi 标签 -> 条目数（Emby 同步的媒体库标签）。"""
+    counts = {}
+    try:
+        from . import library_access
+        sqlite = getattr(library_access.get_access(), 'sqlite', None)
+        if sqlite is None:
+            return counts
+        connection = sqlite3.connect(str(sqlite.path))
+        try:
+            query = ('SELECT t.name, COUNT(*) FROM tag_link link '
+                     'JOIN tag t ON t.tag_id = link.tag_id GROUP BY t.name')
+            for name, count in connection.execute(query):
+                counts[name] = count
+        finally:
+            connection.close()
+    except Exception as error:
+        log(f"Emby tag counts failed: {error}")
+    return counts
+
+
+def sync_pending():
+    """Emby 插件尚未同步完的条目数（0 表示空闲）。"""
+    server = _server()
+    if not server:
+        return 0
+    database = _database_path(server)
+    if not os.path.exists(database):
+        return 0
+    pending = 0
+    try:
+        connection = sqlite3.connect(database)
+        try:
+            for table in ('UpdateItems', 'RemoveItems'):
+                try:
+                    pending += connection.execute(
+                        f'SELECT COUNT(*) FROM {table}').fetchone()[0]
+                except Exception:
+                    continue
+        finally:
+            connection.close()
+    except Exception:
+        return 0
+    return pending
+
+
 def _emby_image_url(server, emby_id):
     base = server['ServerUrl'].rstrip('/')
     return (f"{base}/emby/Items/{emby_id}/Images/Primary"
-            f"?maxHeight=520&quality=90&api_key={server['AccessToken']}")
+            f"?maxHeight=520&maxWidth=360&quality=90&api_key={server['AccessToken']}")
 
 
 def _kodi_emby_map(kodi_ids, table):

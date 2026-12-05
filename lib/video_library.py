@@ -97,6 +97,12 @@ def build_filter(filters=None, media_type=None):
             })
     
     # Emby 媒体库（同步到 Kodi 的标签）
+    library_tags = get_filter_val(filters, "filter.libraries") or []
+    if library_tags and media_type in ("movie", "tvshow"):
+        rules.append({
+            "or": [{"field": "tag", "operator": "is", "value": tag}
+                   for tag in library_tags],
+        })
     library_tag = get_filter_val(filters, "filter.library")
     if library_tag and media_type in ("movie", "tvshow"):
         rules.append({
@@ -844,6 +850,14 @@ def get_items(access, filters=None, limit=500):
 def create_list_item(m):
     li = xbmcgui.ListItem(label=m["title"])
     li.setContentLookup(False)
+    # 续看进度百分比（继续观看卡片使用）
+    try:
+        resume = float(m.get("resume") or 0)
+        runtime = float(m.get("runtime") or 0)
+        if resume > 0 and runtime > 0:
+            li.setProperty("ResumePercent", str(int(round(resume * 100.0 / runtime))))
+    except (TypeError, ValueError):
+        pass
     # 设置海报/缩略图
     art = m.get("art", {})
     art_dict = {}

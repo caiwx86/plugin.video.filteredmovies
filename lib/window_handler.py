@@ -856,9 +856,27 @@ class FilterWindow(xbmcgui.WindowXML):
         self.refresh_container()
         return True
 
+    def _reset_filters(self):
+        """恢复默认筛选状态。"""
+        self.filter_state = {}
+        for group, data in FILTER_MAP.items():
+            default_id = data['default']
+            _, default_val = FILTER_ID_TO_INFO_MAP[default_id]
+            default_obj = {'id': default_id, 'value': default_val}
+            if group == 'filter.rating':
+                self.filter_state[group] = [default_obj]
+            else:
+                self.filter_state[group] = default_obj
+        self.update_highlights()
+        self.refresh_container()
+
     def onClick(self, controlId):
         # 海报墙首页(5111)的类型卡片 6001-6006 由 XML 的 onclick 处理，不拦截
         if xbmcgui.getCurrentWindowId() == 5111 and 6001 <= controlId <= 6006:
+            return
+
+        if controlId == 1099:
+            self._reset_filters()
             return
 
         # 检查是否为筛选按钮 (ID 1000-6999，排除 T9 组 6000/6050)

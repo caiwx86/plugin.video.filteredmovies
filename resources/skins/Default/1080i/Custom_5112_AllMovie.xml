@@ -244,6 +244,18 @@
                         <label>$INFO[Window(Home).Property(MFG.Label.6006)]</label>
                     </control>
                     <!-- 纪录片 (Documentary) - Selected -->
+                    <control type="button" id="1099">
+                        <width>110</width>
+                        <height>32</height>
+                        <font>font13</font>
+                        <textcolor>FF888888</textcolor>
+                        <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
+                        <texturefocus></texturefocus>
+                        <texturenofocus></texturenofocus>
+                        <textoffsetx>5</textoffsetx>
+                        <align>left</align>
+                        <label>$ADDON[plugin.video.filteredmovies 32186]</label>
+                    </control>
                 </control>
                 <!-- 第二行：类型 -->
                 <control type="grouplist" id="1002">

@@ -462,3 +462,6 @@ msgctxt "#32185"
 msgid "Emby server not available"
 msgstr "未偵測到 Emby 媒體庫"
 
+msgctxt "#32186"
+msgid "Reset filters"
+msgstr "重設篩選"
