@@ -158,8 +158,6 @@
                                 <height>330</height>
                                 <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
-                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
-                                <bordersize>20</bordersize>
                             </control>
                         </control>
                     </control>
