@@ -39,6 +39,25 @@ def _read(access, payload):
 
 def total_count(access):
     """电影 + 剧集 + 系列电影 的总数。"""
+    sqlite = getattr(access, 'sqlite', None)
+    if sqlite is not None:
+        import sqlite3
+        try:
+            connection = sqlite3.connect(str(sqlite.path))
+            try:
+                total = 0
+                for table in ('movie_view', 'tvshow_view', 'sets'):
+                    try:
+                        total += connection.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0]
+                    except Exception:
+                        continue
+                return total
+            finally:
+                connection.close()
+        except Exception as error:
+            log(f"wall: total count failed: {error}")
+            return 0
+
     payload = [
         {"jsonrpc": "2.0", "id": "movies", "method": "VideoLibrary.GetMovies",
          "params": {"properties": [], "limits": {"start": 0, "end": 0}}},

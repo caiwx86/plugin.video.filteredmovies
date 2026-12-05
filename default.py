@@ -11,7 +11,7 @@ import xbmc
 import xbmcgui
 import xbmcplugin
 
-from lib.common import ADDON_PATH, ADDON_DATA_PATH, get_addon, get_setting, get_skin_name, jsonrpc_request, notification, log
+from lib.common import ADDON_PATH, ADDON_DATA_PATH, get_addon, get_setting, get_skin_name, jsonrpc_request, normalize_addon_settings, notification, log
 from lib import filter_cache, library_access
 from lib import video_library as library
 from lib import wall
@@ -753,7 +753,7 @@ def launch_mediatype_view(mediatype="movie"):
     xbmc.executebuiltin(
         'Skin.SetString(MFG.State,' + base64.b64encode(state.encode('utf-8')).decode('utf-8') + ')')
     query = {"filters": {"filter.mediatype": api_map.get(mediatype, "")},
-             "limit": int(get_setting('filter_limit') or 300)}
+             "limit": _positive_limit('filter_limit', 300)}
     _open_wall_window('Custom_5114_Movie.xml', query=query)
 
 
@@ -853,6 +853,15 @@ def clear_artwork(movie_id, media_type):
         notification("清除失败", sound=True)
 
 
+def _positive_limit(setting_id, default):
+    """读取结果条数设置；旧版遗留的 0 / 非法值回退到默认值。"""
+    try:
+        value = int(float(get_setting(setting_id) or default))
+    except (TypeError, ValueError):
+        return default
+    return value if value >= 6 else default
+
+
 def _filter_query(t9_input=""):
     filter_state = {}
     blob = xbmc.getInfoLabel('Skin.String(MFG.State)')
@@ -880,9 +889,9 @@ def _filter_query(t9_input=""):
         # T9 搜索只沿用影视范围和排序，纯数字查询限定在索引分段开头。
         filters = {key: filters[key] for key in ("filter.mediatype", "filter.sort") if key in filters}
         filters["filter.t9"] = f"|{t9_value}" if t9_value.isdigit() else t9_value
-        limit = int(get_setting('search_limit') or 72)
+        limit = _positive_limit('search_limit', 72)
     else:
-        limit = int(get_setting('filter_limit') or 300)
+        limit = _positive_limit('filter_limit', 300)
     return {"filters": filters, "limit": limit}
 
 
@@ -1186,6 +1195,14 @@ def reboot_from_nand():
     os.system("/usr/sbin/rebootfromnand")
     xbmc.executebuiltin("Reset")
 
+def normalize_legacy_settings():
+    """修复 CEBOX 定制版遗留的非法设置值（filter_limit/search_limit 为 0 等）。"""
+    try:
+        normalize_addon_settings()
+    except Exception as error:
+        log(f"Setting normalization failed: {error}")
+
+
 def router(paramstring):
     log(f"Router called with: {paramstring}")
     if not paramstring:
@@ -1347,6 +1364,8 @@ def router(paramstring):
         return
 
 if __name__ == "__main__":
+    # 修复旧版遗留的非法设置
+    normalize_legacy_settings()
     # sys.argv[0] 是 plugin://...; sys.argv[2] 是 '?xxx'
     # log(sys.argv)
     if HANDLE != -1 and len(sys.argv) > 2:

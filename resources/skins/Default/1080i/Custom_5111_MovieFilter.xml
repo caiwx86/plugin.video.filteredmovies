@@ -223,7 +223,6 @@
                             <!-- 方角海报 -->
         
                             <control type="image">
-                                <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true)</visible>
                                 <left>10</left>
                                 <top>0</top>
                                 <width>290</width>
@@ -340,7 +339,6 @@
         
                                 <!-- 方角版本 -->
                                 <control type="group">
-                                    <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true)</visible>
                                     <control type="image">
                                         <animation type="Unfocus">
                                             <effect type="fade" start="100" end="0" time="0" />
@@ -648,7 +646,6 @@
                             <!-- 方角海报 -->
         
                             <control type="image">
-                                <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true)</visible>
                                 <left>10</left>
                                 <top>0</top>
                                 <width>290</width>
@@ -765,7 +762,6 @@
         
                                 <!-- 方角版本 -->
                                 <control type="group">
-                                    <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true)</visible>
                                     <control type="image">
                                         <animation type="Unfocus">
                                             <effect type="fade" start="100" end="0" time="0" />
@@ -918,7 +914,6 @@
                             <!-- 方角海报 -->
         
                             <control type="image">
-                                <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true)</visible>
                                 <left>10</left>
                                 <top>0</top>
                                 <width>290</width>
@@ -1035,7 +1030,6 @@
         
                                 <!-- 方角版本 -->
                                 <control type="group">
-                                    <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true)</visible>
                                     <control type="image">
                                         <animation type="Unfocus">
                                             <effect type="fade" start="100" end="0" time="0" />
@@ -1187,7 +1181,6 @@
                             <!-- 方角海报 -->
         
                             <control type="image">
-                                <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true)</visible>
                                 <left>10</left>
                                 <top>0</top>
                                 <width>290</width>
@@ -1304,7 +1297,6 @@
         
                                 <!-- 方角版本 -->
                                 <control type="group">
-                                    <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true)</visible>
                                     <control type="image">
                                         <animation type="Unfocus">
                                             <effect type="fade" start="100" end="0" time="0" />
@@ -1457,7 +1449,6 @@
                             <!-- 方角海报 -->
         
                             <control type="image">
-                                <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true)</visible>
                                 <left>10</left>
                                 <top>0</top>
                                 <width>290</width>
@@ -1574,7 +1565,6 @@
         
                                 <!-- 方角版本 -->
                                 <control type="group">
-                                    <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true)</visible>
                                     <control type="image">
                                         <animation type="Unfocus">
                                             <effect type="fade" start="100" end="0" time="0" />
@@ -1726,7 +1716,6 @@
                             <!-- 方角海报 -->
         
                             <control type="image">
-                                <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true)</visible>
                                 <left>10</left>
                                 <top>0</top>
                                 <width>290</width>
@@ -1843,7 +1832,6 @@
         
                                 <!-- 方角版本 -->
                                 <control type="group">
-                                    <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true)</visible>
                                     <control type="image">
                                         <animation type="Unfocus">
                                             <effect type="fade" start="100" end="0" time="0" />

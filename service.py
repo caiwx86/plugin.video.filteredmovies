@@ -9,7 +9,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from lib.common import ADDON_PATH, ADDON_DATA_PATH, get_setting, get_skin_name, jsonrpc_request, notification, log
+from lib.common import ADDON_PATH, ADDON_DATA_PATH, get_setting, get_skin_name, jsonrpc_request, normalize_addon_settings, notification, log
 from lib.playlist_library import EpisodePlayList, get_season_episode
 
 if not os.path.exists(ADDON_DATA_PATH):
@@ -515,6 +515,9 @@ if __name__ == '__main__':
     threading.Thread(target=warmup_xml_cache).start()
 
     init_skin_properties()
+
+    # 修复 CEBOX 定制版遗留的非法设置（filter_limit/search_limit 为 0）
+    normalize_addon_settings()
 
     # 预热筛选按钮可用性（按片库内容隐藏空筛选项），避免首次打开窗口卡顿
     def _warmup_availability():

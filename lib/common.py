@@ -21,6 +21,57 @@ def get_setting(setting_id, addon_id=ADDON_ID):
     return get_addon(addon_id).getSetting(setting_id)
 
 
+
+
+# 旧版（CEBOX 定制分支）的条数设置默认值 0 表示"无限制"，
+# 新版本用整数区间（6-1200），0 会被判为非法并刷日志，这里做一次性迁移。
+_LEGACY_LIMIT_DEFAULTS = {'filter_limit': '1200', 'search_limit': '1200'}
+
+
+def normalize_addon_settings():
+    """修正 settings.xml 中旧版遗留的非法条数设置（0 = 无限制 -> 1200）。"""
+    import re
+    settings_path = f"special://profile/addon_data/{ADDON_ID}/settings.xml"
+    try:
+        handle = xbmcvfs.File(settings_path)
+        text = handle.read()
+        handle.close()
+    except Exception as error:
+        log(f"Settings check skipped: {error}")
+        return
+    if not text:
+        return
+
+    changed = False
+    for key, fallback in _LEGACY_LIMIT_DEFAULTS.items():
+        pattern = re.compile(r'(<setting id="' + key + r'"[^>]*>)([^<]*)(</setting>)')
+
+        def replace(match, key=key, fallback=fallback):
+            nonlocal changed
+            raw = (match.group(2) or '').strip()
+            try:
+                value = int(float(raw))
+            except ValueError:
+                value = -1
+            if value >= 6:
+                return match.group(0)
+            changed = True
+            target = '1200' if value == 0 else fallback
+            return match.group(1) + target + match.group(3)
+
+        text = pattern.sub(replace, text)
+
+    if not changed:
+        return
+    try:
+        handle = xbmcvfs.File(settings_path, 'w')
+        handle.write(text)
+        handle.close()
+        log("Normalized legacy addon settings (0 = unlimited -> 1200)")
+    except Exception as error:
+        log(f"Settings write failed: {error}")
+
+
 def jsonrpc_request(payload):
     """执行 JSON-RPC 请求。单请求返回 result，批量请求返回 list，失败返回 None。"""
     try:

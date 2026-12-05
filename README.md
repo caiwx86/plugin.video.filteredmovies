@@ -61,9 +61,12 @@ RunScript(plugin.video.filteredmovies, ?mode=clear_artwork)
   （`DefaultBackground`、`ColoredBackgroundImages`、`FullScreenDimensions`）。
   Arctic Fuse 3 等具备这些字体的皮肤可直接使用；缺少字体的皮肤会回落到默认字体。
 - 未移植：fork 的纯 SQLite 直读层（改用了上游的 SQLite/JSON-RPC 双后端）。
-- 筛选项可见性：SQLite 直连模式按数据库内容隐藏空筛选项（类型/地区）；JSON-RPC 模式用
-  `VideoLibrary.GetGenres` 判断类型，地区保持全部显示（JSON-RPC 无法低成本扫描国家字段）。
+- 筛选项可见性：SQLite 直连模式按数据库内容隐藏空筛选项（类型/地区，支持中英文名称别名）；
+  JSON-RPC 模式用 `VideoLibrary.GetGenres` 判断类型，地区保持全部显示。
 - Windows 透明遮罩修复（PGS 字幕被缩放裁切）已随 service 移植，仅 Windows 生效，其他平台自动跳过。
+- 从 2.1.4 升级时，旧版 `filter_limit/search_limit=0`（"无限制"）会被新版判为非法值；
+  服务启动时会自动迁移为 `1200`，无需手动处理。
+- 海报墙首页（5111）原先只在方角模式下显示海报，现已改为两种模式都显示（上游会按皮肤启用圆角风格）。
 
 ## 功能介绍
 
