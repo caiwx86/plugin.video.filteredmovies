@@ -1086,6 +1086,9 @@ def filter_list(reload_param):
     else:
         log(f"Used filter prefetch for {reload_param}: {len(items)} items")
     
+    if home.getProperty("MFG.SearchMode"):
+        home.setProperty("MFG.SearchCount", str(len(items)))
+
     if home.getProperty("MFG.LibraryTag") or home.getProperty("MFG.LibraryTags"):
         # Emby 媒体库视图：海报取自 Emby 原图，数量显示为该库条目数
         try:

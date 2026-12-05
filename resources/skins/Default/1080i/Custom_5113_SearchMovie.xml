@@ -19,6 +19,18 @@
             <height>100%</height>
             <texture colordiffuse="CC000000">colors/fm_white.png</texture>
         </control>
+        <control type="label">
+            <left>1480</left>
+            <top>32</top>
+            <width>400</width>
+            <height>40</height>
+            <align>right</align>
+            <aligny>center</aligny>
+            <font>font_mini</font>
+            <textcolor>FF999999</textcolor>
+            <label>$INFO[Window(Home).Property(MFG.SearchCount)] 条结果</label>
+            <visible>!String.IsEmpty(Window(Home).Property(MFG.SearchCount))</visible>
+        </control>
         <!-- T9 Keypad Group -->
         <control type="group" id="5000">
             <left>0</left>
