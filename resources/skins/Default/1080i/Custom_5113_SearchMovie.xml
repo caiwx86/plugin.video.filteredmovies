@@ -55,7 +55,7 @@
                 <top>30</top>
                 <width>500</width>
                 <height>90</height>
-                <font>font60</font>  <!-- 60号字体，常规 -->
+                <font>font_head</font>
                 <shadowcolor>text_shadow</shadowcolor>
                 <label>影片搜索</label>
             </control>
@@ -105,7 +105,6 @@
                 <width>500</width>
                 <height>650</height>
                 <control type="panel" id="6050">
-                    <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true)</visible>
                     <left>0</left>
                     <top>0</top>
                     <width>500</width>
@@ -114,6 +113,11 @@
                     <ondown>SetFocus(9999,0)</ondown>
                     <orientation>vertical</orientation>
                     <itemlayout width="95" height="65">
+                        <control type="image">
+                            <width>88</width>
+                            <height>62</height>
+                            <texture border="10" colordiffuse="26FFFFFF">special://skin/media/common/box.png</texture>
+                        </control>
                         <control type="label">
                             <width>88</width>
                             <height>62</height>
@@ -128,7 +132,7 @@
                         <control type="image">
                             <width>88</width>
                             <height>62</height>
-                            <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                            <texture border="10" colordiffuse="55FFFFFF">special://skin/media/common/box.png</texture>
                         </control>
                         <control type="label">
                             <width>88</width>
@@ -180,8 +184,8 @@
                         <item><label>[B]9[/B]</label><onclick>RunScript(special://home/addons/plugin.video.filteredmovies/lib/char_input.py,9)</onclick></item>
                         <item><label>[B]0[/B]</label><onclick>RunScript(special://home/addons/plugin.video.filteredmovies/lib/char_input.py,0)</onclick></item>
                         <!-- 功能按钮 -->
-                        <item><label>Del</label><onclick>Action(Delete)</onclick></item>
-                        <item><label>键盘</label><onclick>Action(Stop)</onclick></item>
+                        <item><label>Del</label><onclick>RunScript(special://home/addons/plugin.video.filteredmovies/lib/char_input.py,DEL)</onclick></item>
+                        <item><label>清空</label><onclick>RunScript(special://home/addons/plugin.video.filteredmovies/lib/char_input.py,CLR)</onclick></item>
                     </content>
                 </control>
             </control>

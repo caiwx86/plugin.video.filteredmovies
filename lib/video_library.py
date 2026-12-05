@@ -912,8 +912,10 @@ def create_list_item(m):
     
     if media_type == "movie" or media_type == "documentary":
         item_id = m.get("movieid")
-        # 优先使用文件路径作为 URL，确保播放器能直接播放
-        if "file" in m:
+        # 优先 Emby 直连地址（避免 SMB 路径播放失败），其次文件路径
+        if m.get("play_url"):
+            url = m["play_url"]
+        elif "file" in m:
             url = m["file"]
         else:
             url = f"videodb://movies/titles/{item_id}"

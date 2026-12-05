@@ -906,10 +906,9 @@ def get_emby_resume(limit=24):
         if item.get('kodi_id'):
             listing.setProperty('MFG.KodiId', str(item['kodi_id']))
         listing.setProperty('MFG.MediaType', item['type'])
-        file_path = item.get('file') or ''
-        if file_path:
-            listing.setProperty('IsPlayable', 'true')
-            list_items.append((file_path, listing, False))
+        play_url = emby.stream_url(item['emby_id'])
+        if play_url:
+            list_items.append((play_url, listing, False))
         else:
             url = 'plugin://plugin.video.filteredmovies/?mode=noop'
             list_items.append((url, listing, True))
@@ -988,7 +987,7 @@ def show_item_menu(kodi_id, media_type):
     action = display[index]["action"]
     log(f"Item menu action={action} id={kodi_id} type={media_type}")
     if action == "play":
-        target = _resolve_media_file(kodi_id, media_type)
+        target = emby.stream_url_for_kodi(kodi_id, media_type) or _resolve_media_file(kodi_id, media_type)
         if target:
             xbmc.Player().play(target)
         else:
@@ -1244,6 +1243,11 @@ def filter_list(reload_param, page_param=None):
     
     if home.getProperty("MFG.SearchMode"):
         home.setProperty("MFG.SearchCount", str(len(items)))
+
+    try:
+        emby.enrich_play_urls(items)
+    except Exception as error:
+        log(f"Emby play enrich failed: {error}")
 
     if home.getProperty("MFG.LibraryTag") or home.getProperty("MFG.LibraryTags"):
         # Emby 媒体库视图：海报取自 Emby 原图，数量显示为该库条目数

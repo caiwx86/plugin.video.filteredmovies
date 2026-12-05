@@ -464,7 +464,7 @@ msgstr "Emby server not available"
 
 msgctxt "#32186"
 msgid "Reset filters"
-msgstr "Reset filters"
+msgstr "Reset"
 
 msgctxt "#32187"
 msgid "Emby Continue Watching"

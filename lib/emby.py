@@ -142,18 +142,6 @@ def get_libraries(force=False):
     for library in libraries:
         library['count'] = tag_counts.get(library['name'], 0)
 
-    # 汇总入口：全部 Emby 媒体库
-    if len(libraries) > 1:
-        libraries.insert(0, {
-            'id': 'all',
-            'name': '全部 Emby',
-            'type': 'all',
-            'tag': '',
-            'tags': [library['name'] for library in libraries],
-            'count': sum(library.get('count', 0) for library in libraries),
-            'image': 'special://skin/extras/icons/video.png',
-        })
-
     _CACHE.update({'time': now, 'libraries': libraries})
     _write_disk_cache(libraries)
     log(f"Emby libraries: {[library['name'] for library in libraries]}")
@@ -271,6 +259,74 @@ def _kodi_emby_map(kodi_ids, table):
     except Exception as error:
         log(f"Emby art mapping failed: {error}")
     return mapping
+
+
+def stream_url(emby_id):
+    """Emby 直连播放地址（Kodi 默认播放器可直接播放）。"""
+    server = _server()
+    if not server or not emby_id:
+        return ''
+    base = server['ServerUrl'].rstrip('/')
+    return (f"{base}/emby/videos/{emby_id}/stream?static=true"
+            f"&api_key={server['AccessToken']}")
+
+
+def _kodi_emby_ids(kodi_ids, table):
+    server = _server()
+    identifiers = {int(value) for value in kodi_ids if str(value).isdigit()}
+    if not server or not identifiers:
+        return {}
+    database = _database_path(server)
+    if not os.path.exists(database):
+        return {}
+    mapping = {}
+    try:
+        connection = sqlite3.connect(database)
+        try:
+            values = list(identifiers)
+            for start in range(0, len(values), 400):
+                chunk = values[start:start + 400]
+                placeholders = ','.join('?' * len(chunk))
+                query = f'SELECT KodiId, EmbyId FROM {table} WHERE KodiId IN ({placeholders})'
+                for kodi_id, emby_id in connection.execute(query, chunk):
+                    if emby_id:
+                        mapping[int(kodi_id)] = emby_id
+        finally:
+            connection.close()
+    except Exception as error:
+        log(f"Emby play mapping failed: {error}")
+    return mapping
+
+
+def enrich_play_urls(items):
+    """为电影条目补 Emby 直连播放地址（播放失败时回退文件路径）。"""
+    movie_ids = [item.get('movieid') for item in items
+                 if item.get('media_type') in ('movie', 'documentary')]
+    mapping = _kodi_emby_ids(movie_ids, 'Movie')
+    count = 0
+    for item in items:
+        if item.get('media_type') not in ('movie', 'documentary'):
+            continue
+        emby_id = mapping.get(int(item.get('movieid') or 0))
+        if not emby_id:
+            continue
+        item['play_url'] = stream_url(emby_id)
+        count += 1
+    if count:
+        log(f"Emby play urls: {count}/{len(items)}")
+    return count
+
+
+def stream_url_for_kodi(kodi_id, media_type):
+    if not kodi_id:
+        return ''
+    table = 'Movie' if media_type in ('movie', 'documentary') else (
+        'Episode' if media_type == 'episode' else None)
+    if not table:
+        return ''
+    mapping = _kodi_emby_ids([kodi_id], table)
+    emby_id = mapping.get(int(kodi_id))
+    return stream_url(emby_id) if emby_id else ''
 
 
 def apply_emby_art(items):
