@@ -263,9 +263,9 @@
                             <!-- 观看进度条 -->
                             <control type="progress">
                                 <visible>Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
-                                <left>30</left>
-                                <top>326</top>
-                                <width>210</width>
+                                <left>5</left>
+                                <top>336</top>
+                                <width>230</width>
                                 <height>5</height>
                                 <info>ListItem.Property(SkinPercentPlayed)</info>
                                 <texturebg colordiffuse="20FFFFFF">colors/fm_white.png</texturebg>
@@ -404,9 +404,9 @@
                             <!-- 观看进度条 -->
                             <control type="progress">
                                 <visible>Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
-                                <left>30</left>
-                                <top>326</top>
-                                <width>210</width>
+                                <left>5</left>
+                                <top>336</top>
+                                <width>230</width>
                                 <height>5</height>
                                 <info>ListItem.Property(SkinPercentPlayed)</info>
                                 <texturebg colordiffuse="20FFFFFF">colors/fm_white.png</texturebg>
