@@ -1,76 +1,134 @@
-name: Release
+name: Build & release (Kodi 19+ / CoreELEC)
 
-"on":
+# Every push to main builds the add-on and publishes an installable version:
+#   * GitHub Release  -> plugin.video.filteredmovies-<version>.zip
+#                        (+ addons.xml / addons.xml.md5 for a Kodi file repository)
+#   * gh-pages branch -> Kodi file repository (addons.xml + zips and <id>/<id>-<ver>.zip)
+#                        usable as a Kodi "file source":
+#                        https://raw.githubusercontent.com/<owner>/<repo>/gh-pages/
+on:
   push:
-    tags:
-      - 'v*'
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-main
+  cancel-in-progress: false
 
 jobs:
-  release:
+  build-release:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    env:
+      ADDON_ID: plugin.video.filteredmovies
     steps:
-      - name: Check out the tagged source
-        uses: actions/checkout@v7
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          fetch-depth: 0
 
-      - name: Build and verify the Kodi package
-        id: package
-        env:
-          PYTHONPATH: ${{ github.workspace }}
-        shell: python
-        run: |
-          import os
-          from pathlib import Path
-          from xml.etree import ElementTree
-          from zipfile import ZipFile
-
-          from dev.build_package import get_addon_info, zip_addon
-
-          addon_id, version = get_addon_info()
-          tag = os.environ['GITHUB_REF_NAME']
-          if not addon_id or not version or tag != f'v{version}':
-              raise SystemExit(f'Tag {tag} does not match addon.xml version {version}')
-
-          package = Path(zip_addon(addon_id, version))
-          with ZipFile(package) as archive:
-              if archive.testzip() is not None:
-                  raise SystemExit('The installation package is corrupt')
-              names = set(archive.namelist())
-              if any(not name.startswith(f'{addon_id}/') for name in names):
-                  raise SystemExit('The ZIP directory must match the addon ID')
-              for name in ('addon.xml', 'default.py', 'service.py', 'icon.png', 'resources/settings.xml'):
-                  if f'{addon_id}/{name}' not in names:
-                      raise SystemExit(f'Missing required file: {name}')
-              manifest = ElementTree.fromstring(archive.read(f'{addon_id}/addon.xml'))
-              if (manifest.get('id'), manifest.get('version')) != (addon_id, version):
-                  raise SystemExit('The packaged manifest does not match the tagged source')
-
-          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
-              print(f'path={package}', file=output)
-
-      - name: Publish the GitHub Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RELEASE_TAG: ${{ github.ref_name }}
-          PACKAGE_PATH: ${{ steps.package.outputs.path }}
-        shell: bash
+      - name: Resolve version
+        id: ver
         run: |
           set -euo pipefail
-          if release=$(gh release view "$RELEASE_TAG" --json isDraft,assets 2>/dev/null); then
-            if jq -e '.isDraft' <<< "$release" >/dev/null; then
-              gh release upload "$RELEASE_TAG" "$PACKAGE_PATH" --clobber
-              gh release edit "$RELEASE_TAG" --draft=false
-            elif ! jq -e --arg name "$(basename "$PACKAGE_PATH")" '.assets | any(.name == $name)' <<< "$release" >/dev/null; then
-              gh release upload "$RELEASE_TAG" "$PACKAGE_PATH"
-            fi
+          base="$(python3 -c 'import xml.etree.ElementTree as ET; print(ET.parse("addon.xml").getroot().get("version", ""))')"
+          if [ -z "$base" ]; then echo "addon.xml version not found" >&2; exit 1; fi
+          version="${base}.${GITHUB_RUN_NUMBER}"
+          echo "base=${base}" >> "$GITHUB_OUTPUT"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "Building ${version} (base ${base})"
+
+      - name: Skip if already released
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.ver.outputs.version }}" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
           else
-            gh release create "$RELEASE_TAG" "$PACKAGE_PATH" \
-              --verify-tag --title "$RELEASE_TAG" --notes-from-tag
+            echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Build add-on zip and Kodi repository files
+        if: steps.check.outputs.exists != 'true'
+        run: |
+          set -euo pipefail
+          version="${{ steps.ver.outputs.version }}"
+          addon="$ADDON_ID"
+          rm -rf build dist repo
+          mkdir -p "build/$addon" dist "repo/$addon" repo/zips
+          rsync -a \
+            --exclude '.git' --exclude '.github' --exclude '.gitignore' \
+            --exclude 'build' --exclude 'dist' --exclude 'repo' --exclude 'docs' \
+            --exclude 'dev' --exclude 'CLAUDE.md' --exclude 'README.md' \
+            --exclude '__pycache__' --exclude '*.pyc' --exclude '*.zip' --exclude '.DS_Store' \
+            ./ "build/$addon"/
+          python3 - "build/$addon/addon.xml" "$version" <<'PY'
+          import re, sys
+          path, version = sys.argv[1], sys.argv[2]
+          text = open(path, encoding="utf-8").read()
+          new, n = re.subn(r'(<addon\b[^>]*\bversion=")[^"]+"', r'\g<1>' + version + '"', text, count=1)
+          if n != 1:
+              raise SystemExit("could not patch addon version")
+          open(path, "w", encoding="utf-8").write(new)
+          PY
+          ( cd build && zip -qr "../dist/${addon}-${version}.zip" "$addon" )
+          cp "dist/${addon}-${version}.zip" "repo/$addon/"
+          cp "dist/${addon}-${version}.zip" repo/zips/
+          {
+            echo '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            echo '<addons>'
+            cat "build/$addon/addon.xml"
+            printf '\n</addons>\n'
+          } > repo/addons.xml
+          md5sum repo/addons.xml | awk '{print $1}' > repo/addons.xml.md5
+          cp repo/addons.xml repo/addons.xml.md5 dist/
+          ls -l dist "repo/$addon"
+
+      - name: Create GitHub release
+        if: steps.check.outputs.exists != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="${{ steps.ver.outputs.version }}"
+          addon="$ADDON_ID"
+          notes="$(git log --pretty='- %s' -n 20 | head -20)"
+          {
+            echo "Kodi 19+ / CoreELEC build **v${version}** (upstream ${addon} source)."
+            echo
+            echo "Install **${addon}-${version}.zip** with *Add-ons > Install from zip file*."
+            echo
+            echo "Kodi file source (auto-updates): \`https://raw.githubusercontent.com/$GITHUB_REPOSITORY/gh-pages/\`"
+            echo
+            echo "Changes:"
+            echo "$notes"
+          } > "$RUNNER_TEMP/notes.md"
+          args=()
+          for f in dist/*.zip; do args+=("$f"); done
+          args+=("dist/addons.xml" "dist/addons.xml.md5")
+          gh release create "v$version" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "v$version - Kodi 19+ / CoreELEC" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            "${args[@]}"
+
+      - name: Publish update repository to gh-pages
+        if: steps.check.outputs.exists != 'true'
+        run: |
+          set -euo pipefail
+          version="${{ steps.ver.outputs.version }}"
+          cp -R repo "$RUNNER_TEMP/kodi-repo"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan gh-pages-release
+          git rm -rf . >/dev/null 2>&1 || true
+          git clean -fdx >/dev/null
+          cp -R "$RUNNER_TEMP/kodi-repo/." .
+          git add -A
+          git commit -m "Kodi repository: $ADDON_ID v${version}"
+          git push -f origin "gh-pages-release:gh-pages"

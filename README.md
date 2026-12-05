@@ -1,5 +1,19 @@
 # Kodi 电影剧集筛选插件
 
+> **本仓库说明（caiwx86/plugin.video.filteredmovies）**
+>
+> 代码同步自上游 [forbxy/plugin.video.filteredmovies](https://github.com/forbxy/plugin.video.filteredmovies)，
+> `main` 分支跟随上游最新代码（当前上游版本 v1.6.2），并额外提供自动构建的 Release 与 Kodi 文件源。
+> 此前从 CEBOX 导出的本地定制版 2.1.4 完整保留在 `fork-2.1.4` 分支，
+> 分支说明与同步方式见 [docs/UPSTREAM_SYNC.md](docs/UPSTREAM_SYNC.md)。
+>
+> **安装本仓库构建的版本**
+> - 下载 Release 中的 `plugin.video.filteredmovies-<version>.zip`，Kodi「插件 → 从 zip 文件安装」
+> - 或把 `https://raw.githubusercontent.com/caiwx86/plugin.video.filteredmovies/gh-pages/` 添加为 Kodi 文件源
+> - 版本号规则：`addon.xml` 版本 + 构建序号，例如 `1.6.2.1`
+
+---
+
 **圆角皮肤适配(地平线2，导火线2等)**
 <img src="resources/filter2.jpg" width="100%" />
 
