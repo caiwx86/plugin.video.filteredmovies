@@ -876,6 +876,43 @@ def get_emby_libraries():
     xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=True)
 
 
+def get_emby_resume(limit=24):
+    """输出 Emby 继续观看列表（可直接播放）。"""
+    try:
+        items = emby.get_resume(int(limit))
+    except Exception as error:
+        log(f"Emby resume failed: {error}")
+        items = []
+
+    if not items:
+        addon = get_addon()
+        placeholder = xbmcgui.ListItem(label=addon.getLocalizedString(32185))
+        placeholder.setArt({'thumb': 'special://skin/extras/icons/video.png'})
+        xbmcplugin.addDirectoryItem(
+            HANDLE, 'plugin://plugin.video.filteredmovies/?mode=noop',
+            placeholder, isFolder=True)
+        xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=True)
+        return
+
+    list_items = []
+    for item in items:
+        listing = xbmcgui.ListItem(label=item['label'])
+        art = {'thumb': item['image'], 'poster': item['image'],
+               'fanart': item['image']}
+        listing.setArt(art)
+        if item.get('percent'):
+            listing.setProperty('ResumePercent', str(item['percent']))
+        file_path = item.get('file') or ''
+        if file_path:
+            listing.setProperty('IsPlayable', 'true')
+            list_items.append((file_path, listing, False))
+        else:
+            url = 'plugin://plugin.video.filteredmovies/?mode=noop'
+            list_items.append((url, listing, True))
+    xbmcplugin.addDirectoryItems(HANDLE, list_items, len(list_items))
+    xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=True)
+
+
 def launch_emby_library(tags, title):
     """按 Emby 媒体库标签（一个或多个）过滤 Kodi 片库，打开海报墙。"""
     tags = [tag for tag in tags if tag]
@@ -1442,6 +1479,10 @@ def router(paramstring):
             home.setProperty("MFG.ReloadID", "clear_" + uuid.uuid4().hex)
             xbmc.sleep(150)
             home.setProperty("MFG.ReloadID", uuid.uuid4().hex)
+        return
+
+    if mode == "emby_resume":
+        get_emby_resume(params.get("limit") or 24)
         return
 
     if mode == "emby_libraries":

@@ -465,3 +465,7 @@ msgstr "未检测到 Emby 媒体库"
 msgctxt "#32186"
 msgid "Reset filters"
 msgstr "重置筛选"
+
+msgctxt "#32187"
+msgid "Emby Continue Watching"
+msgstr "Emby 继续观看"

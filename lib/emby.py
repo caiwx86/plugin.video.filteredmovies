@@ -305,5 +305,117 @@ def apply_emby_art(items):
     return changed
 
 
+def _kodi_connection():
+    """打开 Kodi 片库数据库（只读用途）。"""
+    try:
+        from . import library_access
+        sqlite = getattr(library_access.get_access(), 'sqlite', None)
+        if sqlite is not None:
+            return sqlite3.connect(str(sqlite.path))
+    except Exception as error:
+        log(f"Emby Kodi DB open failed: {error}")
+    return None
+
+
+def _kodi_file(connection, media, kodi_id):
+    if not connection or not kodi_id:
+        return ''
+    try:
+        if media == 'movie':
+            query = ('SELECT f.strFilename FROM movie m '
+                     'JOIN files f ON f.idFile = m.idFile WHERE m.idMovie = ?')
+        else:
+            query = ('SELECT f.strFilename FROM episode e '
+                     'JOIN files f ON f.idFile = e.idFile WHERE e.idEpisode = ?')
+        row = connection.execute(query, (int(kodi_id),)).fetchone()
+        return row[0] if row and row[0] else ''
+    except Exception:
+        return ''
+
+
+def _emby_kodi_ids(emby_items):
+    """EmbyId -> (media, KodiId)。"""
+    server = _server()
+    mapping = {}
+    if not server:
+        return mapping
+    database = _database_path(server)
+    if not os.path.exists(database):
+        return mapping
+    movie_ids = [item['emby_id'] for item in emby_items if item['type'] == 'movie']
+    episode_ids = [item['emby_id'] for item in emby_items if item['type'] == 'episode']
+    try:
+        connection = sqlite3.connect(database)
+        try:
+            for media, table, identifiers in (('movie', 'Movie', movie_ids),
+                                              ('episode', 'Episode', episode_ids)):
+                if not identifiers:
+                    continue
+                placeholders = ','.join('?' * len(identifiers))
+                query = f'SELECT EmbyId, KodiId FROM {table} WHERE EmbyId IN ({placeholders})'
+                for emby_id, kodi_id in connection.execute(query, identifiers):
+                    mapping[str(emby_id)] = (media, kodi_id)
+        finally:
+            connection.close()
+    except Exception as error:
+        log(f"Emby resume mapping failed: {error}")
+    return mapping
+
+
+def get_resume(limit=24):
+    """Emby 服务器继续观看列表（含可播放文件路径）。"""
+    server = _server()
+    if not server:
+        return []
+    base = server['ServerUrl'].rstrip('/')
+    url = (f"{base}/emby/Users/{server['UserId']}/Items/Resume"
+           f"?Limit={int(limit)}&MediaTypes=Video&Fields=ProductionYear,CommunityRating"
+           f"&ImageTypeLimit=1&EnableImageTypes=Primary&api_key={server['AccessToken']}")
+    data = _request(url)
+    items = []
+    for item in (data or {}).get('Items') or []:
+        item_type = (item.get('Type') or '').lower()
+        if item_type not in ('movie', 'episode'):
+            continue
+        user_data = item.get('UserData') or {}
+        position = user_data.get('PlaybackPositionTicks') or 0
+        runtime = item.get('RunTimeTicks') or 0
+        percent = user_data.get('PlayedPercentage') or 0
+        if not percent and position and runtime:
+            percent = position * 100.0 / runtime
+        image_tag = (item.get('ImageTags') or {}).get('Primary')
+        image = _image_url(server, item['Id'], image_tag) if image_tag else ''
+        label = item.get('Name') or ''
+        if item_type == 'episode' and item.get('SeriesName'):
+            season = item.get('ParentIndexNumber')
+            number = item.get('IndexNumber')
+            prefix = ''
+            if season is not None and number is not None:
+                prefix = 'S%02dE%02d ' % (season, number)
+            label = '%s · %s%s' % (item.get('SeriesName'), prefix, label)
+        items.append({
+            'emby_id': str(item.get('Id')),
+            'type': item_type,
+            'label': label,
+            'image': image,
+            'percent': int(round(percent)) if percent else 0,
+            'year': item.get('ProductionYear') or '',
+        })
+
+    ids = _emby_kodi_ids(items)
+    connection = _kodi_connection()
+    try:
+        for item in items:
+            media, kodi_id = ids.get(item['emby_id'], (item['type'], None))
+            item['kodi_id'] = kodi_id
+            item['file'] = _kodi_file(connection, media, kodi_id)
+    finally:
+        if connection:
+            connection.close()
+    playable = sum(1 for item in items if item.get('file'))
+    log(f"Emby resume items: {len(items)} (playable {playable})")
+    return items
+
+
 def available():
     return bool(get_libraries())
