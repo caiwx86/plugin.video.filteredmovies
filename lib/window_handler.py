@@ -426,7 +426,8 @@ def _set_filter_labels():
 
 class FilterWindow(xbmcgui.WindowXML):
     def _set_button_state(self, btn_id, is_selected):
-        color_val = 'FFEB9E17' if is_selected else 'FFFFFFFF'
+        accent = xbmcgui.Window(10000).getProperty('MFG.FocusColor') or 'FFEB9E17'
+        color_val = accent if is_selected else 'FFFFFFFF'
         xbmcgui.Window(10000).setProperty(f'MFG.FilterColor.{btn_id}', color_val)
 
     def _load_state_from_skin(self):
@@ -578,6 +579,15 @@ class FilterWindow(xbmcgui.WindowXML):
         # Set property to indicate window is open
         # Clear T9 input
         self.setProperty("t9_input", "")
+        # 跟随皮肤配置的高亮色 / 进度色
+        try:
+            home = xbmcgui.Window(10000)
+            focus_color = xbmc.getInfoLabel('Skin.String(focuscolor.name)') or 'FFEDEDED'
+            progress_color = xbmc.getInfoLabel('Skin.String(watchedprogresscolor.name)') or 'FF03B585'
+            home.setProperty('MFG.FocusColor', focus_color)
+            home.setProperty('MFG.ProgressBarColor', progress_color)
+        except Exception as error:
+            log(f"Skin color init failed: {error}")
         # 海报墙窗口的筛选按钮显示名与可见性
         _set_filter_labels()
         _update_filter_availability()

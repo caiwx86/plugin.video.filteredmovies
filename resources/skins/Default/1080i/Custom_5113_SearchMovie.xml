@@ -12,6 +12,13 @@
         </control>
         <!-- 背景，沿用 estuary 的默认 -->
         <include>ColoredBackgroundImages</include>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>100%</width>
+            <height>100%</height>
+            <texture colordiffuse="CC000000">colors/fm_white.png</texture>
+        </control>
         <!-- T9 Keypad Group -->
         <control type="group" id="5000">
             <left>0</left>
@@ -27,8 +34,8 @@
                 <top>0</top>
                 <width>600</width>
                 <height>1080</height>
-                <texture>dialogs/dialog-bg-nobo.png</texture>
-                <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
+                <texture border="20" colordiffuse="33FFFFFF">special://skin/media/common/box.png</texture>
+                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                 <bordersize>0</bordersize>
             </control>
             <control type="label">
@@ -50,7 +57,7 @@
                	<left>70</left>
                	<top>20</top> 
                     <label>$INFO[Window(Home).Property(MFG.T9Input)]</label>
-                    <font>font20</font>
+                    <font>font_main</font>
                     <textcolor>white</textcolor>
                </control>
                 <!-- 默认提示文字 -->
@@ -58,7 +65,7 @@
             	 <left>70</left> 
             	 <top>20</top>       
                 <label>请输入影片首字母搜索...</label>  <!-- 或其他提示文字 -->
-                <font>font20</font>
+                <font>font_main</font>
                 <textcolor>80FFFFFF</textcolor>  <!-- 半透明白色 -->
                 <visible>String.IsEmpty(Window(Home).Property(MFG.T9Input))</visible>
             </control>
@@ -76,7 +83,7 @@
             	 <left>0</left>
                 <width>70</width>
                 <height>70</height>
-                <texture>DefaultMusicSearch.png</texture>
+                <texture>special://skin/extras/icons/search.png</texture>
                 <aspectratio>keep</aspectratio>
             </control>
         </control> 
@@ -100,7 +107,7 @@
                             <height>62</height>
                             <align>center</align>
                             <aligny>center</aligny>
-                            <font>font16</font>
+                            <font>font_mini</font>
                             <label>$INFO[ListItem.Label]</label>
                             <textcolor>FFFFFFFF</textcolor>
                         </control>
@@ -116,7 +123,7 @@
                             <height>62</height>
                             <align>center</align>
                             <aligny>center</aligny>
-                            <font>font16</font>
+                            <font>font_mini</font>
                             <label>$INFO[ListItem.Label]</label>
                             <textcolor>FFFFFFFF</textcolor>
                         </control>
@@ -216,7 +223,7 @@
                         <height>435</height>
                         <texture>$INFO[ListItem.Art(thumb)]</texture>
                         <aspectratio>scale</aspectratio>
-                        <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
+                        <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                         <bordersize>20</bordersize>
                     </control>
                     <!-- 观看进度条 (Fuse 2 Version) -->
@@ -385,7 +392,7 @@
                                 <width>298</width>
                                 <height>443</height>
                                 <texture colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
-                                <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
+                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                             </control>
                             <control type="image">
@@ -395,7 +402,7 @@
                                 <height>435</height>
                                 <texture>$INFO[ListItem.Art(thumb)]</texture>
                                 <aspectratio>scale</aspectratio>
-                                <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
+                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                             </control>
                         </control>

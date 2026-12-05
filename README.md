@@ -67,6 +67,10 @@ RunScript(plugin.video.filteredmovies, ?mode=clear_artwork)
 - 从 2.1.4 升级时，旧版 `filter_limit/search_limit=0`（"无限制"）会被新版判为非法值；
   服务启动时会自动迁移为 `1200`，无需手动处理。
 - 海报墙首页（5111）原先只在方角模式下显示海报，现已改为两种模式都显示（上游会按皮肤启用圆角风格）。
+- **Arctic Fuse 适配**：窗口字体改用皮肤字体（`font_title_midi`/`font23_narrow`/`font_mini`/`font_main`），
+  卡片背景使用皮肤 `common/box.png` 九宫格，海报使用皮肤 `diffuse/poster_w430_h612.png` 圆角遮罩与
+  `fallback/no-results-poster.png` 缺省图，图标使用 `extras/icons/*.png`，阴影改用圆角阴影。
+- 界面按 1920×1080 GUI 坐标编写，Kodi 会按屏幕/GUI 分辨率自动缩放；卡片图标与文字改为居中排布（图标上、文字下）。
 
 ## 功能介绍
 

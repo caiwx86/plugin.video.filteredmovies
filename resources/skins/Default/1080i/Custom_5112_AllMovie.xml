@@ -13,6 +13,13 @@
         </control>
         <!-- 背景，沿用 estuary 的默认 -->
         <include>ColoredBackgroundImages</include>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>100%</width>
+            <height>100%</height>
+            <texture colordiffuse="CC000000">colors/fm_white.png</texture>
+        </control>
         <control type="group" id="700">
             <animation type="Conditional" condition="Control.HasFocus(9999) + Integer.IsGreater(Container(9999).CurrentItem,6)" reversible="true">
             <effect type="slide" end="0,-300" time="500" tween="cubic" easing="inout" />
@@ -1120,9 +1127,9 @@
                         <top>0</top>
                         <width>290</width>
                         <height>435</height>
-                        <texture fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
-                        <aspectratio>scale</aspectratio>
-                        <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
+                        <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
+                        <aspectratio scalediffuse="false">scale</aspectratio>
+                        <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                         <bordersize>20</bordersize>
                     </control>
                     <control type="label">
@@ -1216,7 +1223,7 @@
                                 <width>298</width>
                                 <height>443</height>
                                 <texture colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
-                                <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
+                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                             </control>
                             <control type="image">
@@ -1224,9 +1231,9 @@
                                 <top>0</top>
                                 <width>290</width>
                                 <height>435</height>
-                                <texture fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
-                                <aspectratio>scale</aspectratio>
-                                <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
+                                <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
+                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                             </control>
                         </control>

@@ -12,9 +12,9 @@
                 <top>0</top>
                 <width>480</width>
                 <height>80</height>
-                <texture>dialogs/dialog-bg-nobo.png</texture>
+                <texture border="20" colordiffuse="CC000000">special://skin/media/common/box.png</texture>
                 <colordiffuse>A0FFFFFF</colordiffuse>
-                <bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
+                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                 <bordersize>20</bordersize>
             </control>
             <control type="label" id="100">

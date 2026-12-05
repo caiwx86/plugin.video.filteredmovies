@@ -648,11 +648,74 @@ def set_home_background(image):
         xbmc.executebuiltin('Skin.SetString(CustomHomeBackground,)')
         notification("背景已重置, 全局背景已恢复默认")
 
+_WALL_XML_TAGS = ('left', 'top', 'width', 'height', 'centertop', 'centerleft',
+                  'centerright', 'centerbottom', 'bordersize')
+
+
+def _scale_wall_xml(text, scale):
+    """按 GUI 分辨率缩放窗口坐标（字体由皮肤负责，不缩放）。"""
+    tag_pattern = re.compile(r'<(' + '|'.join(_WALL_XML_TAGS) + r')>([^<]*)</\1>')
+
+    def scale_tag(match):
+        tag, raw = match.group(1), match.group(2).strip()
+        if not raw or '%' in raw or '$' in raw:
+            return match.group(0)
+        try:
+            value = float(raw)
+        except ValueError:
+            return match.group(0)
+        return '<%s>%d</%s>' % (tag, int(round(value * scale)), tag)
+
+    text = tag_pattern.sub(scale_tag, text)
+
+    layout_pattern = re.compile(r'<(itemlayout|focusedlayout) width="(\d+)" height="(\d+)"')
+
+    def scale_layout(match):
+        width = int(round(int(match.group(2)) * scale))
+        height = int(round(int(match.group(3)) * scale))
+        return '<%s width="%d" height="%d"' % (match.group(1), width, height)
+
+    return layout_pattern.sub(scale_layout, text)
+
+
+def _scaled_window_xml(xml_file):
+    """GUI 分辨率非 1920 时生成一份按比例缩放的窗口 XML（缓存到插件目录）。"""
+    try:
+        screen_width = int(xbmcgui.getScreenWidth())
+    except Exception:
+        try:
+            screen_width = int(xbmc.getInfoLabel('System.ScreenWidth') or 1920)
+        except (TypeError, ValueError):
+            screen_width = 1920
+    if screen_width <= 0 or abs(screen_width - 1920) < 8:
+        return xml_file
+    scale = screen_width / 1920.0
+    base_dir = os.path.join(ADDON_PATH, 'resources', 'skins', 'Default', '1080i')
+    source = os.path.join(base_dir, xml_file)
+    if not os.path.exists(source):
+        return xml_file
+    scaled_name = xml_file.replace('.xml', '_%dx.xml' % screen_width)
+    scaled_path = os.path.join(base_dir, scaled_name)
+    try:
+        if (not os.path.exists(scaled_path) or
+                os.path.getmtime(scaled_path) < os.path.getmtime(source)):
+            with open(source, 'r', encoding='utf-8') as handle:
+                content = handle.read()
+            with open(scaled_path, 'w', encoding='utf-8') as handle:
+                handle.write(_scale_wall_xml(content, scale))
+            log(f"Generated scaled window {scaled_name} (scale={scale:.3f})")
+        return scaled_name
+    except Exception as error:
+        log(f"Scaled window generation failed: {error}")
+        return xml_file
+
+
 def _open_wall_window(xml_file, prefetch=True, query=None):
     """打开海报墙窗口（5111 首页 / 5112 全部 / 5113 搜索 / 5114 类型页）。"""
     home = xbmcgui.Window(10000)
     home.clearProperty("MFG.T9Input")
     home.clearProperty("MFG.IsRefreshing")
+    xml_file = _scaled_window_xml(xml_file)
     reload_id = "first_" + uuid.uuid4().hex
     access = library_access.get_access()
     if prefetch and access.available:
