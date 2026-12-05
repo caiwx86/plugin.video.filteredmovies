@@ -214,6 +214,7 @@
                 <control type="list" id="1002">
                     <!-- 【关键】设置为横向滚动 -->
                     <orientation>horizontal</orientation>
+                    <wraparound>true</wraparound>
         
                     <!-- 位置和尺寸 -->
                     <left>30</left>
@@ -502,6 +503,7 @@
                 </control>
                 <control type="list" id="1010">
                     <orientation>horizontal</orientation>
+                    <wraparound>true</wraparound>
                     <left>30</left>
                     <top>840</top>
                     <width>1800</width>
@@ -625,6 +627,7 @@
                 </control>
                 <control type="list" id="1009">
                     <orientation>horizontal</orientation>
+                    <wraparound>true</wraparound>
                     <left>30</left>
                     <top>1260</top>
                     <width>1800</width>
@@ -860,6 +863,7 @@
                 <control type="list" id="1004">
                     <!-- 【关键】设置为横向滚动 -->
                     <orientation>horizontal</orientation>
+                    <wraparound>true</wraparound>
         
                     <!-- 位置和尺寸 -->
                     <left>30</left>
@@ -1121,6 +1125,7 @@
                 <control type="list" id="1005">
                     <!-- 【关键】设置为横向滚动 -->
                     <orientation>horizontal</orientation>
+                    <wraparound>true</wraparound>
         
                     <!-- 位置和尺寸 -->
                     <left>30</left>
@@ -1381,6 +1386,7 @@
                 <control type="list" id="1006">
                     <!-- 【关键】设置为横向滚动 -->
                     <orientation>horizontal</orientation>
+                    <wraparound>true</wraparound>
         
                     <!-- 位置和尺寸 -->
                     <left>30</left>
@@ -1642,6 +1648,7 @@
                 <control type="list" id="1007">
                     <!-- 【关键】设置为横向滚动 -->
                     <orientation>horizontal</orientation>
+                    <wraparound>true</wraparound>
         
                     <!-- 位置和尺寸 -->
                     <left>30</left>
@@ -1902,6 +1909,7 @@
                 <control type="list" id="1008">
                     <!-- 【关键】设置为横向滚动 -->
                     <orientation>horizontal</orientation>
+                    <wraparound>true</wraparound>
         
                     <!-- 位置和尺寸 -->
                     <left>30</left>

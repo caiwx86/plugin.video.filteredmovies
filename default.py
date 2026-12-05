@@ -21,6 +21,7 @@ from lib.playlist_library import get_autoplay_next_values, set_autoplay_next_val
 if not os.path.exists(ADDON_DATA_PATH):
     os.makedirs(ADDON_DATA_PATH)
 SKIP_DATA_FILE = os.path.join(ADDON_DATA_PATH, 'skip_intro_data.json')
+PAGER_SIZE = 300
 try:
     HANDLE = int(sys.argv[1])
 except (IndexError, ValueError):
@@ -1210,20 +1211,36 @@ def _filter_query(t9_input=""):
     return {"filters": filters, "limit": limit}
 
 
-def filter_list(reload_param):
+def filter_list(reload_param, page_param=None):
     # 先清空，再填充新的，保证页面永远都是显示前两行
     if reload_param.startswith("clear_"):
         xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=False)
         return
 
+    try:
+        page = max(1, int(page_param or 1))
+    except (TypeError, ValueError):
+        page = 1
+
     home = xbmcgui.Window(10000)
     query = _filter_query(home.getProperty("MFG.T9Input"))
     access = library_access.get_access()
-    items = filter_cache.take(reload_param, query, access.cache_key)
-    if items is None:
-        items = library.get_items(access, **query)
+
+    if page > 1:
+        # 分页：只取当前页（多取 1 条判断是否还有下一页）
+        paged_query = dict(query)
+        paged_query["limit"] = page * PAGER_SIZE + 1
+        full_items = library.get_items(access, **paged_query)
+        has_more = len(full_items) > page * PAGER_SIZE
+        items = full_items[(page - 1) * PAGER_SIZE: page * PAGER_SIZE]
     else:
-        log(f"Used filter prefetch for {reload_param}: {len(items)} items")
+        full_items = filter_cache.take(reload_param, query, access.cache_key)
+        if full_items is None:
+            full_items = library.get_items(access, **query)
+        else:
+            log(f"Used filter prefetch for {reload_param}: {len(full_items)} items")
+        has_more = len(full_items) > PAGER_SIZE
+        items = full_items[:PAGER_SIZE]
     
     if home.getProperty("MFG.SearchMode"):
         home.setProperty("MFG.SearchCount", str(len(items)))
@@ -1241,10 +1258,22 @@ def filter_list(reload_param):
         li, url, is_folder = library.create_list_item(m)
         if li:
             list_items.append((url, li, is_folder))
-    
+
+    if has_more:
+        next_item = xbmcgui.ListItem(label="下一页")
+        next_item.setArt({'thumb': 'special://skin/extras/icons/arrow-right.png'})
+        next_url = ('plugin://plugin.video.filteredmovies/?mode=filter_list'
+                    '&reload=%s&page=%d' % (urllib.parse.quote(reload_param), page + 1))
+        list_items.append((next_url, next_item, True))
+
     xbmcplugin.addDirectoryItems(HANDLE, list_items, len(list_items))
-    # cacheToDisc=False 确保每次刷新都不保留之前的焦点位置，从而回到开头
-    xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=False)
+    if page > 1:
+        # updateListing=True 让 Kodi 把新一页追加到现有列表，而不是重建
+        xbmcplugin.endOfDirectory(HANDLE, succeeded=True, updateListing=True,
+                                  cacheToDisc=False)
+    else:
+        # cacheToDisc=False 确保每次刷新都不保留之前的焦点位置，从而回到开头
+        xbmcplugin.endOfDirectory(HANDLE, cacheToDisc=False)
     
     if not reload_param.startswith("first_"):
         # 首次加载要的是快,不使用淡入效果
@@ -1675,7 +1704,7 @@ def router(paramstring):
 
     if mode == "filter_list":
         reload_param = params.get('reload', '')
-        filter_list(reload_param)
+        filter_list(reload_param, params.get('page'))
         return
 
     if mode == "open_playing_tvshow":
