@@ -142,8 +142,8 @@
                                 <height>150</height>
                                 <texture border="20" colordiffuse="40FFFFFF">special://skin/media/common/box.png</texture>
                                 <bordersize>20</bordersize>
-                                <animation effect="fade" start="0" end="100" time="200">Focus</animation>
-                                <animation effect="fade" start="100" end="0" time="200">Unfocus</animation>
+                                <animation effect="fade" start="0" end="100" time="0">Focus</animation>
+                                <animation effect="fade" start="100" end="0" time="0">Unfocus</animation>
                             </control>
 
                             <!-- 类型图标 -->
@@ -763,8 +763,8 @@
                                 <height>200</height>
                                 <texture border="20" colordiffuse="40FFFFFF">special://skin/media/common/box.png</texture>
                                 <bordersize>20</bordersize>
-                                <animation effect="fade" start="0" end="100" time="200">Focus</animation>
-                                <animation effect="fade" start="100" end="0" time="200">Unfocus</animation>
+                                <animation effect="fade" start="0" end="100" time="0">Focus</animation>
+                                <animation effect="fade" start="100" end="0" time="0">Unfocus</animation>
                             </control>
 
                             <!-- 类型图标 -->
