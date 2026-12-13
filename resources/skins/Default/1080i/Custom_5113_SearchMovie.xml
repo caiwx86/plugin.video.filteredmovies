@@ -85,12 +85,11 @@
                 <width>500</width>
                 <height>650</height>
                 <control type="panel" id="6050">
-                    <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true)</visible>
                     <left>0</left>
                     <top>0</top>
                     <width>500</width>
                     <height>650</height>
-                    <onright>9000</onright>
+                    <onright>SetFocus(9999,0)</onright>
                     <ondown>SetFocus(9999,0)</ondown>
                     <orientation>vertical</orientation>
                     <itemlayout width="95" height="65">
@@ -535,15 +534,6 @@
             <onfocus condition="Integer.IsEqual(Container(9999).CurrentItem,2)">SetFocus(5002)</onfocus>
             <onfocus condition="Integer.IsEqual(Container(9999).CurrentItem,3)">SetFocus(5005)</onfocus>
             <onfocus>SetFocus(1005)</onfocus>
-        </control>
-        <control type="button" id="9000">
-            <left>-1000</left>
-            <top>-1000</top>
-            <width>1</width>
-            <height>1</height>
-            <label></label>
-            <!-- 测试：所有按钮都跳转到海报墙 -->
-            <onfocus>SetFocus(9999)</onfocus>
         </control>
     </controls>
 </window>

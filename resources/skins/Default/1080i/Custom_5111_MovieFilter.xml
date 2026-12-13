@@ -1,5 +1,5 @@
 <window id="5111">
-    <defaultcontrol>1003</defaultcontrol>
+    <defaultcontrol>1001</defaultcontrol>
     <allowoverlay>yes</allowoverlay>
     <controls>
         <!-- Self-contained background (no skin dependency) -->
@@ -63,14 +63,14 @@
                     <preloaditems>2</preloaditems>
 
                     <!-- ========== 普通状态布局 ========== -->
-                    <itemlayout width="310" height="340">
+                    <itemlayout width="310" height="160">
                         <control type="group">
                             <left>0</left>
 
                             <!-- 背景卡片 -->
                             <control type="image">
-                                <width>316</width>
-                                <height>150</height>
+                                <width>300</width>
+                                <height>140</height>
                                 <texture border="20" colordiffuse="1FFFFFFF">fm/box.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
@@ -78,48 +78,40 @@
 
                             <!-- 类型图标 -->
                             <control type="image">
-                                <centertop>74</centertop>
-                                <left>0</left>
-                                <width>200</width>
-                                <height>70</height>
+                                <left>20</left>
+                                <top>45</top>
+                                <width>60</width>
+                                <height>60</height>
                                 <texture fallback="fm/icons/video.png">$INFO[ListItem.Icon]</texture>
                                 <aspectratio>keep</aspectratio>
                             </control>
 
                             <!-- 类型文字 -->
                             <control type="textbox">
-                                <left>60</left>
-                                <top>40</top>
-                                <width>240</width>
+                                <left>95</left>
+                                <top>45</top>
+                                <width>190</width>
                                 <height>70</height>
                                 <label>$INFO[ListItem.Label]</label>
                                 <font>font13</font>
                                 <textcolor>FFFFFFFF</textcolor>
                                 <shadowcolor>text_shadow</shadowcolor>
-                                <align>center</align>
+                                <align>left</align>
                                 <aligny>center</aligny>
                             </control>
                         </control>
                     </itemlayout>
 
                     <!-- ========== 焦点状态布局 ========== -->
-                    <focusedlayout width="310" height="340">
+                    <focusedlayout width="310" height="160">
                         <control type="group">
                             <depth>DepthContentPopout</depth>
                             <left>0</left>
 
-                            <!-- 焦点动画：放大到115% -->
-                            <animation type="Focus">
-                                <effect type="zoom" start="100" end="115" time="200" tween="sine" easing="inout" center="228,70" />
-                            </animation>
-                            <animation type="Unfocus">
-                                <effect type="zoom" start="115" end="100" time="200" tween="sine" easing="inout" center="228,70" />
-                            </animation>
-
                             <!-- 背景卡片 -->
                             <control type="image">
-                                <width>316</width>
-                                <height>150</height>
+                                <width>300</width>
+                                <height>140</height>
                                 <texture colordiffuse="33FFFFFF">colors/fm_white.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
@@ -127,9 +119,9 @@
 
                             <!-- 焦点高亮层 -->
                             <control type="image">
-                                <width>316</width>
-                                <height>150</height>
-                                <texture colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                <width>300</width>
+                                <height>140</height>
+                                <texture colordiffuse="2FFFFFFF">colors/fm_white.png</texture>
                                 <bordersize>20</bordersize>
                                 <animation effect="fade" start="0" end="100" time="200">Focus</animation>
                                 <animation effect="fade" start="100" end="0" time="200">Unfocus</animation>
@@ -137,25 +129,25 @@
 
                             <!-- 类型图标 -->
                             <control type="image">
-                                <centertop>74</centertop>
-                                <left>0</left>
-                                <width>200</width>
-                                <height>70</height>
+                                <left>20</left>
+                                <top>45</top>
+                                <width>60</width>
+                                <height>60</height>
                                 <texture fallback="fm/icons/video.png">$INFO[ListItem.Icon]</texture>
                                 <aspectratio>keep</aspectratio>
                             </control>
 
                             <!-- 类型文字 -->
                             <control type="textbox">
-                                <left>60</left>
-                                <top>40</top>
-                                <width>240</width>
+                                <left>95</left>
+                                <top>45</top>
+                                <width>190</width>
                                 <height>70</height>
                                 <label>$INFO[ListItem.Label]</label>
                                 <font>font13</font>
                                 <textcolor>FFFFFFFF</textcolor>
                                 <shadowcolor>text_shadow</shadowcolor>
-                                <align>center</align>
+                                <align>left</align>
                                 <aligny>center</aligny>
                             </control>
                         </control>
@@ -346,7 +338,7 @@
                                         <top>-4</top>
                                         <width>298</width>
                                         <height>443</height>
-                                        <texture colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                        <texture colordiffuse="2FFFFFFF">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
                                     </control>
@@ -474,14 +466,14 @@
                     <preloaditems>2</preloaditems>
 
                     <!-- ========== 普通状态布局 ========== -->
-                    <itemlayout width="310" height="340">
+                    <itemlayout width="310" height="170">
                         <control type="group">
                             <left>0</left>
 
                             <!-- 背景卡片 -->
                             <control type="image">
-                                <width>316</width>
-                                <height>200</height>
+                                <width>300</width>
+                                <height>150</height>
                                 <texture border="20" colordiffuse="1FFFFFFF">fm/box.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
@@ -489,48 +481,40 @@
 
                             <!-- 类型图标 -->
                             <control type="image">
-                                <centertop>74</centertop>
-                                <left>58</left>
-                                <width>200</width>
-                                <height>120</height>
+                                <left>20</left>
+                                <top>25</top>
+                                <width>60</width>
+                                <height>60</height>
                                 <texture fallback="fm/icons/video.png">$INFO[ListItem.Icon]</texture>
                                 <aspectratio>keep</aspectratio>
                             </control>
 
                             <!-- 类型文字 -->
                             <control type="textbox">
-                                <left>38</left>
-                                <top>106</top>
-                                <width>240</width>
+                                <left>95</left>
+                                <top>45</top>
+                                <width>190</width>
                                 <height>70</height>
                                 <label>$INFO[ListItem.Label]</label>
                                 <font>font13</font>
                                 <textcolor>FFFFFFFF</textcolor>
                                 <shadowcolor>text_shadow</shadowcolor>
-                                <align>center</align>
+                                <align>left</align>
                                 <aligny>center</aligny>
                             </control>
                         </control>
                     </itemlayout>
 
                     <!-- ========== 焦点状态布局 ========== -->
-                    <focusedlayout width="310" height="340">
+                    <focusedlayout width="310" height="170">
                         <control type="group">
                             <depth>DepthContentPopout</depth>
                             <left>0</left>
 
-                            <!-- 焦点动画：放大到115% -->
-                            <animation type="Focus">
-                                <effect type="zoom" start="100" end="115" time="200" tween="sine" easing="inout" center="228,70" />
-                            </animation>
-                            <animation type="Unfocus">
-                                <effect type="zoom" start="115" end="100" time="200" tween="sine" easing="inout" center="228,70" />
-                            </animation>
-
                             <!-- 背景卡片 -->
                             <control type="image">
-                                <width>316</width>
-                                <height>200</height>
+                                <width>300</width>
+                                <height>150</height>
                                 <texture colordiffuse="33FFFFFF">colors/fm_white.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
@@ -538,9 +522,9 @@
 
                             <!-- 焦点高亮层 -->
                             <control type="image">
-                                <width>316</width>
-                                <height>200</height>
-                                <texture colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                <width>300</width>
+                                <height>150</height>
+                                <texture colordiffuse="2FFFFFFF">colors/fm_white.png</texture>
                                 <bordersize>20</bordersize>
                                 <animation effect="fade" start="0" end="100" time="200">Focus</animation>
                                 <animation effect="fade" start="100" end="0" time="200">Unfocus</animation>
@@ -548,25 +532,25 @@
 
                             <!-- 类型图标 -->
                             <control type="image">
-                                <centertop>74</centertop>
-                                <left>58</left>
-                                <width>200</width>
-                                <height>120</height>
+                                <left>20</left>
+                                <top>25</top>
+                                <width>60</width>
+                                <height>60</height>
                                 <texture fallback="fm/icons/video.png">$INFO[ListItem.Icon]</texture>
                                 <aspectratio>keep</aspectratio>
                             </control>
 
                             <!-- 类型文字 -->
                             <control type="textbox">
-                                <left>38</left>
-                                <top>106</top>
-                                <width>240</width>
+                                <left>95</left>
+                                <top>45</top>
+                                <width>190</width>
                                 <height>70</height>
                                 <label>$INFO[ListItem.Label]</label>
                                 <font>font13</font>
                                 <textcolor>FFFFFFFF</textcolor>
                                 <shadowcolor>text_shadow</shadowcolor>
-                                <align>center</align>
+                                <align>left</align>
                                 <aligny>center</aligny>
                             </control>
                         </control>
