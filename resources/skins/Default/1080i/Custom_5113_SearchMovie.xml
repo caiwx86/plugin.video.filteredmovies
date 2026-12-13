@@ -2,22 +2,13 @@
     <defaultcontrol>6050</defaultcontrol>
     <allowoverlay>yes</allowoverlay>
     <controls>
-        <!-- Fallback background for non-standard skins -->
+        <!-- Self-contained background (no skin dependency) -->
         <control type="image">
             <left>0</left>
             <top>0</top>
             <width>100%</width>
             <height>100%</height>
-            <texture colordiffuse="FF202020">colors/fm_white.png</texture>
-        </control>
-        <!-- 背景，沿用 estuary 的默认 -->
-        <include>ColoredBackgroundImages</include>
-        <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>100%</width>
-            <height>100%</height>
-            <texture colordiffuse="CC000000">colors/fm_white.png</texture>
+            <texture>fm/bg.png</texture>
         </control>
         <control type="label">
             <left>1480</left>
@@ -26,7 +17,7 @@
             <height>40</height>
             <align>right</align>
             <aligny>center</aligny>
-            <font>font_mini</font>
+            <font>font12</font>
             <textcolor>FF999999</textcolor>
             <label>$INFO[Window(Home).Property(MFG.SearchCount)] 条结果</label>
             <visible>!String.IsEmpty(Window(Home).Property(MFG.SearchCount))</visible>
@@ -46,7 +37,7 @@
                 <top>0</top>
                 <width>600</width>
                 <height>1080</height>
-                <texture border="20" colordiffuse="33FFFFFF">special://skin/media/common/box.png</texture>
+                <texture border="20" colordiffuse="33FFFFFF">fm/box.png</texture>
                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                 <bordersize>0</bordersize>
             </control>
@@ -55,7 +46,7 @@
                 <top>30</top>
                 <width>500</width>
                 <height>90</height>
-                <font>font_head</font>
+                <font>font14</font>
                 <shadowcolor>text_shadow</shadowcolor>
                 <label>影片搜索</label>
             </control>
@@ -69,7 +60,7 @@
                	<left>70</left>
                	<top>20</top> 
                     <label>$INFO[Window(Home).Property(MFG.T9Input)]</label>
-                    <font>font_main</font>
+                    <font>font13</font>
                     <textcolor>white</textcolor>
                </control>
                 <!-- 默认提示文字 -->
@@ -77,7 +68,7 @@
             	 <left>70</left> 
             	 <top>20</top>       
                 <label>请输入影片首字母搜索...</label>  <!-- 或其他提示文字 -->
-                <font>font_main</font>
+                <font>font13</font>
                 <textcolor>80FFFFFF</textcolor>  <!-- 半透明白色 -->
                 <visible>String.IsEmpty(Window(Home).Property(MFG.T9Input))</visible>
             </control>
@@ -95,7 +86,7 @@
             	 <left>0</left>
                 <width>70</width>
                 <height>70</height>
-                <texture>special://skin/extras/icons/search.png</texture>
+                <texture>fm/icons/search.png</texture>
                 <aspectratio>keep</aspectratio>
             </control>
         </control> 
@@ -116,14 +107,14 @@
                         <control type="image">
                             <width>88</width>
                             <height>62</height>
-                            <texture border="10" colordiffuse="26FFFFFF">special://skin/media/common/box.png</texture>
+                            <texture border="20" colordiffuse="26FFFFFF">fm/box.png</texture>
                         </control>
                         <control type="label">
                             <width>88</width>
                             <height>62</height>
                             <align>center</align>
                             <aligny>center</aligny>
-                            <font>font_mini</font>
+                            <font>font12</font>
                             <top>0</top>
                                 <label>$INFO[ListItem.Label]</label>
                             <textcolor>FFFFFFFF</textcolor>
@@ -133,14 +124,14 @@
                         <control type="image">
                             <width>88</width>
                             <height>62</height>
-                            <texture border="10" colordiffuse="55FFFFFF">special://skin/media/common/box.png</texture>
+                            <texture border="20" colordiffuse="55FFFFFF">fm/box.png</texture>
                         </control>
                         <control type="label">
                             <width>88</width>
                             <height>62</height>
                             <align>center</align>
                             <aligny>center</aligny>
-                            <font>font_mini</font>
+                            <font>font12</font>
                             <top>0</top>
                                 <label>$INFO[ListItem.Label]</label>
                             <textcolor>FFFFFFFF</textcolor>
@@ -342,7 +333,7 @@
                         <animation type="Hidden" reversible="false">
                             <effect type="fade" start="100" end="0" time="0" delay="100" />
                         </animation>
-                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FFEB9E17) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FFEB9E17)] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set)]</visible>
+                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FF607D8B) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FF607D8B)] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set)]</visible>
                     </control>
                     <!-- Media Type Icon: TVShow -->
                     <control type="image">
@@ -357,7 +348,7 @@
                         <animation type="Hidden" reversible="false">
                             <effect type="fade" start="100" end="0" time="0" delay="100" />
                         </animation>
-                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FFEB9E17) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FFEB9E17)] + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)]</visible>
+                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FF607D8B) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FF607D8B)] + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)]</visible>
                     </control>
 
                 </control>
@@ -406,7 +397,7 @@
                                 <top>-2</top>
                                 <width>226</width>
                                 <height>336</height>
-                                <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                <texture diffuse="fm/poster_mask.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                             </control>
@@ -517,7 +508,7 @@
                         <animation type="Hidden" reversible="false">
                             <effect type="fade" start="100" end="0" time="0" delay="100" />
                         </animation>
-                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FFEB9E17) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FFEB9E17)] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set)]</visible>
+                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FF607D8B) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FF607D8B)] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set)]</visible>
                     </control>
                     <!-- Media Type Icon: TVShow -->
                     <control type="image">
@@ -532,7 +523,7 @@
                         <animation type="Hidden" reversible="false">
                             <effect type="fade" start="100" end="0" time="0" delay="100" />
                         </animation>
-                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FFEB9E17) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FFEB9E17)] + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)]</visible>
+                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FF607D8B) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FF607D8B)] + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)]</visible>
                     </control>
 
                 </control>

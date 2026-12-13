@@ -9,6 +9,7 @@
 >
 > **2.2.0 起已移植 CEBOX 定制版的海报墙功能**（见下方「海报墙界面」），
 > 上游的播放增强（字幕/音轨/倍速选择器、片头片尾跳过、VS10/重启接口）全部保留。
+> **2.2.1 起海报墙界面自带全部素材（背景/面板/遮罩/图标），不再依赖第三方皮肤**，任意皮肤下观感一致。
 >
 > **安装本仓库构建的版本**
 > - 下载 Release 中的 `plugin.video.filteredmovies-<version>.zip`，Kodi「插件 → 从 zip 文件安装」
@@ -57,9 +58,12 @@ RunScript(plugin.video.filteredmovies, ?mode=clear_artwork)
 
 **已知限制**
 
-- 海报墙窗口沿用 CEBOX 定制版的皮肤字体（`font10/12/13/16/20/25_narrow/60`）与皮肤 include
-  （`DefaultBackground`、`ColoredBackgroundImages`、`FullScreenDimensions`）。
-  Arctic Fuse 3 等具备这些字体的皮肤可直接使用；缺少字体的皮肤会回落到默认字体。
+- 海报墙窗口自带全部素材（`resources/skins/Default/media/fm/`：深色渐变底、白色九宫格面板、
+  2:3 与 16:9 圆角遮罩、缺省海报、单色线性图标），**不再引用任何 `special://skin` 资源、皮肤 include、
+  皮肤变量或皮肤命名颜色**，因此在任意皮肤（含 Kodi 默认 Estuary）下观感一致；素材由
+  `dev/gen_skin_assets.py` 生成，可随时重新出图。
+- 字体仍取皮肤字体名（Kodi 机制决定，插件无法下发字体），但只使用 `font10/12/13/14/60` 这些
+  绝大多数皮肤（Estuary、Arctic Fuse 3 等）都有的通用字体；缺失时 Kodi 会自动回落默认字体。
 - 未移植：fork 的纯 SQLite 直读层（改用了上游的 SQLite/JSON-RPC 双后端）。
 - 筛选项可见性：SQLite 直连模式按数据库内容隐藏空筛选项（类型/地区，支持中英文名称别名）；
   JSON-RPC 模式用 `VideoLibrary.GetGenres` 判断类型，地区保持全部显示。
@@ -75,9 +79,9 @@ RunScript(plugin.video.filteredmovies, ?mode=clear_artwork)
   Emby 未安装或服务器不可达时行内显示占位提示。
 - 焦点框统一使用海报同款圆角遮罩（5111/5112/5113/5114），并去掉了聚焦缩放动画，
   避免聚焦时图标/海报被放大裁切或错位。
-- **Arctic Fuse 适配**：窗口字体改用皮肤字体（`font_title_midi`/`font23_narrow`/`font_mini`/`font_main`），
-  卡片背景使用皮肤 `common/box.png` 九宫格，海报使用皮肤 `diffuse/poster_w430_h612.png` 圆角遮罩与
-  `fallback/no-results-poster.png` 缺省图，图标使用 `extras/icons/*.png`，阴影改用圆角阴影。
+- **Arctic Fuse 3 风格自绘界面**：按 AF3 观感用自带素材实现（深色渐变背景、12% 白色九宫格卡片、
+  2:3 / 16:9 圆角遮罩、单色线性图标、圆角阴影）；高亮色与进度色优先读取皮肤
+  `focuscolor.name` / `watchedprogresscolor.name`，皮肤没提供时用内置强调色（#FF607D8B / #FF03B585）。
 - 界面按 1920×1080 GUI 坐标编写，Kodi 会按屏幕/GUI 分辨率自动缩放；卡片图标与文字改为居中排布（图标上、文字下）。
 
 ## 功能介绍

@@ -23,7 +23,7 @@
                 <width>350</width>
                 <height>40</height>
                 <label>字幕</label>
-                <font>font12_title</font>
+                <font>font12</font>
                 <textcolor>white</textcolor>
                 <align>center</align>
             </control>
@@ -47,7 +47,7 @@
                         <height>50</height>
                         <label>$INFO[ListItem.Label]</label>
                         <textcolor>grey</textcolor>
-                        <selectedcolor>button_focus</selectedcolor>
+                        <selectedcolor>FFFFFFFF</selectedcolor>
                         <align>left</align>
                         <aligny>center</aligny>
                         <visible>!String.IsEqual(ListItem.Property(IsActive),true)</visible>
@@ -58,8 +58,8 @@
                         <width>350</width>
                         <height>50</height>
                         <label>$INFO[ListItem.Label]</label>
-                        <textcolor>FFEB9E17</textcolor>
-                        <selectedcolor>button_focus</selectedcolor>
+                        <textcolor>FF607D8B</textcolor>
+                        <selectedcolor>FFFFFFFF</selectedcolor>
                         <align>left</align>
                         <aligny>center</aligny>
                         <visible>String.IsEqual(ListItem.Property(IsActive),true)</visible>

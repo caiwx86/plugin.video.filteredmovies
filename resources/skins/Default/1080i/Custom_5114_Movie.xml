@@ -8,15 +8,7 @@
             <top>0</top>
             <width>100%</width>
             <height>100%</height>
-            <texture colordiffuse="FF202020">colors/fm_white.png</texture>
-        </control>
-        <include>ColoredBackgroundImages</include>
-        <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>100%</width>
-            <height>100%</height>
-            <texture colordiffuse="CC000000">colors/fm_white.png</texture>
+            <texture>fm/bg.png</texture>
         </control>
         <control type="group" id="700">
 
@@ -26,7 +18,7 @@
             <top>18</top>
             <width>1200</width>
             <height>50</height>
-            <font>font_head</font>
+            <font>font14</font>
             <textcolor>FFFFFFFF</textcolor>
             <label>$INFO[Window(Home).Property(MFG.PageTitle)] / 数量：$INFO[Window(Home).Property(MFG.TotalCount)]</label>
         </control>
@@ -60,7 +52,7 @@
                         <top>1</top>
                         <width>220</width>
                         <height>330</height>
-                        <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
+                        <texture diffuse="fm/poster_mask.png" background="true" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(poster)]</texture>
                         <aspectratio scalediffuse="false">scale</aspectratio>
                     </control>
                     <control type="label">
@@ -117,7 +109,7 @@
                         <width>30</width>
                         <height>30</height>
                         <texture>common/film.png</texture>
-                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FFEB9E17) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FFEB9E17)] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set)]</visible>
+                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FF607D8B) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FF607D8B)] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set)]</visible>
                     </control>
                     <!-- Media Type Icon: TVShow -->
                     <control type="image">
@@ -126,7 +118,7 @@
                         <width>30</width>
                         <height>30</height>
                         <texture>common/tv.png</texture>
-                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FFEB9E17) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FFEB9E17)] + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)]</visible>
+                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FF607D8B) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FF607D8B)] + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)]</visible>
                     </control>
 
                 </control>
@@ -146,7 +138,7 @@
                                 <top>-2</top>
                                 <width>226</width>
                                 <height>336</height>
-                                <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                <texture diffuse="fm/poster_mask.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                                 <visible>Control.HasFocus(9999)</visible>
@@ -156,7 +148,7 @@
                                 <top>1</top>
                                 <width>220</width>
                                 <height>330</height>
-                                <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
+                                <texture diffuse="fm/poster_mask.png" background="true" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                             </control>
                         </control>
@@ -215,7 +207,7 @@
                         <width>30</width>
                         <height>30</height>
                         <texture>common/film.png</texture>
-                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FFEB9E17) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FFEB9E17)] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set)]</visible>
+                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FF607D8B) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FF607D8B)] + [String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set)]</visible>
                     </control>
                     <!-- Media Type Icon: TVShow -->
                     <control type="image">
@@ -224,7 +216,7 @@
                         <width>30</width>
                         <height>30</height>
                         <texture>common/tv.png</texture>
-                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FFEB9E17) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FFEB9E17)] + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)]</visible>
+                        <visible>[String.IsEqual(Window(Home).Property(MFG.FilterColor.6001),FF607D8B) | String.IsEqual(Window(Home).Property(MFG.FilterColor.6006),FF607D8B)] + [String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode)]</visible>
                     </control>
 
                 </control>

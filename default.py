@@ -11,7 +11,7 @@ import xbmc
 import xbmcgui
 import xbmcplugin
 
-from lib.common import ADDON_PATH, ADDON_DATA_PATH, get_addon, get_setting, get_skin_name, jsonrpc_request, normalize_addon_settings, notification, log
+from lib.common import ADDON_PATH, ADDON_DATA_PATH, get_addon, get_setting, jsonrpc_request, normalize_addon_settings, notification, log
 from lib import filter_cache, library_access
 from lib import video_library as library
 from lib import wall
@@ -761,37 +761,8 @@ def launch_t9():
         log(f"Emby detection failed: {error}")
         home.setProperty("MFG.HasEmbyLibraries", "false")
 
-    skin_name = get_skin_name()
-    xml_file = 'Custom_5111_MovieFilter.xml'
-
-    if skin_name == "horizon":
-        # Horizon 2 does not have font10/font12/font13.
-        # Generate a specific XML with valid fonts if it doesn't exist.
-        base_dir = os.path.join(ADDON_PATH, 'resources', 'skins', 'Default', '1080i')
-        horizon_xml = 'Custom_5111_MovieFilter_Horizon.xml'
-        horizon_xml_path = os.path.join(base_dir, horizon_xml)
-
-        if not os.path.exists(horizon_xml_path):
-            log("Generating Horizon specific XML...")
-            src_xml_path = os.path.join(base_dir, xml_file)
-            try:
-                with open(src_xml_path, 'r', encoding='utf-8') as f:
-                    content = f.read()
-                # Replace fonts with Horizon equivalents
-                content = content.replace('font10', 'font_tiny')
-                content = content.replace('font12', 'font_mini')
-                content = content.replace('font13', 'font_small')
-
-                with open(horizon_xml_path, 'w', encoding='utf-8') as f:
-                    f.write(content)
-                log(f"Generated {horizon_xml}")
-            except Exception as e:
-                log(f"Error generating Horizon XML: {e}")
-
-        if os.path.exists(horizon_xml_path):
-            xml_file = horizon_xml
-
-    _open_wall_window(xml_file)
+    # 界面已改为自带素材 + 通用字体（font10/12/13/14/60），不再为特定皮肤生成变体窗口
+    _open_wall_window('Custom_5111_MovieFilter.xml')
 
 
 def launch_all_movie():
@@ -851,7 +822,7 @@ def get_emby_libraries():
     if not libraries:
         addon = get_addon()
         placeholder = xbmcgui.ListItem(label=addon.getLocalizedString(32185))
-        placeholder.setArt({'thumb': 'special://skin/extras/icons/addons.png'})
+        placeholder.setArt({'thumb': os.path.join(ADDON_PATH, 'resources', 'skins', 'Default', 'media', 'fm', 'icons', 'addons.png')})
         xbmcplugin.addDirectoryItem(
             HANDLE, 'plugin://plugin.video.filteredmovies/?mode=noop',
             placeholder, isFolder=True)
@@ -890,7 +861,7 @@ def get_emby_resume(limit=24):
     if not items:
         addon = get_addon()
         placeholder = xbmcgui.ListItem(label=addon.getLocalizedString(32185))
-        placeholder.setArt({'thumb': 'special://skin/extras/icons/video.png'})
+        placeholder.setArt({'thumb': os.path.join(ADDON_PATH, 'resources', 'skins', 'Default', 'media', 'fm', 'icons', 'video.png')})
         xbmcplugin.addDirectoryItem(
             HANDLE, 'plugin://plugin.video.filteredmovies/?mode=noop',
             placeholder, isFolder=True)
@@ -1298,7 +1269,7 @@ def filter_list(reload_param, page_param=None):
 
     if has_more:
         next_item = xbmcgui.ListItem(label="下一页")
-        next_item.setArt({'thumb': 'special://skin/extras/icons/arrow-right.png'})
+        next_item.setArt({'thumb': os.path.join(ADDON_PATH, 'resources', 'skins', 'Default', 'media', 'fm', 'icons', 'arrow-right.png')})
         next_url = ('plugin://plugin.video.filteredmovies/?mode=filter_list'
                     '&reload=%s&page=%d' % (urllib.parse.quote(reload_param), page + 1))
         list_items.append((next_url, next_item, True))

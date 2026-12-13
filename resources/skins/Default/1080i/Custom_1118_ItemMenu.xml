@@ -31,7 +31,7 @@
                 <width>220</width>
                 <height>40</height>
                 <label>操作</label>
-                <font>font12_title</font>
+                <font>font12</font>
                 <textcolor>white</textcolor>
                 <align>center</align>
             </control>
@@ -65,7 +65,7 @@
                         <height>50</height>
                         <label>$INFO[ListItem.Label]</label>
                         <aligny>center</aligny>
-                        <textcolor>FFEB9E17</textcolor> <!-- Yellow for active -->
+                        <textcolor>FF607D8B</textcolor> <!-- Yellow for active -->
                         <visible>String.IsEqual(ListItem.Property(IsActive),true)</visible>
                     </control>
                 </itemlayout>

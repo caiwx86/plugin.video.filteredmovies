@@ -428,7 +428,7 @@ def _set_filter_labels():
 
 class FilterWindow(xbmcgui.WindowXML):
     def _set_button_state(self, btn_id, is_selected):
-        accent = xbmcgui.Window(10000).getProperty('MFG.FocusColor') or 'FFEB9E17'
+        accent = xbmcgui.Window(10000).getProperty('MFG.FocusColor') or 'FF607D8B'
         color_val = accent if is_selected else 'FFFFFFFF'
         xbmcgui.Window(10000).setProperty(f'MFG.FilterColor.{btn_id}', color_val)
 

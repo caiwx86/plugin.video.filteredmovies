@@ -9,7 +9,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from lib.common import ADDON_PATH, ADDON_DATA_PATH, get_setting, get_skin_name, jsonrpc_request, normalize_addon_settings, notification, log
+from lib.common import ADDON_PATH, ADDON_DATA_PATH, get_setting, jsonrpc_request, normalize_addon_settings, notification, log
 from lib.playlist_library import EpisodePlayList, get_season_episode
 
 if not os.path.exists(ADDON_DATA_PATH):
@@ -463,8 +463,6 @@ class SkipCountdownWindow(xbmcgui.WindowXMLDialog):
             pass
 
 def set_rounded():
-    # Skin detection logic
-    skin_name = get_skin_name()
     # 1. Set Rounded Posters Property
     style = get_setting('style') or 'auto'
     if style == 'rounded':
@@ -472,7 +470,8 @@ def set_rounded():
     elif style == 'square':
         use_rounded = False
     else:
-        use_rounded = skin_name in ["horizon", "fuse", "zephyr", "minsk"]
+        # 自带圆角遮罩素材，不再按皮肤名判断
+        use_rounded = True
     if use_rounded:
         xbmc.executebuiltin('SetProperty(MFG.UseRounded,true,home)')
     else:
@@ -480,18 +479,14 @@ def set_rounded():
 
 def init_skin_properties():
     set_rounded()
-    skin_name = get_skin_name()
     # 1. Set current skin ID as a window property for use in context menu visibility conditions
     xbmc.executebuiltin('SetProperty(MFG.SkinID,' + xbmc.getSkinDir() + ',home)')
-    # 2. Set Progress Bar Color Property
-    if skin_name == "estuary":
-            xbmc.executebuiltin('SetProperty(MFG.FocusColor,button_focus,home)')
-            xbmc.executebuiltin('SetProperty(MFG.ProgressBarColor,button_focus,home)')
-            xbmc.executebuiltin('ClearProperty(MFG.CenterWindow,home)')
-    else:
-            xbmc.executebuiltin('SetProperty(MFG.FocusColor,FF19B5FE,home)')
-            xbmc.executebuiltin('SetProperty(MFG.ProgressBarColor,FF19B5FE,home)')
-            xbmc.executebuiltin('SetProperty(MFG.CenterWindow,true,home)')
+    # 2. 主题色：皮肤提供高亮色时跟随皮肤，否则用自带 AF3 风格强调色
+    accent = xbmc.getInfoLabel('Skin.String(focuscolor.name)').strip() or 'FF607D8B'
+    progress = xbmc.getInfoLabel('Skin.String(watchedprogresscolor.name)').strip() or 'FF03B585'
+    xbmc.executebuiltin('SetProperty(MFG.FocusColor,' + accent + ',home)')
+    xbmc.executebuiltin('SetProperty(MFG.ProgressBarColor,' + progress + ',home)')
+    xbmc.executebuiltin('SetProperty(MFG.CenterWindow,true,home)')
     
     # 3. Initialize Return Targets for Navigation Memory
     # UP Targets (Default Down)

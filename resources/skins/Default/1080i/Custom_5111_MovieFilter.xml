@@ -2,24 +2,15 @@
     <defaultcontrol>1002</defaultcontrol>
     <allowoverlay>yes</allowoverlay>
     <controls>
-        <!-- Fallback background for non-standard skins -->
+        <!-- Self-contained background (no skin dependency) -->
         <control type="image">
             <left>0</left>
             <top>0</top>
             <width>100%</width>
             <height>100%</height>
-            <texture colordiffuse="FF202020">colors/fm_white.png</texture>
-        </control>
-                <include>DefaultBackground</include>
-        <control type="image">
-            <left>0</left>
-            <top>0</top>
-            <width>100%</width>
-            <height>100%</height>
-            <texture colordiffuse="B3000000">colors/fm_white.png</texture>
+            <texture>fm/bg.png</texture>
         </control>
         <control type="group" id="700">
-        <!-- 背景，沿用 estuary 的默认 -->
             
 
             <!-- 动画1: 信息窗口打开时淡出 -->
@@ -91,7 +82,7 @@
                             <control type="image">
                                 <width>236</width>
                                 <height>104</height>
-                                <texture border="20" colordiffuse="1FFFFFFF">special://skin/media/common/box.png</texture>
+                                <texture border="20" colordiffuse="1FFFFFFF">fm/box.png</texture>
                             </control>
 
                             <!-- 类型图标 -->
@@ -100,7 +91,7 @@
                                 <top>30</top>
                                 <width>44</width>
                                 <height>44</height>
-                                <texture fallback="special://skin/extras/icons/video.png">$INFO[ListItem.Icon]</texture>
+                                <texture fallback="fm/icons/video.png">$INFO[ListItem.Icon]</texture>
                                 <aspectratio>keep</aspectratio>
                             </control>
 
@@ -111,7 +102,7 @@
                                 <width>144</width>
                                 <height>50</height>
                                 <label>$INFO[ListItem.Label]</label>
-                                <font>font_mini</font>
+                                <font>font12</font>
                                 <textcolor>FFFFFFFF</textcolor>
                                 <shadowcolor>text_shadow</shadowcolor>
                                 <align>center</align>
@@ -131,7 +122,7 @@
                             <control type="image">
                                 <width>236</width>
                                 <height>104</height>
-                                <texture border="20" colordiffuse="1FFFFFFF">special://skin/media/common/box.png</texture>
+                                <texture border="20" colordiffuse="1FFFFFFF">fm/box.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                             </control>
@@ -140,7 +131,7 @@
                             <control type="image">
                                 <width>236</width>
                                 <height>104</height>
-                                <texture border="20" colordiffuse="40FFFFFF">special://skin/media/common/box.png</texture>
+                                <texture border="20" colordiffuse="40FFFFFF">fm/box.png</texture>
                                 <bordersize>20</bordersize>
                                 <animation effect="fade" start="0" end="100" time="0">Focus</animation>
                                 <animation effect="fade" start="100" end="0" time="0">Unfocus</animation>
@@ -152,7 +143,7 @@
                                 <top>30</top>
                                 <width>44</width>
                                 <height>44</height>
-                                <texture fallback="special://skin/extras/icons/video.png">$INFO[ListItem.Icon]</texture>
+                                <texture fallback="fm/icons/video.png">$INFO[ListItem.Icon]</texture>
                                 <aspectratio>keep</aspectratio>
                             </control>
 
@@ -163,7 +154,7 @@
                                 <width>144</width>
                                 <height>50</height>
                                 <label>$INFO[ListItem.Label]</label>
-                                <font>font_mini</font>
+                                <font>font12</font>
                                 <textcolor>FFFFFFFF</textcolor>
                                 <shadowcolor>text_shadow</shadowcolor>
                                 <align>center</align>
@@ -176,22 +167,22 @@
                     <content>
                         <item id="6001">
                             <label>$ADDON[plugin.video.filteredmovies 32147]</label>
-                            <icon>special://skin/extras/icons/search.png</icon>
+                            <icon>fm/icons/search.png</icon>
                             <onclick>RunScript(plugin.video.filteredmovies,mode=launch_search_movie)</onclick>
                         </item>
                         <item id="6002">
                             <label>$ADDON[plugin.video.filteredmovies 32148]</label>
-                            <icon>special://skin/extras/icons/filter.png</icon>
+                            <icon>fm/icons/filter.png</icon>
                             <onclick>RunScript(plugin.video.filteredmovies,mode=launch_all_movie)</onclick>
                         </item>
                         <item id="6003">
                             <label>$ADDON[plugin.video.filteredmovies 32149]</label>
-                            <icon>special://skin/extras/icons/robot.png</icon>
+                            <icon>fm/icons/robot.png</icon>
                             <onclick>RunAddon(script.ai.movie.scanner)</onclick>
                         </item>
                         <item id="6004">
                             <label>$ADDON[plugin.video.filteredmovies 32150]</label>
-                            <icon>special://skin/extras/icons/settings.png</icon>
+                            <icon>fm/icons/settings.png</icon>
                             <onclick>Addon.OpenSettings(plugin.video.filteredmovies)</onclick>
                         </item>
                     </content>
@@ -204,7 +195,7 @@
                     <top>180</top>
                     <width>900</width>
                     <height>40</height>
-                    <font>font_head</font>
+                    <font>font14</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <label>$ADDON[plugin.video.filteredmovies 32151]</label>
                 </control>
@@ -239,7 +230,7 @@
                                 <top>0</top>
                                 <width>230</width>
                                 <height>345</height>
-                                <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
+                                <texture diffuse="fm/poster_mask.png" background="true" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(poster)]</texture>
                             
 
                                 <aspectratio scalediffuse="false">scale</aspectratio>
@@ -365,7 +356,7 @@
                                         <top>-4</top>
                                         <width>238</width>
                                         <height>353</height>
-                                        <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                        <texture diffuse="fm/poster_mask.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
                                         <visible>Control.HasFocus(1002)</visible>
@@ -376,7 +367,7 @@
                                         <top>0</top>
                                         <width>230</width>
                                         <height>345</height>
-                                        <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
+                                        <texture diffuse="fm/poster_mask.png" background="true" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(poster)]</texture>
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                     </control>
                                     <control type="label">
@@ -496,7 +487,7 @@
                     <top>780</top>
                     <width>900</width>
                     <height>40</height>
-                    <font>font_head</font>
+                    <font>font14</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <label>$ADDON[plugin.video.filteredmovies 32187]</label>
                 </control>
@@ -525,7 +516,7 @@
                                 <top>0</top>
                                 <width>300</width>
                                 <height>169</height>
-                                <texture diffuse="special://skin/media/diffuse/landscape_w480_h270.png" background="true" fallback="special://skin/media/fallback/no-results-landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <texture diffuse="fm/landscape_mask.png" background="true" fallback="fm/fallback_landscape.png">$INFO[ListItem.Art(thumb)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                             </control>
                             <control type="label">
@@ -563,7 +554,7 @@
                                 <top>-4</top>
                                 <width>308</width>
                                 <height>181</height>
-                                <texture diffuse="special://skin/media/diffuse/landscape_w480_h270.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                <texture diffuse="fm/landscape_mask.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                                 <visible>Control.HasFocus(1010)</visible>
@@ -573,7 +564,7 @@
                                 <top>0</top>
                                 <width>300</width>
                                 <height>169</height>
-                                <texture diffuse="special://skin/media/diffuse/landscape_w480_h270.png" background="true" fallback="special://skin/media/fallback/no-results-landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <texture diffuse="fm/landscape_mask.png" background="true" fallback="fm/fallback_landscape.png">$INFO[ListItem.Art(thumb)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
@@ -613,7 +604,7 @@
                     <top>1200</top>
                     <width>900</width>
                     <height>40</height>
-                    <font>font_head</font>
+                    <font>font14</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <label>$ADDON[plugin.video.filteredmovies 32184]</label>
                 </control>
@@ -639,7 +630,7 @@
                                 <top>0</top>
                                 <width>300</width>
                                 <height>169</height>
-                                <texture diffuse="special://skin/media/diffuse/landscape_w480_h270.png" background="true" fallback="special://skin/media/fallback/no-results-landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <texture diffuse="fm/landscape_mask.png" background="true" fallback="fm/fallback_landscape.png">$INFO[ListItem.Art(thumb)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                             </control>
                             <control type="label">
@@ -664,7 +655,7 @@
                                 <top>-4</top>
                                 <width>308</width>
                                 <height>181</height>
-                                <texture diffuse="special://skin/media/diffuse/landscape_w480_h270.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                <texture diffuse="fm/landscape_mask.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                                 <visible>Control.HasFocus(1009)</visible>
@@ -674,7 +665,7 @@
                                 <top>0</top>
                                 <width>300</width>
                                 <height>169</height>
-                                <texture diffuse="special://skin/media/diffuse/landscape_w480_h270.png" background="true" fallback="special://skin/media/fallback/no-results-landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <texture diffuse="fm/landscape_mask.png" background="true" fallback="fm/fallback_landscape.png">$INFO[ListItem.Art(thumb)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
@@ -721,7 +712,7 @@
                             <control type="image">
                                 <width>246</width>
                                 <height>140</height>
-                                <texture border="20" colordiffuse="1FFFFFFF">special://skin/media/common/box.png</texture>
+                                <texture border="20" colordiffuse="1FFFFFFF">fm/box.png</texture>
                             </control>
 
                             <!-- 类型图标 -->
@@ -730,7 +721,7 @@
                                 <top>14</top>
                                 <width>54</width>
                                 <height>54</height>
-                                <texture fallback="special://skin/extras/icons/video.png">$INFO[ListItem.Icon]</texture>
+                                <texture fallback="fm/icons/video.png">$INFO[ListItem.Icon]</texture>
                                 <aspectratio>keep</aspectratio>
                             </control>
 
@@ -741,7 +732,7 @@
                                 <width>220</width>
                                 <height>60</height>
                                 <label>$INFO[ListItem.Label]</label>
-                                <font>font_mini</font>
+                                <font>font12</font>
                                 <textcolor>FFFFFFFF</textcolor>
                                 <shadowcolor>text_shadow</shadowcolor>
                                 <align>center</align>
@@ -761,7 +752,7 @@
                             <control type="image">
                                 <width>246</width>
                                 <height>140</height>
-                                <texture border="20" colordiffuse="1FFFFFFF">special://skin/media/common/box.png</texture>
+                                <texture border="20" colordiffuse="1FFFFFFF">fm/box.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                             </control>
@@ -770,7 +761,7 @@
                             <control type="image">
                                 <width>246</width>
                                 <height>140</height>
-                                <texture border="20" colordiffuse="40FFFFFF">special://skin/media/common/box.png</texture>
+                                <texture border="20" colordiffuse="40FFFFFF">fm/box.png</texture>
                                 <bordersize>20</bordersize>
                                 <animation effect="fade" start="0" end="100" time="0">Focus</animation>
                                 <animation effect="fade" start="100" end="0" time="0">Unfocus</animation>
@@ -782,7 +773,7 @@
                                 <top>14</top>
                                 <width>54</width>
                                 <height>54</height>
-                                <texture fallback="special://skin/extras/icons/video.png">$INFO[ListItem.Icon]</texture>
+                                <texture fallback="fm/icons/video.png">$INFO[ListItem.Icon]</texture>
                                 <aspectratio>keep</aspectratio>
                             </control>
 
@@ -793,7 +784,7 @@
                                 <width>220</width>
                                 <height>60</height>
                                 <label>$INFO[ListItem.Label]</label>
-                                <font>font_mini</font>
+                                <font>font12</font>
                                 <textcolor>FFFFFFFF</textcolor>
                                 <shadowcolor>text_shadow</shadowcolor>
                                 <align>center</align>
@@ -806,34 +797,34 @@
                     <content>
                         <item id="6001">
                             <label>$ADDON[plugin.video.filteredmovies 32152]</label>
-                            <icon>special://skin/extras/icons/video.png</icon>
+                            <icon>fm/icons/video.png</icon>
                             <onclick>RunScript(plugin.video.filteredmovies,mode=launch_all_movie)</onclick>
                         </item>
                         <item id="6002">
                             <label>$ADDON[plugin.video.filteredmovies 32153]</label>
                             <onclick>RunScript(plugin.video.filteredmovies,?mode=launch_mediatype_view&amp;mediatype=movie)</onclick>
-                            <icon>special://skin/extras/icons/film.png</icon>
+                            <icon>fm/icons/film.png</icon>
                             <onclick>SetProperty(Return_1013,6002,Home)</onclick>
                         </item>
                         <item id="6003">
                             <label>$ADDON[plugin.video.filteredmovies 32154]</label>
                             <onclick>RunScript(plugin.video.filteredmovies,?mode=launch_mediatype_view&amp;mediatype=set)</onclick>
-                            <icon>special://skin/extras/icons/sets.png</icon>
+                            <icon>fm/icons/sets.png</icon>
                         </item>
                         <item id="6004">
                             <label>$ADDON[plugin.video.filteredmovies 32155]</label>
                             <onclick>RunScript(plugin.video.filteredmovies,?mode=launch_mediatype_view&amp;mediatype=tvshow)</onclick>
-                            <icon>special://skin/extras/icons/tv.png</icon>
+                            <icon>fm/icons/tv.png</icon>
                         </item>
                         <item id="6005">
                             <label>$ADDON[plugin.video.filteredmovies 32156]</label>
                             <onclick>RunScript(plugin.video.filteredmovies,?mode=launch_mediatype_view&amp;mediatype=concert)</onclick>
-                            <icon>special://skin/extras/icons/music.png</icon>
+                            <icon>fm/icons/music.png</icon>
                         </item>
                         <item id="6006">
                             <label>$ADDON[plugin.video.filteredmovies 32157]</label>
                             <onclick>RunScript(plugin.video.filteredmovies,?mode=launch_mediatype_view&amp;mediatype=documentary)</onclick>
-                            <icon>special://skin/extras/icons/photo-film.png</icon>
+                            <icon>fm/icons/photo-film.png</icon>
                         </item>
                     </content>
                 </control>
@@ -846,7 +837,7 @@
                         <top>1820</top>
                         <width>900</width>
                         <height>40</height>
-                        <font>font_head</font>
+                        <font>font14</font>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>$ADDON[plugin.video.filteredmovies 32158]</label>
                 </control>
@@ -880,7 +871,7 @@
                                 <top>0</top>
                                 <width>230</width>
                                 <height>345</height>
-                                <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
+                                <texture diffuse="fm/poster_mask.png" background="true" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                             </control>
         
@@ -991,7 +982,7 @@
                                         <top>-4</top>
                                         <width>238</width>
                                         <height>353</height>
-                                        <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                        <texture diffuse="fm/poster_mask.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
                                         <visible>Control.HasFocus(1004)</visible>
@@ -1002,7 +993,7 @@
                                         <top>0</top>
                                         <width>230</width>
                                         <height>345</height>
-                                        <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
+                                        <texture diffuse="fm/poster_mask.png" background="true" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(poster)]</texture>
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                     </control>
                                 </control>
@@ -1108,7 +1099,7 @@
                         <top>2420</top>
                         <width>900</width>
                         <height>40</height>
-                        <font>font_head</font>
+                        <font>font14</font>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>$ADDON[plugin.video.filteredmovies 32159]</label>
                 </control>
@@ -1142,7 +1133,7 @@
                                 <top>0</top>
                                 <width>230</width>
                                 <height>345</height>
-                                <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
+                                <texture diffuse="fm/poster_mask.png" background="true" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                             </control>
         
@@ -1253,7 +1244,7 @@
                                         <top>-4</top>
                                         <width>238</width>
                                         <height>353</height>
-                                        <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                        <texture diffuse="fm/poster_mask.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
                                         <visible>Control.HasFocus(1005)</visible>
@@ -1264,7 +1255,7 @@
                                         <top>0</top>
                                         <width>230</width>
                                         <height>345</height>
-                                        <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
+                                        <texture diffuse="fm/poster_mask.png" background="true" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(poster)]</texture>
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                     </control>
                                 </control>
@@ -1369,7 +1360,7 @@
                         <top>3020</top>
                         <width>900</width>
                         <height>40</height>
-                        <font>font_head</font>
+                        <font>font14</font>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>$ADDON[plugin.video.filteredmovies 32160]</label>
                 </control>
@@ -1403,7 +1394,7 @@
                                 <top>0</top>
                                 <width>230</width>
                                 <height>345</height>
-                                <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
+                                <texture diffuse="fm/poster_mask.png" background="true" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                             </control>
         
@@ -1514,7 +1505,7 @@
                                         <top>-4</top>
                                         <width>238</width>
                                         <height>353</height>
-                                        <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                        <texture diffuse="fm/poster_mask.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
                                         <visible>Control.HasFocus(1006)</visible>
@@ -1525,7 +1516,7 @@
                                         <top>0</top>
                                         <width>230</width>
                                         <height>345</height>
-                                        <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
+                                        <texture diffuse="fm/poster_mask.png" background="true" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(poster)]</texture>
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                     </control>
                                 </control>
@@ -1631,7 +1622,7 @@
                         <top>3620</top>
                         <width>900</width>
                         <height>40</height>
-                        <font>font_head</font>
+                        <font>font14</font>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>$ADDON[plugin.video.filteredmovies 32161]</label>
                 </control>
@@ -1665,7 +1656,7 @@
                                 <top>0</top>
                                 <width>230</width>
                                 <height>345</height>
-                                <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
+                                <texture diffuse="fm/poster_mask.png" background="true" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                             </control>
         
@@ -1776,7 +1767,7 @@
                                         <top>-4</top>
                                         <width>238</width>
                                         <height>353</height>
-                                        <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                        <texture diffuse="fm/poster_mask.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
                                         <visible>Control.HasFocus(1007)</visible>
@@ -1787,7 +1778,7 @@
                                         <top>0</top>
                                         <width>230</width>
                                         <height>345</height>
-                                        <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
+                                        <texture diffuse="fm/poster_mask.png" background="true" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(poster)]</texture>
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                     </control>
                                 </control>
@@ -1892,7 +1883,7 @@
                         <top>4220</top>
                         <width>900</width>
                         <height>40</height>
-                        <font>font_head</font>
+                        <font>font14</font>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>$ADDON[plugin.video.filteredmovies 32162]</label>
                 </control>
@@ -1926,7 +1917,7 @@
                                 <top>0</top>
                                 <width>230</width>
                                 <height>345</height>
-                                <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
+                                <texture diffuse="fm/poster_mask.png" background="true" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                             </control>
         
@@ -2037,7 +2028,7 @@
                                         <top>-4</top>
                                         <width>238</width>
                                         <height>353</height>
-                                        <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                        <texture diffuse="fm/poster_mask.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
                                         <visible>Control.HasFocus(1008)</visible>
@@ -2048,7 +2039,7 @@
                                         <top>0</top>
                                         <width>230</width>
                                         <height>345</height>
-                                        <texture diffuse="special://skin/media/diffuse/poster_w480_h720.png" background="true" fallback="special://skin/media/fallback/no-results-poster.png">$INFO[ListItem.Art(poster)]</texture>
+                                        <texture diffuse="fm/poster_mask.png" background="true" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(poster)]</texture>
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                     </control>
                                 </control>
