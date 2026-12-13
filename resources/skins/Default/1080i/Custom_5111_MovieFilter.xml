@@ -218,7 +218,7 @@
                                 <top>0</top>
                                 <width>290</width>
                                 <height>435</height>
-                                <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
@@ -348,7 +348,7 @@
                                         <top>0</top>
                                         <width>290</width>
                                         <height>435</height>
-                                        <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
+                                        <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(poster)]</texture>
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                         <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
@@ -633,7 +633,7 @@
                                 <top>0</top>
                                 <width>290</width>
                                 <height>435</height>
-                                <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
@@ -763,7 +763,7 @@
                                         <top>0</top>
                                         <width>290</width>
                                         <height>435</height>
-                                        <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
+                                        <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(poster)]</texture>
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                         <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
@@ -901,7 +901,7 @@
                                 <top>0</top>
                                 <width>290</width>
                                 <height>435</height>
-                                <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
@@ -1031,7 +1031,7 @@
                                         <top>0</top>
                                         <width>290</width>
                                         <height>435</height>
-                                        <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
+                                        <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(poster)]</texture>
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                         <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
@@ -1168,7 +1168,7 @@
                                 <top>0</top>
                                 <width>290</width>
                                 <height>435</height>
-                                <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
@@ -1298,7 +1298,7 @@
                                         <top>0</top>
                                         <width>290</width>
                                         <height>435</height>
-                                        <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
+                                        <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(poster)]</texture>
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                         <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
@@ -1436,7 +1436,7 @@
                                 <top>0</top>
                                 <width>290</width>
                                 <height>435</height>
-                                <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
@@ -1566,7 +1566,7 @@
                                         <top>0</top>
                                         <width>290</width>
                                         <height>435</height>
-                                        <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
+                                        <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(poster)]</texture>
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                         <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
@@ -1703,7 +1703,7 @@
                                 <top>0</top>
                                 <width>290</width>
                                 <height>435</height>
-                                <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(poster)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
@@ -1833,7 +1833,7 @@
                                         <top>0</top>
                                         <width>290</width>
                                         <height>435</height>
-                                        <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
+                                        <texture diffuse="fm/poster_mask.png" fallback="DefaultVideoCover.png">$INFO[ListItem.Art(poster)]</texture>
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                         <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
