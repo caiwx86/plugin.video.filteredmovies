@@ -205,6 +205,17 @@ def build_filter(filters=None, media_type=None):
                     "value": region
                 })
 
+    # Emby 媒体库标签（单库或多库）
+    library_tags = filters.get("filter.libraries")
+    if isinstance(library_tags, str):
+        library_tags = [library_tags]
+    if not library_tags:
+        single_tag = get_filter_val(filters, "filter.library")
+        if single_tag:
+            library_tags = [single_tag]
+    for library_tag in library_tags or []:
+        rules.append({"field": "tag", "operator": "contains", "value": library_tag})
+
     # 首字母（title startswith）
     letter = get_filter_val(filters, "filter.letter")
     if letter:

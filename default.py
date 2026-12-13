@@ -765,6 +765,8 @@ def launch_t9():
 def launch_all_movie():
     """打开「全部影片」海报墙（5112）。"""
     log("Launching all movie window")
+    home = xbmcgui.Window(10000)
+    home.setProperty("MFG.PageTitle", "全部影片")
     xbmc.executebuiltin("Skin.SetString(MFG.State,)")
     _open_wall_window('Custom_5112_AllMovie.xml')
 
@@ -773,6 +775,7 @@ def launch_search_movie():
     """打开「搜索」海报墙（5113），T9 输入直接过滤海报墙。"""
     log("Launching search movie window")
     home = xbmcgui.Window(10000)
+    home.setProperty("MFG.PageTitle", "全部影片")
     home.setProperty("MFG.SearchMode", "true")
     xbmc.executebuiltin("Skin.SetString(MFG.State,)")
     try:
@@ -809,8 +812,20 @@ def _emit_wall_items(items):
 
 
 def get_total_count():
-    total = _wall_total_count()
-    xbmcgui.Window(10000).setProperty("MFG.TotalCount", str(total))
+    home = xbmcgui.Window(10000)
+    tags = home.getProperty("MFG.LibraryTags")
+    tag = home.getProperty("MFG.LibraryTag")
+    total = None
+    if tags or tag:
+        try:
+            access = library_access.get_access()
+            filters = {"filter.libraries": json.loads(tags)} if tags else {"filter.library": tag}
+            total = len(library.get_items(access, filters=filters, limit=5000))
+        except Exception as error:
+            log(f"Emby library count failed: {error}")
+    if total is None:
+        total = _wall_total_count()
+    home.setProperty("MFG.TotalCount", str(total))
     log(f"Wall total count: {total}")
 
 
@@ -1080,6 +1095,20 @@ def _filter_query(t9_input=""):
             continue
         if val is not None:
             filters[group] = val
+
+    home = xbmcgui.Window(10000)
+    library_tags = home.getProperty("MFG.LibraryTags")
+    if library_tags:
+        try:
+            tags = json.loads(library_tags)
+            if tags:
+                filters["filter.libraries"] = tags
+        except Exception:
+            pass
+    else:
+        library_tag = home.getProperty("MFG.LibraryTag")
+        if library_tag:
+            filters["filter.library"] = library_tag
 
     t9_value = t9_input.strip()
     if t9_value:
