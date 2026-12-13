@@ -12,7 +12,7 @@ import os
 import re
 import xml.etree.ElementTree as ET
 
-ROWS = ('801', '810', '808', '802', '803', '804', '805', '806', '807')
+ROWS = ('808', '801', '810', '802', '803', '804', '805', '806', '807')
 BASELINE = 540
 
 

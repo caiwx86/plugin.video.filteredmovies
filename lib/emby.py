@@ -471,13 +471,9 @@ def get_resume(limit=24):
         image_tag = (item.get('ImageTags') or {}).get('Primary')
         image = _image_url(server, item['Id'], image_tag) if image_tag else ''
         label = item.get('Name') or ''
+        # 与海报墙「继续观看」行保持一致：剧集只显示剧名，避免长标题裁切/显示异常
         if item_type == 'episode' and item.get('SeriesName'):
-            season = item.get('ParentIndexNumber')
-            number = item.get('IndexNumber')
-            prefix = ''
-            if season is not None and number is not None:
-                prefix = 'S%02dE%02d ' % (season, number)
-            label = '%s · %s%s' % (item.get('SeriesName'), prefix, label)
+            label = item.get('SeriesName')
         items.append({
             'emby_id': str(item.get('Id')),
             'type': item_type,
