@@ -12,7 +12,7 @@ import os
 import re
 import xml.etree.ElementTree as ET
 
-ROWS = ('801', '802', '803', '804', '805', '806', '807')
+ROWS = ('801', '810', '808', '802', '803', '804', '805', '806', '807')
 BASELINE = 540
 
 
@@ -80,10 +80,16 @@ def compact(addon_path, xml_name, hidden, out_name='Custom_5111_Auto.xml'):
 
     list_rows = {}
     list_tops = {}
+    row_starts = {}
     for gid in order:
         for child in groups[gid].findall('control'):
             if child.get('type') == 'list':
                 list_rows[child.get('id')] = gid
+        if gid in hidden:
+            continue
+        row_starts[gid] = _row_start(groups[gid])
+        for child in groups[gid].findall('control'):
+            if child.get('type') == 'list':
                 list_tops[child.get('id')] = _top(child)
 
     for anim in list(body.findall('animation')):
@@ -95,6 +101,9 @@ def compact(addon_path, xml_name, hidden, out_name='Custom_5111_Auto.xml'):
             body.remove(anim)
             continue
         top = list_tops.get(control_id)
+        if top is None and control_id == '1003':
+            # 类型卡片面板：以所在 group 的 top 作为行锚点
+            top = row_starts.get('802')
         if top is None:
             continue
         effect = anim.find('effect')

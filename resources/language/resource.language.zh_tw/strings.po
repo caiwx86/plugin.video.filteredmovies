@@ -453,3 +453,15 @@ msgstr "originaltitle（原始標題）"
 msgctxt "#32183"
 msgid "sorttitle"
 msgstr "sorttitle（排序標題）"
+
+msgctxt "#32184"
+msgid "Emby libraries"
+msgstr "Emby 媒體庫"
+
+msgctxt "#32185"
+msgid "Nothing here yet"
+msgstr "暫無內容"
+
+msgctxt "#32187"
+msgid "Continue Watching on Emby"
+msgstr "Emby 繼續觀看"

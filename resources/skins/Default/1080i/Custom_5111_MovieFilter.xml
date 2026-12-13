@@ -22,26 +22,39 @@
             <!-- 动画2-5: 焦点切换时的平移动画 -->
             <!-- 使用线性缓动和极短时间，模拟自带皮肤的即时响应 -->
             <animation type="Conditional" condition="Control.HasFocus(1004)">
-                <effect type="slide" end="0,-500" time="250" />
+                <effect type="slide" end="0,-1160" time="250" />
             </animation>
 
             <animation type="Conditional" condition="Control.HasFocus(1005)">
-                <effect type="slide" end="0,-1100" time="250" />
+                <effect type="slide" end="0,-1760" time="250" />
             </animation>
 
             <animation type="Conditional" condition="Control.HasFocus(1006)">
-                <effect type="slide" end="0,-1700" time="250" />
+                <effect type="slide" end="0,-2360" time="250" />
             </animation>
 
             <animation type="Conditional" condition="Control.HasFocus(1007)">
-                <effect type="slide" end="0,-2300" time="250" />
+                <effect type="slide" end="0,-2960" time="250" />
             </animation>
 
             <animation type="Conditional" condition="Control.HasFocus(1008)">
-                <effect type="slide" end="0,-3000" time="250" />
+                <effect type="slide" end="0,-3560" time="250" />
             </animation>
 
             
+
+
+            <animation type="Conditional" condition="Control.HasFocus(1010)">
+                <effect type="slide" end="0,-300" time="250" />
+            </animation>
+
+            <animation type="Conditional" condition="Control.HasFocus(1009)">
+                <effect type="slide" end="0,-620" time="250" />
+            </animation>
+
+            <animation type="Conditional" condition="Control.HasFocus(1003)">
+                <effect type="slide" end="0,-880" time="250" />
+            </animation>
 
             <!-- 横向搜索 筛选面板 -->
             <control type="group" id="800">
@@ -447,9 +460,212 @@
 
 
             <!-- 顶部筛选条整体 group - 改为卡片式布局 -->
+                        <control type="group" id="810">
+                <control type="label">
+                    <left>50</left>
+                    <top>780</top>
+                    <width>900</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>$ADDON[plugin.video.filteredmovies 32187]</label>
+                </control>
+                <control type="list" id="1010">
+                    <orientation>horizontal</orientation>
+                    <wraparound>true</wraparound>
+                    <left>30</left>
+                    <top>840</top>
+                    <width>1800</width>
+                    <height>250</height>
+                    <ondown>1009</ondown>
+                    <onup>1002</onup>
+                                        <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),movie)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=movie&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),documentary)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=documentary&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+                    <onclick condition="String.IsEqual(ListItem.Property(MFG.MediaType),episode)">RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=episode&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
+            <content>plugin://plugin.video.filteredmovies/?mode=emby_resume&amp;limit=24</content>
+                    <scrolltime>200</scrolltime>
+                    <preloaditems>2</preloaditems>
+                    <itemlayout width="340" height="260">
+                        <control type="group">
+                            <width>320</width>
+                            <height>240</height>
+                            <control type="image">
+                                <left>10</left>
+                                <top>0</top>
+                                <width>300</width>
+                                <height>169</height>
+                                <texture diffuse="fm/landscape_mask.png" background="true" fallback="fm/fallback_landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
+                            </control>
+                            <control type="label">
+                                <left>0</left>
+                                <top>178</top>
+                                <width>320</width>
+                                <height>44</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <left>230</left>
+                                <top>140</top>
+                                <width>70</width>
+                                <height>28</height>
+                                <align>right</align>
+                                <aligny>center</aligny>
+                                <font>font10</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <shadowcolor>66000000</shadowcolor>
+                                <label>$INFO[ListItem.Property(ResumePercent)]%</label>
+                                <visible>!String.IsEmpty(ListItem.Property(ResumePercent))</visible>
+                            </control>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="340" height="260">
+                        <control type="group">
+                            <width>320</width>
+                            <height>240</height>
+                            <control type="image">
+                                <left>6</left>
+                                <top>-4</top>
+                                <width>308</width>
+                                <height>177</height>
+                                <texture diffuse="fm/landscape_mask.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
+                                <bordersize>20</bordersize>
+                                <visible>Control.HasFocus(1010)</visible>
+                            </control>
+                            <control type="image">
+                                <left>10</left>
+                                <top>0</top>
+                                <width>300</width>
+                                <height>169</height>
+                                <texture diffuse="fm/landscape_mask.png" background="true" fallback="fm/fallback_landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
+                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
+                                <bordersize>20</bordersize>
+                            </control>
+                            <control type="label">
+                                <left>0</left>
+                                <top>178</top>
+                                <width>320</width>
+                                <height>44</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <left>230</left>
+                                <top>140</top>
+                                <width>70</width>
+                                <height>28</height>
+                                <align>right</align>
+                                <aligny>center</aligny>
+                                <font>font10</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <shadowcolor>66000000</shadowcolor>
+                                <label>$INFO[ListItem.Property(ResumePercent)]%</label>
+                                <visible>!String.IsEmpty(ListItem.Property(ResumePercent))</visible>
+                            </control>
+                        </control>
+                    </focusedlayout>
+                </control>
+            </control>
+            <!-- Emby 媒体库 -->
+            <control type="group" id="808">
+                <control type="label">
+                    <left>50</left>
+                    <top>1100</top>
+                    <width>900</width>
+                    <height>40</height>
+                    <font>font14</font>
+                    <textcolor>FFFFFFFF</textcolor>
+                    <label>$ADDON[plugin.video.filteredmovies 32184]</label>
+                </control>
+                <control type="list" id="1009">
+                    <orientation>horizontal</orientation>
+                    <wraparound>true</wraparound>
+                    <left>30</left>
+                    <top>1160</top>
+                    <width>1800</width>
+                    <height>320</height>
+                    <ondown>1003</ondown>
+                    <onup>1010</onup>
+                    <onclick>RunScript(plugin.video.filteredmovies,?mode=launch_emby_library&amp;tag=$INFO[ListItem.Property(MFG.LibraryTag)]&amp;title=$INFO[ListItem.Property(MFG.LibraryTitle)])</onclick>
+                    <content>plugin://plugin.video.filteredmovies/?mode=emby_libraries</content>
+                    <scrolltime>200</scrolltime>
+                    <preloaditems>2</preloaditems>
+                    <itemlayout width="340" height="260">
+                        <control type="group">
+                            <width>320</width>
+                            <height>240</height>
+                            <control type="image">
+                                <left>10</left>
+                                <top>0</top>
+                                <width>300</width>
+                                <height>169</height>
+                                <texture diffuse="fm/landscape_mask.png" background="true" fallback="fm/fallback_landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
+                            </control>
+                            <control type="label">
+                                <left>0</left>
+                                <top>178</top>
+                                <width>320</width>
+                                <height>44</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                        </control>
+                    </itemlayout>
+                    <focusedlayout width="340" height="260">
+                        <control type="group">
+                            <width>320</width>
+                            <height>240</height>
+                            <control type="image">
+                                <left>6</left>
+                                <top>-4</top>
+                                <width>308</width>
+                                <height>177</height>
+                                <texture diffuse="fm/landscape_mask.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
+                                <bordersize>20</bordersize>
+                                <visible>Control.HasFocus(1009)</visible>
+                            </control>
+                            <control type="image">
+                                <left>10</left>
+                                <top>0</top>
+                                <width>300</width>
+                                <height>169</height>
+                                <texture diffuse="fm/landscape_mask.png" background="true" fallback="fm/fallback_landscape.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
+                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
+                                <bordersize>20</bordersize>
+                            </control>
+                            <control type="label">
+                                <left>0</left>
+                                <top>178</top>
+                                <width>320</width>
+                                <height>44</height>
+                                <align>center</align>
+                                <aligny>center</aligny>
+                                <font>font12</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <label>$INFO[ListItem.Label]</label>
+                            </control>
+                        </control>
+                    </focusedlayout>
+                </control>
+            </control>
             <control type="group" id="802">
                 <left>30</left>
-                <top>760</top>
+                <top>1420</top>
                 <width>1820</width>
                 <height>200</height>
 
@@ -597,7 +813,7 @@
             <control type="group" id="803">
                 <control type="label">
                         <left>50</left>
-                        <top>980</top>
+                        <top>1640</top>
                         <width>900</width>
                         <height>40</height>
                         <font>font14</font>
@@ -610,7 +826,7 @@
         
                     <!-- 位置和尺寸 -->
                     <left>30</left>
-                    <top>1040</top>
+                    <top>1700</top>
                     <width>1800</width>
                     <height>520</height>
         
@@ -865,7 +1081,7 @@
             <control type="group" id="804">
                 <control type="label">
                         <left>50</left>
-                        <top>1580</top>
+                        <top>2240</top>
                         <width>900</width>
                         <height>40</height>
                         <font>font14</font>
@@ -878,7 +1094,7 @@
         
                     <!-- 位置和尺寸 -->
                     <left>30</left>
-                    <top>1640</top>
+                    <top>2300</top>
                     <width>1800</width>
                     <height>520</height>
         
@@ -1132,7 +1348,7 @@
             <control type="group" id="805">
                 <control type="label">
                         <left>50</left>
-                        <top>2180</top>
+                        <top>2840</top>
                         <width>900</width>
                         <height>40</height>
                         <font>font14</font>
@@ -1145,7 +1361,7 @@
         
                     <!-- 位置和尺寸 -->
                     <left>30</left>
-                    <top>2240</top>
+                    <top>2900</top>
                     <width>1800</width>
                     <height>520</height>
         
@@ -1400,7 +1616,7 @@
             <control type="group" id="806">
                 <control type="label">
                         <left>50</left>
-                        <top>2780</top>
+                        <top>3440</top>
                         <width>900</width>
                         <height>40</height>
                         <font>font14</font>
@@ -1413,7 +1629,7 @@
         
                     <!-- 位置和尺寸 -->
                     <left>30</left>
-                    <top>2840</top>
+                    <top>3500</top>
                     <width>1800</width>
                     <height>520</height>
         
@@ -1667,7 +1883,7 @@
             <control type="group" id="807">
                 <control type="label">
                         <left>50</left>
-                        <top>3380</top>
+                        <top>4040</top>
                         <width>900</width>
                         <height>40</height>
                         <font>font14</font>
@@ -1680,7 +1896,7 @@
         
                     <!-- 位置和尺寸 -->
                     <left>30</left>
-                    <top>3440</top>
+                    <top>4100</top>
                     <width>1800</width>
                     <height>520</height>
         
