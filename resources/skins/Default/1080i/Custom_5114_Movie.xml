@@ -45,7 +45,7 @@
                     </control>
                     <control type="label">
                         <left>0</left>
-                        <top>456</top>
+                        <top>472</top>
                         <width>310</width>
                         <height>30</height>
                         <align>center</align>
@@ -78,7 +78,7 @@
                         <visible>!String.IsEmpty(ListItem.Rating)</visible>
                     </control>
                     <control type="label">
-                        <top>415</top>
+                        <top>440</top>
                         <width>310</width>
                         <height>40</height>
                         <align>center</align>
@@ -151,7 +151,7 @@
                     </control>
                     <control type="label">
                         <left>0</left>
-                        <top>456</top>
+                        <top>472</top>
                         <width>310</width>
                         <height>30</height>
                         <align>center</align>
@@ -184,7 +184,7 @@
                         <visible>!String.IsEmpty(ListItem.Rating)</visible>
                     </control>
                     <control type="label">
-                        <top>415</top>
+                        <top>440</top>
                         <width>310</width>
                         <height>40</height>
                         <align>center</align>
