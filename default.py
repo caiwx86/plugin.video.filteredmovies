@@ -649,23 +649,31 @@ def set_home_background(image):
         notification("背景已重置, 全局背景已恢复默认")
 
 def _set_wall_row_flags():
-    """开窗前计算各行是否有内容，供窗口隐藏空行。
+    """开窗前计算各行是否有内容，返回需要隐藏的行（group id）。
 
-    隐藏的容器不会再加载，所以必须在窗口打开前把结果算好写进属性。
+    隐藏的容器不会再加载，所以必须在窗口打开前把结果算好；
+    空行通过重新生成 XML 压缩掉，避免留下同样高度的空白。
     """
+    hidden = []
     try:
         access = library_access.get_access()
         home = xbmcgui.Window(10000)
-        home.setProperty("MFG.HasContinueWatching",
-                         "true" if wall.continue_watching(access, 1) else "false")
-        for kind, prop in (("movie", "MFG.HasRecentMovies"),
-                           ("tvshow", "MFG.HasRecentTVShows"),
-                           ("concert", "MFG.HasRecentConcerts"),
-                           ("documentary", "MFG.HasRecentDocs"),
-                           ("set", "MFG.HasRecentSets")):
-            home.setProperty(prop, "true" if wall.recently_added(access, kind, 1) else "false")
+        checks = [
+            ("MFG.HasContinueWatching", "801", wall.continue_watching(access, 1)),
+            ("MFG.HasRecentMovies", "803", wall.recently_added(access, "movie", 1)),
+            ("MFG.HasRecentTVShows", "804", wall.recently_added(access, "tvshow", 1)),
+            ("MFG.HasRecentConcerts", "805", wall.recently_added(access, "concert", 1)),
+            ("MFG.HasRecentDocs", "806", wall.recently_added(access, "documentary", 1)),
+            ("MFG.HasRecentSets", "807", wall.recently_added(access, "set", 1)),
+        ]
+        for prop, gid, items in checks:
+            home.setProperty(prop, "true" if items else "false")
+            if not items:
+                hidden.append(gid)
     except Exception as error:
         log(f"Wall row availability failed: {error}")
+        return []
+    return hidden
 
 
 def _open_wall_window(xml_file, prefetch=True, query=None):
@@ -734,7 +742,15 @@ def launch_t9():
         if os.path.exists(horizon_xml_path):
             xml_file = horizon_xml
 
-    _set_wall_row_flags()
+    hidden_rows = _set_wall_row_flags()
+    if hidden_rows:
+        try:
+            from lib import wall_layout
+            compact_xml = wall_layout.compact(ADDON_PATH, xml_file, hidden_rows)
+            log(f"Compacted wall layout, hidden rows: {hidden_rows} -> {compact_xml}")
+            xml_file = compact_xml
+        except Exception as error:
+            log(f"Wall layout compaction failed: {error}")
     _open_wall_window(xml_file)
 
 
