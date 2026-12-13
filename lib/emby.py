@@ -424,6 +424,29 @@ def _emby_kodi_ids(emby_items):
     return mapping
 
 
+def _kodi_poster(connection, media, kodi_id):
+    """取 Kodi 片库里的海报，和海报墙上的「继续观看」行保持同一张图。"""
+    if not connection or not kodi_id:
+        return ''
+    try:
+        if media == 'episode':
+            row = connection.execute(
+                'SELECT idShow FROM episode WHERE idEpisode = ?', (int(kodi_id),)).fetchone()
+            if not row:
+                return ''
+            poster = connection.execute(
+                "SELECT url FROM art WHERE media_id = ? AND media_type = 'tvshow' AND type = 'poster'",
+                (row[0],)).fetchone()
+        else:
+            poster = connection.execute(
+                "SELECT url FROM art WHERE media_id = ? AND media_type = 'movie' AND type = 'poster'",
+                (int(kodi_id),)).fetchone()
+        return poster[0] if poster and poster[0] else ''
+    except Exception as error:
+        log(f"Emby kodi poster lookup failed: {error}")
+        return ''
+
+
 def get_resume(limit=24):
     """Emby 服务器继续观看列表（含可播放文件路径）。"""
     server = _server()
@@ -471,6 +494,9 @@ def get_resume(limit=24):
             media, kodi_id = ids.get(item['emby_id'], (item['type'], None))
             item['kodi_id'] = kodi_id
             item['file'] = _kodi_file(connection, media, kodi_id)
+            kodi_poster = _kodi_poster(connection, media, kodi_id)
+            if kodi_poster:
+                item['image'] = kodi_poster
     finally:
         if connection:
             connection.close()
