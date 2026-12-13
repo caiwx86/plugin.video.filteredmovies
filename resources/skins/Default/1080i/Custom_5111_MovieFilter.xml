@@ -499,9 +499,9 @@
                     <orientation>horizontal</orientation>
                     <wraparound>true</wraparound>
                     <left>30</left>
-                    <top>750</top>
+                    <top>760</top>
                     <width>1800</width>
-                    <height>270</height>
+                    <height>250</height>
                     <oncontextmenu>RunScript(plugin.video.filteredmovies,?mode=item_menu&amp;id=$INFO[ListItem.Property(MFG.KodiId)]&amp;type=$INFO[ListItem.Property(MFG.MediaType)])</oncontextmenu>
                     <ondown>1009</ondown>
                     <onup>1002</onup>
@@ -554,12 +554,12 @@
                             <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
                             <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
                             <width>320</width>
-                            <height>300</height>
+                            <height>240</height>
                             <control type="image">
                                 <left>6</left>
                                 <top>-4</top>
                                 <width>308</width>
-                                <height>181</height>
+                                <height>177</height>
                                 <texture diffuse="fm/landscape_mask.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
