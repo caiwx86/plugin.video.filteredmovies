@@ -114,8 +114,6 @@
                     <!-- ========== 焦点状态布局 ========== -->
                     <focusedlayout width="260" height="120">
                         <control type="group">
-                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
-                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
                                                 <left>0</left>
 
                             <!-- 焦点动画：放大到115% -->
@@ -341,8 +339,6 @@
                     <!-- 选中时放大到 110% -->
                     <focusedlayout width="270" height="430">
                         <control type="group">
-                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
-                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
                                                 <width>250</width>
                             <height>430</height>
         
@@ -652,15 +648,13 @@
                     </itemlayout>
                     <focusedlayout width="340" height="260">
                         <control type="group">
-                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
-                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
                             <width>320</width>
-                            <height>300</height>
+                            <height>240</height>
                             <control type="image">
                                 <left>6</left>
                                 <top>-4</top>
                                 <width>308</width>
-                                <height>181</height>
+                                <height>177</height>
                                 <texture diffuse="fm/landscape_mask.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
@@ -750,8 +744,6 @@
                     <!-- ========== 焦点状态布局 ========== -->
                     <focusedlayout width="270" height="180">
                         <control type="group">
-                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
-                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
                                                 <left>0</left>
 
                             <!-- 焦点动画：放大到115% -->
@@ -973,8 +965,6 @@
                     <!-- 选中时放大到 110% -->
                     <focusedlayout width="270" height="430">
                         <control type="group">
-                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
-                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
                                                 <width>250</width>
                             <height>430</height>
         
@@ -1237,8 +1227,6 @@
                     <!-- 选中时放大到 110% -->
                     <focusedlayout width="270" height="430">
                         <control type="group">
-                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
-                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
                                                 <width>250</width>
                             <height>430</height>
         
@@ -1500,8 +1488,6 @@
                     <!-- 选中时放大到 110% -->
                     <focusedlayout width="270" height="430">
                         <control type="group">
-                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
-                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
                                                 <width>250</width>
                             <height>430</height>
         
@@ -1764,8 +1750,6 @@
                     <!-- 选中时放大到 110% -->
                     <focusedlayout width="270" height="430">
                         <control type="group">
-                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
-                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
                                                 <width>250</width>
                             <height>430</height>
         
@@ -2027,8 +2011,6 @@
                     <!-- 选中时放大到 110% -->
                     <focusedlayout width="270" height="430">
                         <control type="group">
-                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
-                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
                                                 <width>250</width>
                             <height>430</height>
         
