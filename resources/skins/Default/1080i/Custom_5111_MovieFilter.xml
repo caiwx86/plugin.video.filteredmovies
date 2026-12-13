@@ -44,142 +44,9 @@
             
 
             <!-- 横向搜索 筛选面板 -->
-            <control type="group" id="800">
-                <left>30</left>
-                <top>30</top>
-                <width>1820</width>
-                <height>200</height>
-
-                <!-- 横向搜索 筛选面板 -->
-                <control type="panel" id="1001">
-                    <left>0</left>
-                    <top>0</top>
-                    <width>1820</width>
-                    <height>200</height>
-                    <orientation>horizontal</orientation>
-                    <scrolltime tween="cubic" easing="out">500</scrolltime>
-                    <onup>1001</onup>
-                    <ondown>1002</ondown>
-                    <preloaditems>2</preloaditems>
-
-                    <!-- ========== 普通状态布局 ========== -->
-                    <itemlayout width="310" height="160">
-                        <control type="group">
-                            <left>0</left>
-
-                            <!-- 背景卡片 -->
-                            <control type="image">
-                                <width>300</width>
-                                <height>140</height>
-                                <texture border="20" colordiffuse="1FFFFFFF">fm/box.png</texture>
-                                <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
-                                <bordersize>20</bordersize>
-                            </control>
-
-                            <!-- 类型图标 -->
-                            <control type="image">
-                                <left>20</left>
-                                <top>45</top>
-                                <width>60</width>
-                                <height>60</height>
-                                <texture fallback="fm/icons/video.png">$INFO[ListItem.Icon]</texture>
-                                <aspectratio>keep</aspectratio>
-                            </control>
-
-                            <!-- 类型文字 -->
-                            <control type="textbox">
-                                <left>95</left>
-                                <top>45</top>
-                                <width>190</width>
-                                <height>70</height>
-                                <label>$INFO[ListItem.Label]</label>
-                                <font>font13</font>
-                                <textcolor>FFFFFFFF</textcolor>
-                                <shadowcolor>text_shadow</shadowcolor>
-                                <align>left</align>
-                                <aligny>center</aligny>
-                            </control>
-                        </control>
-                    </itemlayout>
-
-                    <!-- ========== 焦点状态布局 ========== -->
-                    <focusedlayout width="310" height="160">
-                        <control type="group">
-                            <depth>DepthContentPopout</depth>
-                            <left>0</left>
-
-                            <!-- 背景卡片 -->
-                            <control type="image">
-                                <width>300</width>
-                                <height>140</height>
-                                <texture colordiffuse="33FFFFFF">colors/fm_white.png</texture>
-                                <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
-                                <bordersize>20</bordersize>
-                            </control>
-
-                            <!-- 焦点高亮层 -->
-                            <control type="image">
-                                <width>300</width>
-                                <height>140</height>
-                                <texture colordiffuse="2FFFFFFF">colors/fm_white.png</texture>
-                                <bordersize>20</bordersize>
-                                <animation effect="fade" start="0" end="100" time="200">Focus</animation>
-                                <animation effect="fade" start="100" end="0" time="200">Unfocus</animation>
-                            </control>
-
-                            <!-- 类型图标 -->
-                            <control type="image">
-                                <left>20</left>
-                                <top>45</top>
-                                <width>60</width>
-                                <height>60</height>
-                                <texture fallback="fm/icons/video.png">$INFO[ListItem.Icon]</texture>
-                                <aspectratio>keep</aspectratio>
-                            </control>
-
-                            <!-- 类型文字 -->
-                            <control type="textbox">
-                                <left>95</left>
-                                <top>45</top>
-                                <width>190</width>
-                                <height>70</height>
-                                <label>$INFO[ListItem.Label]</label>
-                                <font>font13</font>
-                                <textcolor>FFFFFFFF</textcolor>
-                                <shadowcolor>text_shadow</shadowcolor>
-                                <align>left</align>
-                                <aligny>center</aligny>
-                            </control>
-                        </control>
-                    </focusedlayout>
-
-                    <!-- 内容项 -->
-                    <content>
-                        <item id="6001">
-                            <label>$ADDON[plugin.video.filteredmovies 32147]</label>
-                            <icon>fm/icons/search.png</icon>
-                            <onclick>RunScript(plugin.video.filteredmovies,mode=launch_search_movie)</onclick>
-                        </item>
-                        <item id="6002">
-                            <label>$ADDON[plugin.video.filteredmovies 32148]</label>
-                            <icon>fm/icons/filter.png</icon>
-                            <onclick>RunScript(plugin.video.filteredmovies,mode=launch_all_movie)</onclick>
-                        </item>
-                        <item id="6003">
-                            <label>$ADDON[plugin.video.filteredmovies 32149]</label>
-                            <icon>fm/icons/robot.png</icon>
-                            <onclick>RunAddon(script.ai.movie.scanner)</onclick>
-                        </item>
-                        <item id="6004">
-                            <label>$ADDON[plugin.video.filteredmovies 32150]</label>
-                            <icon>fm/icons/settings.png</icon>
-                            <onclick>Addon.OpenSettings(plugin.video.filteredmovies)</onclick>
-                        </item>
-                    </content>
-                </control>
-            </control>
             <!-- 继续观看标题 -->
             <control type="group" id="801">
+            <visible>String.IsEqual(Window(Home).Property(MFG.HasContinueWatching),true)</visible>
                 <control type="label">
                     <left>50</left>
                     <top>180</top>
@@ -595,6 +462,7 @@
 
             <!-- 最近加入电影列表 -->
             <control type="group" id="803">
+            <visible>String.IsEqual(Window(Home).Property(MFG.HasRecentMovies),true)</visible>
                 <control type="label">
                         <left>50</left>
                         <top>980</top>
@@ -863,6 +731,7 @@
 
             <!-- 最近加入电视剧列表 -->
             <control type="group" id="804">
+            <visible>String.IsEqual(Window(Home).Property(MFG.HasRecentTVShows),true)</visible>
                 <control type="label">
                         <left>50</left>
                         <top>1580</top>
@@ -1130,6 +999,7 @@
 
             <!-- 最近加入演唱会列表 -->
             <control type="group" id="805">
+            <visible>String.IsEqual(Window(Home).Property(MFG.HasRecentConcerts),true)</visible>
                 <control type="label">
                         <left>50</left>
                         <top>2180</top>
@@ -1398,6 +1268,7 @@
 
             <!-- 最近加入纪录片列表 -->
             <control type="group" id="806">
+            <visible>String.IsEqual(Window(Home).Property(MFG.HasRecentDocs),true)</visible>
                 <control type="label">
                         <left>50</left>
                         <top>2780</top>
@@ -1665,6 +1536,7 @@
 
             <!-- 最近加入电影集列表 -->
             <control type="group" id="807">
+            <visible>String.IsEqual(Window(Home).Property(MFG.HasRecentSets),true)</visible>
                 <control type="label">
                         <left>50</left>
                         <top>3380</top>
@@ -1962,5 +1834,146 @@
                 <onfocus condition="Integer.IsEqual(Container(6050).CurrentItem,9)">SetFocus(3001)</onfocus>
             </control>
         </control>
-    </controls>
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>100%</width>
+            <height>175</height>
+            <texture colordiffuse="E6141414">colors/fm_white.png</texture>
+        </control>
+<control type="group" id="800">
+                <left>30</left>
+                <top>30</top>
+                <width>1820</width>
+                <height>200</height>
+
+                <!-- 横向搜索 筛选面板 -->
+                <control type="panel" id="1001">
+                    <left>0</left>
+                    <top>0</top>
+                    <width>1820</width>
+                    <height>200</height>
+                    <orientation>horizontal</orientation>
+                    <scrolltime tween="cubic" easing="out">500</scrolltime>
+                    <onup>1001</onup>
+                    <ondown>1002</ondown>
+                    <preloaditems>2</preloaditems>
+
+                    <!-- ========== 普通状态布局 ========== -->
+                    <itemlayout width="310" height="160">
+                        <control type="group">
+                            <left>0</left>
+
+                            <!-- 背景卡片 -->
+                            <control type="image">
+                                <width>300</width>
+                                <height>140</height>
+                                <texture border="20" colordiffuse="1FFFFFFF">fm/box.png</texture>
+                                <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
+                                <bordersize>20</bordersize>
+                            </control>
+
+                            <!-- 类型图标 -->
+                            <control type="image">
+                                <left>20</left>
+                                <top>45</top>
+                                <width>60</width>
+                                <height>60</height>
+                                <texture fallback="fm/icons/video.png">$INFO[ListItem.Icon]</texture>
+                                <aspectratio>keep</aspectratio>
+                            </control>
+
+                            <!-- 类型文字 -->
+                            <control type="textbox">
+                                <left>95</left>
+                                <top>45</top>
+                                <width>190</width>
+                                <height>70</height>
+                                <label>$INFO[ListItem.Label]</label>
+                                <font>font13</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <shadowcolor>text_shadow</shadowcolor>
+                                <align>left</align>
+                                <aligny>center</aligny>
+                            </control>
+                        </control>
+                    </itemlayout>
+
+                    <!-- ========== 焦点状态布局 ========== -->
+                    <focusedlayout width="310" height="160">
+                        <control type="group">
+                            <depth>DepthContentPopout</depth>
+                            <left>0</left>
+
+                            <!-- 背景卡片 -->
+                            <control type="image">
+                                <width>300</width>
+                                <height>140</height>
+                                <texture colordiffuse="33FFFFFF">colors/fm_white.png</texture>
+                                <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
+                                <bordersize>20</bordersize>
+                            </control>
+
+                            <!-- 焦点高亮层 -->
+                            <control type="image">
+                                <width>300</width>
+                                <height>140</height>
+                                <texture colordiffuse="2FFFFFFF">colors/fm_white.png</texture>
+                                <bordersize>20</bordersize>
+                                <animation effect="fade" start="0" end="100" time="200">Focus</animation>
+                                <animation effect="fade" start="100" end="0" time="200">Unfocus</animation>
+                            </control>
+
+                            <!-- 类型图标 -->
+                            <control type="image">
+                                <left>20</left>
+                                <top>45</top>
+                                <width>60</width>
+                                <height>60</height>
+                                <texture fallback="fm/icons/video.png">$INFO[ListItem.Icon]</texture>
+                                <aspectratio>keep</aspectratio>
+                            </control>
+
+                            <!-- 类型文字 -->
+                            <control type="textbox">
+                                <left>95</left>
+                                <top>45</top>
+                                <width>190</width>
+                                <height>70</height>
+                                <label>$INFO[ListItem.Label]</label>
+                                <font>font13</font>
+                                <textcolor>FFFFFFFF</textcolor>
+                                <shadowcolor>text_shadow</shadowcolor>
+                                <align>left</align>
+                                <aligny>center</aligny>
+                            </control>
+                        </control>
+                    </focusedlayout>
+
+                    <!-- 内容项 -->
+                    <content>
+                        <item id="6001">
+                            <label>$ADDON[plugin.video.filteredmovies 32147]</label>
+                            <icon>fm/icons/search.png</icon>
+                            <onclick>RunScript(plugin.video.filteredmovies,mode=launch_search_movie)</onclick>
+                        </item>
+                        <item id="6002">
+                            <label>$ADDON[plugin.video.filteredmovies 32148]</label>
+                            <icon>fm/icons/filter.png</icon>
+                            <onclick>RunScript(plugin.video.filteredmovies,mode=launch_all_movie)</onclick>
+                        </item>
+                        <item id="6003">
+                            <label>$ADDON[plugin.video.filteredmovies 32149]</label>
+                            <icon>fm/icons/robot.png</icon>
+                            <onclick>RunAddon(script.ai.movie.scanner)</onclick>
+                        </item>
+                        <item id="6004">
+                            <label>$ADDON[plugin.video.filteredmovies 32150]</label>
+                            <icon>fm/icons/settings.png</icon>
+                            <onclick>Addon.OpenSettings(plugin.video.filteredmovies)</onclick>
+                        </item>
+                    </content>
+                </control>
+            </control>
+                </controls>
 </window>

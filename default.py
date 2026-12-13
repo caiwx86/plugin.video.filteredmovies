@@ -648,6 +648,26 @@ def set_home_background(image):
         xbmc.executebuiltin('Skin.SetString(CustomHomeBackground,)')
         notification("背景已重置, 全局背景已恢复默认")
 
+def _set_wall_row_flags():
+    """开窗前计算各行是否有内容，供窗口隐藏空行。
+
+    隐藏的容器不会再加载，所以必须在窗口打开前把结果算好写进属性。
+    """
+    try:
+        access = library_access.get_access()
+        home = xbmcgui.Window(10000)
+        home.setProperty("MFG.HasContinueWatching",
+                         "true" if wall.continue_watching(access, 1) else "false")
+        for kind, prop in (("movie", "MFG.HasRecentMovies"),
+                           ("tvshow", "MFG.HasRecentTVShows"),
+                           ("concert", "MFG.HasRecentConcerts"),
+                           ("documentary", "MFG.HasRecentDocs"),
+                           ("set", "MFG.HasRecentSets")):
+            home.setProperty(prop, "true" if wall.recently_added(access, kind, 1) else "false")
+    except Exception as error:
+        log(f"Wall row availability failed: {error}")
+
+
 def _open_wall_window(xml_file, prefetch=True, query=None):
     """打开海报墙窗口（5111 首页 / 5112 全部 / 5113 搜索 / 5114 类型页）。"""
     home = xbmcgui.Window(10000)
@@ -714,6 +734,7 @@ def launch_t9():
         if os.path.exists(horizon_xml_path):
             xml_file = horizon_xml
 
+    _set_wall_row_flags()
     _open_wall_window(xml_file)
 
 

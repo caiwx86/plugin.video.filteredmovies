@@ -56,7 +56,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.1013)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -71,7 +71,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.1015)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -86,7 +86,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.1014)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -101,7 +101,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.1011)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -116,7 +116,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.1012)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -148,7 +148,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.6001)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -165,7 +165,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.6002)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -181,7 +181,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.6003)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -197,7 +197,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.6004)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -213,7 +213,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.6005)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -229,7 +229,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.6006)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -261,7 +261,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.2001)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -278,7 +278,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.2002)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -295,7 +295,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.2003)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -314,7 +314,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.2004)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -333,7 +333,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.2005)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -350,7 +350,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.2006)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -368,7 +368,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.2007)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -385,7 +385,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.2014)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -403,7 +403,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.2008)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -421,7 +421,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.2009)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -439,7 +439,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.2010)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -457,7 +457,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.2011)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -475,7 +475,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.2012)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -493,7 +493,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.2013)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -511,7 +511,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.2015)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -541,7 +541,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.3001)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -558,7 +558,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.3002)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -575,7 +575,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.3003)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -592,7 +592,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.3004)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -610,7 +610,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.3005)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -628,7 +628,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.3006)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -645,7 +645,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.3007)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -663,7 +663,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.3008)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -681,7 +681,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.3009)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -698,7 +698,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.3010)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -715,7 +715,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.3011)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -733,7 +733,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.3012)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -752,7 +752,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.3014)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -770,7 +770,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.3015)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -788,7 +788,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.3013)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -819,7 +819,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.4001)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -835,7 +835,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.4002)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -851,7 +851,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.4003)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -867,7 +867,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.4004)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -883,7 +883,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.4005)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -899,7 +899,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.4006)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -915,7 +915,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.4007)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -931,7 +931,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.4008)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -947,7 +947,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.4009)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -963,7 +963,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.4010)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -994,7 +994,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.5001)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -1010,7 +1010,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.5002)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -1026,7 +1026,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.5003)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -1042,7 +1042,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.5004)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -1058,7 +1058,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.5005)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
@@ -1074,7 +1074,7 @@
                         <font>font13</font>
                         <textcolor>$INFO[Window(Home).Property(MFG.FilterColor.5006)]</textcolor>
                         <focusedcolor>$INFO[Window(Home).Property(MFG.FocusColor)]</focusedcolor>
-                        <texturefocus></texturefocus>
+                        <texturefocus border="4" colordiffuse="33FFFFFF">fm/box.png</texturefocus>
                         <texturenofocus></texturenofocus>
                         <textoffsetx>5</textoffsetx>
                         <align>left</align>
