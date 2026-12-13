@@ -210,17 +210,17 @@
             </animation>
             <scrolltime>200</scrolltime>
             <!-- 每个格子的高度拉高一点，给标题留空间 -->
-            <itemlayout width="235" height="400">
+            <itemlayout width="310" height="511">
                 <control type="group">
-                    <width>235</width>
-                    <height>387</height>
+                    <width>310</width>
+                    <height>511</height>
                     <!-- Fuse 2 Version (Rounded) -->
                     <control type="image">
                         <visible>String.IsEqual(Window(Home).Property(MFG.UseRounded),true)</visible>
-                        <left>8</left>
-                        <top>1</top>
-                        <width>220</width>
-                        <height>330</height>
+                        <left>10</left>
+                        <top>0</top>
+                        <width>290</width>
+                        <height>435</height>
                         <texture diffuse="diffuse/poster_mask_round.png">$INFO[ListItem.Art(thumb)]</texture>
                         <aspectratio scalediffuse="false">scale</aspectratio>
                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
@@ -229,10 +229,10 @@
                     <!-- Default Version (Square) -->
                     <control type="image">
                         <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true)</visible>
-                        <left>8</left>
-                        <top>1</top>
-                        <width>220</width>
-                        <height>330</height>
+                        <left>10</left>
+                        <top>0</top>
+                        <width>290</width>
+                        <height>435</height>
                         <texture>$INFO[ListItem.Art(thumb)]</texture>
                         <aspectratio>scale</aspectratio>
                         <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
@@ -241,10 +241,10 @@
                     <!-- 观看进度条 (Fuse 2 Version) -->
                     <control type="progress">
                         <visible>String.IsEqual(Window(Home).Property(MFG.UseRounded),true) + Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
-                        <left>30</left>
-                        <top>307</top>
-                        <width>174</width>
-                        <height>4</height>
+                        <left>40</left>
+                        <top>405</top>
+                        <width>230</width>
+                        <height>5</height>
                         <info>ListItem.Property(SkinPercentPlayed)</info>
                         <texturebg colordiffuse="20FFFFFF">colors/fm_white.png</texturebg>
                         <lefttexture></lefttexture>
@@ -254,10 +254,10 @@
                     <!-- 观看进度条 (Default Version) -->
                     <control type="progress">
                         <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true) + Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
-                        <left>23</left>
-                        <top>311</top>
-                        <width>190</width>
-                        <height>4</height>
+                        <left>30</left>
+                        <top>410</top>
+                        <width>250</width>
+                        <height>5</height>
                         <info>ListItem.Property(SkinPercentPlayed)</info>
                         <texturebg colordiffuse="20FFFFFF">colors/fm_white.png</texturebg>
                         <lefttexture></lefttexture>
@@ -265,10 +265,10 @@
                         <righttexture></righttexture>
                     </control>
                     <control type="label">
-                        <left>1</left>
-                        <top>372</top>
-                        <width>235</width>
-                        <height>22</height>
+                        <left>0</left>
+                        <top>456</top>
+                        <width>310</width>
+                        <height>30</height>
                         <align>center</align>
                         <aligny>center</aligny>
                         <font>font10</font>
@@ -278,28 +278,28 @@
                     </control>
                     <!-- Watched Icon -->
                     <control type="image">
-                        <left>158</left>
-                        <top>287</top>
-                        <width>20</width>
-                        <height>20</height>
+                        <left>208</left>
+                        <top>378</top>
+                        <width>26</width>
+                        <height>26</height>
                         <texture>common/rounded_watched.png</texture>
                         <visible>String.IsEqual(Window(Home).Property(MFG.UseRounded),true) + Integer.IsGreater(ListItem.PlayCount,0) + !Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
                     </control>
                     <control type="image">
-                        <left>156</left>
-                        <top>285</top>
-                        <width>23</width>
-                        <height>23</height>
+                        <left>206</left>
+                        <top>376</top>
+                        <width>30</width>
+                        <height>30</height>
                         <texture>common/watched.png</texture>
                         <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true) + Integer.IsGreater(ListItem.PlayCount,0) + !Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
                     </control>
 
                     <!-- Rating -->
                     <control type="label">
-                        <left>10</left>
-                        <top>280</top>
-                        <width>197</width>
-                        <height>30</height>
+                        <left>13</left>
+                        <top>370</top>
+                        <width>260</width>
+                        <height>40</height>
                         <align>right</align>
                         <aligny>center</aligny>
                         <font>font12</font>
@@ -308,9 +308,9 @@
                         <visible>!String.IsEmpty(ListItem.Rating)</visible>
                     </control>
                     <control type="label">
-                        <top>334</top>
-                        <width>235</width>
-                        <height>34</height>
+                        <top>415</top>
+                        <width>310</width>
+                        <height>40</height>
                         <align>center</align>
                         <aligny>top</aligny>
                         <wrapmultiline>true</wrapmultiline>
@@ -322,10 +322,10 @@
 
                     <!-- Media Type Icon: Movie -->
                     <control type="image">
-                        <left>23</left>
-                        <top>282</top>
-                        <width>30</width>
-                        <height>30</height>
+                        <left>30</left>
+                        <top>372</top>
+                        <width>40</width>
+                        <height>40</height>
                         <texture>common/film.png</texture>
                         <animation type="Visible" reversible="false">
                             <effect type="fade" start="0" end="100" time="0" delay="100" />
@@ -337,10 +337,10 @@
                     </control>
                     <!-- Media Type Icon: TVShow -->
                     <control type="image">
-                        <left>23</left>
-                        <top>282</top>
-                        <width>30</width>
-                        <height>30</height>
+                        <left>30</left>
+                        <top>372</top>
+                        <width>40</width>
+                        <height>40</height>
                         <texture>common/tv.png</texture>
                         <animation type="Visible" reversible="false">
                             <effect type="fade" start="0" end="100" time="0" delay="100" />
@@ -353,10 +353,10 @@
 
                 </control>
             </itemlayout>
-            <focusedlayout width="235" height="400">
+            <focusedlayout width="310" height="511">
                 <control type="group">
-                                <width>235</width>
-                    <height>387</height>
+                                <width>310</width>
+                    <height>511</height>
                     <control type="group">
                         <!-- Fuse 2 Version (Rounded) -->
                         <control type="group">
@@ -366,20 +366,20 @@
                                 <animation type="Unfocus">
                                     <effect type="fade" start="100" end="0" time="0" />
                                 </animation>
-                                <left>5</left>
-                                <top>-2</top>
-                                <width>226</width>
-                                <height>336</height>
+                                <left>6</left>
+                                <top>-4</top>
+                                <width>298</width>
+                                <height>443</height>
                                 <texture diffuse="diffuse/poster_mask_round.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                                 <visible>Control.HasFocus(9999)</visible>
                             </control>
                             <control type="image">
-                                <left>8</left>
-                                <top>1</top>
-                                <width>220</width>
-                                <height>330</height>
+                                <left>10</left>
+                                <top>0</top>
+                                <width>290</width>
+                                <height>435</height>
                                 <texture diffuse="diffuse/poster_mask_round.png">$INFO[ListItem.Art(thumb)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
@@ -393,19 +393,19 @@
                                 <animation type="Unfocus">
                                     <effect type="fade" start="100" end="0" time="0" />
                                 </animation>
-                                <left>5</left>
-                                <top>-2</top>
-                                <width>226</width>
-                                <height>336</height>
+                                <left>6</left>
+                                <top>-4</top>
+                                <width>298</width>
+                                <height>443</height>
                                 <texture diffuse="fm/poster_mask.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                             </control>
                             <control type="image">
-                                <left>8</left>
-                                <top>1</top>
-                                <width>220</width>
-                                <height>330</height>
+                                <left>10</left>
+                                <top>0</top>
+                                <width>290</width>
+                                <height>435</height>
                                 <texture>$INFO[ListItem.Art(thumb)]</texture>
                                 <aspectratio>scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
@@ -416,10 +416,10 @@
                     <!-- 观看进度条 (Fuse 2 Version) -->
                     <control type="progress">
                         <visible>String.IsEqual(Window(Home).Property(MFG.UseRounded),true) + Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
-                        <left>30</left>
-                        <top>307</top>
-                        <width>174</width>
-                        <height>4</height>
+                        <left>40</left>
+                        <top>405</top>
+                        <width>230</width>
+                        <height>5</height>
                         <info>ListItem.Property(SkinPercentPlayed)</info>
                         <texturebg colordiffuse="20FFFFFF">colors/fm_white.png</texturebg>
                         <lefttexture></lefttexture>
@@ -429,10 +429,10 @@
                     <!-- 观看进度条 (Default Version) -->
                     <control type="progress">
                         <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true) + Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
-                        <left>23</left>
-                        <top>311</top>
-                        <width>190</width>
-                        <height>4</height>
+                        <left>30</left>
+                        <top>410</top>
+                        <width>250</width>
+                        <height>5</height>
                         <info>ListItem.Property(SkinPercentPlayed)</info>
                         <texturebg colordiffuse="20FFFFFF">colors/fm_white.png</texturebg>
                         <lefttexture></lefttexture>
@@ -440,10 +440,10 @@
                         <righttexture></righttexture>
                     </control>
                     <control type="label">
-                        <left>1</left>
-                        <top>372</top>
-                        <width>235</width>
-                        <height>22</height>
+                        <left>0</left>
+                        <top>456</top>
+                        <width>310</width>
+                        <height>30</height>
                         <align>center</align>
                         <aligny>center</aligny>
                         <font>font10</font>
@@ -453,28 +453,28 @@
                     </control>
                     <!-- Watched Icon -->
                     <control type="image">
-                        <left>158</left>
-                        <top>287</top>
-                        <width>20</width>
-                        <height>20</height>
+                        <left>208</left>
+                        <top>378</top>
+                        <width>26</width>
+                        <height>26</height>
                         <texture>common/rounded_watched.png</texture>
                         <visible>String.IsEqual(Window(Home).Property(MFG.UseRounded),true) + Integer.IsGreater(ListItem.PlayCount,0) + !Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
                     </control>
                     <control type="image">
-                        <left>156</left>
-                        <top>285</top>
-                        <width>23</width>
-                        <height>23</height>
+                        <left>206</left>
+                        <top>376</top>
+                        <width>30</width>
+                        <height>30</height>
                         <texture>common/watched.png</texture>
                         <visible>!String.IsEqual(Window(Home).Property(MFG.UseRounded),true) + Integer.IsGreater(ListItem.PlayCount,0) + !Integer.IsGreater(ListItem.Property(SkinPercentPlayed),0)</visible>
                     </control>
 
                     <!-- Rating -->
                     <control type="label">
-                        <left>10</left>
-                        <top>280</top>
-                        <width>197</width>
-                        <height>30</height>
+                        <left>13</left>
+                        <top>370</top>
+                        <width>260</width>
+                        <height>40</height>
                         <align>right</align>
                         <aligny>center</aligny>
                         <font>font12</font>
@@ -483,9 +483,9 @@
                         <visible>!String.IsEmpty(ListItem.Rating)</visible>
                     </control>
                     <control type="label">
-                        <top>334</top>
-                        <width>235</width>
-                        <height>34</height>
+                        <top>415</top>
+                        <width>310</width>
+                        <height>40</height>
                         <align>center</align>
                         <aligny>top</aligny>
                         <wrapmultiline>true</wrapmultiline>
@@ -497,10 +497,10 @@
 
                     <!-- Media Type Icon: Movie -->
                     <control type="image">
-                        <left>23</left>
-                        <top>282</top>
-                        <width>30</width>
-                        <height>30</height>
+                        <left>30</left>
+                        <top>372</top>
+                        <width>40</width>
+                        <height>40</height>
                         <texture>common/film.png</texture>
                         <animation type="Visible" reversible="false">
                             <effect type="fade" start="0" end="100" time="0" delay="100" />
@@ -512,10 +512,10 @@
                     </control>
                     <!-- Media Type Icon: TVShow -->
                     <control type="image">
-                        <left>23</left>
-                        <top>282</top>
-                        <width>30</width>
-                        <height>30</height>
+                        <left>30</left>
+                        <top>372</top>
+                        <width>40</width>
+                        <height>40</height>
                         <texture>common/tv.png</texture>
                         <animation type="Visible" reversible="false">
                             <effect type="fade" start="0" end="100" time="0" delay="100" />

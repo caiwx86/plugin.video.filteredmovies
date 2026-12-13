@@ -74,7 +74,7 @@
                     <preloaditems>2</preloaditems>
 
                     <!-- ========== 普通状态布局 ========== -->
-                    <itemlayout width="250" height="120">
+                    <itemlayout width="260" height="120">
                         <control type="group">
                             <left>0</left>
 
@@ -112,8 +112,10 @@
                     </itemlayout>
 
                     <!-- ========== 焦点状态布局 ========== -->
-                    <focusedlayout width="250" height="120">
+                    <focusedlayout width="260" height="120">
                         <control type="group">
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
                                                 <left>0</left>
 
                             <!-- 焦点动画：放大到115% -->
@@ -219,14 +221,14 @@
                     <!-- ==================== 未选中布局 ==================== -->
                     <!-- 每个海报宽度 310，高度 520 -->
                     
-                    <itemlayout width="248" height="430">
+                    <itemlayout width="270" height="430">
                         <control type="group">
-                            <width>240</width>
+                            <width>250</width>
                             <height>430</height>
                             <!-- 方角海报 -->
         
                             <control type="image">
-                                <left>5</left>
+                                <left>10</left>
                                 <top>0</top>
                                 <width>230</width>
                                 <height>345</height>
@@ -236,7 +238,7 @@
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                             </control>
 <control type="label">
-                                <left>160</left>
+                                <left>155</left>
                                 <top>10</top>
                                 <width>65</width>
                                 <height>30</height>
@@ -337,9 +339,11 @@
         
                     <!-- ==================== 选中布局 ==================== -->
                     <!-- 选中时放大到 110% -->
-                    <focusedlayout width="248" height="430">
+                    <focusedlayout width="270" height="430">
                         <control type="group">
-                                                <width>240</width>
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                                                <width>250</width>
                             <height>430</height>
         
                             <!-- 焦点动画：放大 -->
@@ -352,7 +356,7 @@
                                         <animation type="Unfocus">
                                             <effect type="fade" start="100" end="0" time="0" />
                                         </animation>
-                                        <left>1</left>
+                                        <left>6</left>
                                         <top>-4</top>
                                         <width>238</width>
                                         <height>353</height>
@@ -363,7 +367,7 @@
                             </control>
                                     
                                     <control type="image">
-                                        <left>5</left>
+                                        <left>10</left>
                                         <top>0</top>
                                         <width>230</width>
                                         <height>345</height>
@@ -371,7 +375,7 @@
                                         <aspectratio scalediffuse="false">scale</aspectratio>
                                     </control>
                                     <control type="label">
-                                        <left>160</left>
+                                        <left>155</left>
                                         <top>14</top>
                                         <width>70</width>
                                         <height>30</height>
@@ -507,7 +511,7 @@
 <content>plugin://plugin.video.filteredmovies/?mode=emby_resume&amp;limit=24</content>
                     <scrolltime>200</scrolltime>
                     <preloaditems>2</preloaditems>
-                    <itemlayout width="330" height="260">
+                    <itemlayout width="340" height="260">
                         <control type="group">
                             <width>320</width>
                             <height>240</height>
@@ -545,8 +549,10 @@
                             </control>
                         </control>
                     </itemlayout>
-                    <focusedlayout width="330" height="260">
+                    <focusedlayout width="340" height="260">
                         <control type="group">
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
                             <width>320</width>
                             <height>300</height>
                             <control type="image">
@@ -621,7 +627,7 @@
                     <content>plugin://plugin.video.filteredmovies/?mode=emby_libraries</content>
                     <scrolltime>200</scrolltime>
                     <preloaditems>2</preloaditems>
-                    <itemlayout width="330" height="260">
+                    <itemlayout width="340" height="260">
                         <control type="group">
                             <width>320</width>
                             <height>240</height>
@@ -646,8 +652,10 @@
                             </control>
                         </control>
                     </itemlayout>
-                    <focusedlayout width="330" height="260">
+                    <focusedlayout width="340" height="260">
                         <control type="group">
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
                             <width>320</width>
                             <height>300</height>
                             <control type="image">
@@ -704,7 +712,7 @@
                     <preloaditems>2</preloaditems>
 
                     <!-- ========== 普通状态布局 ========== -->
-                    <itemlayout width="256" height="170">
+                    <itemlayout width="270" height="180">
                         <control type="group">
                             <left>0</left>
 
@@ -742,8 +750,10 @@
                     </itemlayout>
 
                     <!-- ========== 焦点状态布局 ========== -->
-                    <focusedlayout width="256" height="170">
+                    <focusedlayout width="270" height="180">
                         <control type="group">
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
                                                 <left>0</left>
 
                             <!-- 焦点动画：放大到115% -->
@@ -860,14 +870,14 @@
                     <!-- 每个海报宽度 310，高度 520 -->
                     <!-- ==================== "继续观看"标题 ==================== -->
                     
-                    <itemlayout width="248" height="430">
+                    <itemlayout width="270" height="430">
                         <control type="group">
-                            <width>240</width>
+                            <width>250</width>
                             <height>430</height>
                             <!-- 方角海报 -->
         
                             <control type="image">
-                                <left>5</left>
+                                <left>10</left>
                                 <top>0</top>
                                 <width>230</width>
                                 <height>345</height>
@@ -963,9 +973,11 @@
         
                     <!-- ==================== 选中布局 ==================== -->
                     <!-- 选中时放大到 110% -->
-                    <focusedlayout width="248" height="430">
+                    <focusedlayout width="270" height="430">
                         <control type="group">
-                                                <width>240</width>
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                                                <width>250</width>
                             <height>430</height>
         
                             <!-- 焦点动画：放大 -->
@@ -978,7 +990,7 @@
                                         <animation type="Unfocus">
                                             <effect type="fade" start="100" end="0" time="0" />
                                         </animation>
-                                        <left>1</left>
+                                        <left>6</left>
                                         <top>-4</top>
                                         <width>238</width>
                                         <height>353</height>
@@ -989,7 +1001,7 @@
                             </control>
                                     
                                     <control type="image">
-                                        <left>5</left>
+                                        <left>10</left>
                                         <top>0</top>
                                         <width>230</width>
                                         <height>345</height>
@@ -1122,14 +1134,14 @@
                     <!-- 每个海报宽度 310，高度 520 -->
                     <!-- ==================== "继续观看"标题 ==================== -->
                     
-                    <itemlayout width="248" height="430">
+                    <itemlayout width="270" height="430">
                         <control type="group">
-                            <width>240</width>
+                            <width>250</width>
                             <height>430</height>
                             <!-- 方角海报 -->
         
                             <control type="image">
-                                <left>5</left>
+                                <left>10</left>
                                 <top>0</top>
                                 <width>230</width>
                                 <height>345</height>
@@ -1225,9 +1237,11 @@
         
                     <!-- ==================== 选中布局 ==================== -->
                     <!-- 选中时放大到 110% -->
-                    <focusedlayout width="248" height="430">
+                    <focusedlayout width="270" height="430">
                         <control type="group">
-                                                <width>240</width>
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                                                <width>250</width>
                             <height>430</height>
         
                             <!-- 焦点动画：放大 -->
@@ -1240,7 +1254,7 @@
                                         <animation type="Unfocus">
                                             <effect type="fade" start="100" end="0" time="0" />
                                         </animation>
-                                        <left>1</left>
+                                        <left>6</left>
                                         <top>-4</top>
                                         <width>238</width>
                                         <height>353</height>
@@ -1251,7 +1265,7 @@
                             </control>
                                     
                                     <control type="image">
-                                        <left>5</left>
+                                        <left>10</left>
                                         <top>0</top>
                                         <width>230</width>
                                         <height>345</height>
@@ -1383,14 +1397,14 @@
                     <!-- 每个海报宽度 310，高度 520 -->
                     <!-- ==================== "继续观看"标题 ==================== -->
                     
-                    <itemlayout width="248" height="430">
+                    <itemlayout width="270" height="430">
                         <control type="group">
-                            <width>240</width>
+                            <width>250</width>
                             <height>430</height>
                             <!-- 方角海报 -->
         
                             <control type="image">
-                                <left>5</left>
+                                <left>10</left>
                                 <top>0</top>
                                 <width>230</width>
                                 <height>345</height>
@@ -1486,9 +1500,11 @@
         
                     <!-- ==================== 选中布局 ==================== -->
                     <!-- 选中时放大到 110% -->
-                    <focusedlayout width="248" height="430">
+                    <focusedlayout width="270" height="430">
                         <control type="group">
-                                                <width>240</width>
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                                                <width>250</width>
                             <height>430</height>
         
                             <!-- 焦点动画：放大 -->
@@ -1501,7 +1517,7 @@
                                         <animation type="Unfocus">
                                             <effect type="fade" start="100" end="0" time="0" />
                                         </animation>
-                                        <left>1</left>
+                                        <left>6</left>
                                         <top>-4</top>
                                         <width>238</width>
                                         <height>353</height>
@@ -1512,7 +1528,7 @@
                             </control>
                                     
                                     <control type="image">
-                                        <left>5</left>
+                                        <left>10</left>
                                         <top>0</top>
                                         <width>230</width>
                                         <height>345</height>
@@ -1645,14 +1661,14 @@
                     <!-- 每个海报宽度 310，高度 520 -->
                     <!-- ==================== "继续观看"标题 ==================== -->
                     
-                    <itemlayout width="248" height="430">
+                    <itemlayout width="270" height="430">
                         <control type="group">
-                            <width>240</width>
+                            <width>250</width>
                             <height>430</height>
                             <!-- 方角海报 -->
         
                             <control type="image">
-                                <left>5</left>
+                                <left>10</left>
                                 <top>0</top>
                                 <width>230</width>
                                 <height>345</height>
@@ -1748,9 +1764,11 @@
         
                     <!-- ==================== 选中布局 ==================== -->
                     <!-- 选中时放大到 110% -->
-                    <focusedlayout width="248" height="430">
+                    <focusedlayout width="270" height="430">
                         <control type="group">
-                                                <width>240</width>
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                                                <width>250</width>
                             <height>430</height>
         
                             <!-- 焦点动画：放大 -->
@@ -1763,7 +1781,7 @@
                                         <animation type="Unfocus">
                                             <effect type="fade" start="100" end="0" time="0" />
                                         </animation>
-                                        <left>1</left>
+                                        <left>6</left>
                                         <top>-4</top>
                                         <width>238</width>
                                         <height>353</height>
@@ -1774,7 +1792,7 @@
                             </control>
                                     
                                     <control type="image">
-                                        <left>5</left>
+                                        <left>10</left>
                                         <top>0</top>
                                         <width>230</width>
                                         <height>345</height>
@@ -1906,14 +1924,14 @@
                     <!-- 每个海报宽度 310，高度 520 -->
                     <!-- ==================== "继续观看"标题 ==================== -->
                     
-                    <itemlayout width="248" height="430">
+                    <itemlayout width="270" height="430">
                         <control type="group">
-                            <width>240</width>
+                            <width>250</width>
                             <height>430</height>
                             <!-- 方角海报 -->
         
                             <control type="image">
-                                <left>5</left>
+                                <left>10</left>
                                 <top>0</top>
                                 <width>230</width>
                                 <height>345</height>
@@ -2009,9 +2027,11 @@
         
                     <!-- ==================== 选中布局 ==================== -->
                     <!-- 选中时放大到 110% -->
-                    <focusedlayout width="248" height="430">
+                    <focusedlayout width="270" height="430">
                         <control type="group">
-                                                <width>240</width>
+                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
+                                                <width>250</width>
                             <height>430</height>
         
                             <!-- 焦点动画：放大 -->
@@ -2024,7 +2044,7 @@
                                         <animation type="Unfocus">
                                             <effect type="fade" start="100" end="0" time="0" />
                                         </animation>
-                                        <left>1</left>
+                                        <left>6</left>
                                         <top>-4</top>
                                         <width>238</width>
                                         <height>353</height>
@@ -2035,7 +2055,7 @@
                             </control>
                                     
                                     <control type="image">
-                                        <left>5</left>
+                                        <left>10</left>
                                         <top>0</top>
                                         <width>230</width>
                                         <height>345</height>
