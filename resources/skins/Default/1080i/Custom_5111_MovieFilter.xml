@@ -551,8 +551,6 @@
                     </itemlayout>
                     <focusedlayout width="340" height="260">
                         <control type="group">
-                            <animation type="Focus"><effect type="zoom" start="100" end="106" time="150" tween="sine" easing="inout" center="auto" /></animation>
-                            <animation type="Unfocus"><effect type="zoom" start="106" end="100" time="150" tween="sine" easing="inout" center="auto" /></animation>
                             <width>320</width>
                             <height>240</height>
                             <control type="image">
