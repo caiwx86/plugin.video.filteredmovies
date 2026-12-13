@@ -12,7 +12,7 @@
                 <top>0</top>
                 <width>480</width>
                 <height>80</height>
-                <texture>dialogs/dialog-bg-nobo.png</texture>
+                <texture border="20" colordiffuse="1FFFFFFF">fm/box.png</texture>
                 <colordiffuse>A0FFFFFF</colordiffuse>
                 <bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
                 <bordersize>20</bordersize>

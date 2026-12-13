@@ -2,15 +2,14 @@
     <defaultcontrol>1003</defaultcontrol>
     <allowoverlay>yes</allowoverlay>
     <controls>
-        <!-- Fallback background for non-standard skins -->
+        <!-- Self-contained background (no skin dependency) -->
         <control type="image">
             <left>0</left>
             <top>0</top>
             <width>100%</width>
             <height>100%</height>
-            <texture colordiffuse="FF202020">colors/fm_white.png</texture>
+            <texture>fm/bg.png</texture>
         </control>
-        <include>DefaultBackground</include>
         <control type="group" id="700">
         <!-- 背景，沿用 estuary 的默认 -->
             
@@ -72,7 +71,7 @@
                             <control type="image">
                                 <width>316</width>
                                 <height>150</height>
-                                <texture>dialogs/dialog-bg-nobo.png</texture>
+                                <texture border="20" colordiffuse="1FFFFFFF">fm/box.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                             </control>
@@ -83,7 +82,7 @@
                                 <left>0</left>
                                 <width>200</width>
                                 <height>70</height>
-                                <texture fallback="DefaultFolder.png">$INFO[ListItem.Icon]</texture>
+                                <texture fallback="fm/icons/video.png">$INFO[ListItem.Icon]</texture>
                                 <aspectratio>keep</aspectratio>
                             </control>
 
@@ -94,7 +93,7 @@
                                 <width>240</width>
                                 <height>70</height>
                                 <label>$INFO[ListItem.Label]</label>
-                                <font>font25_narrow</font>
+                                <font>font13</font>
                                 <textcolor>FFFFFFFF</textcolor>
                                 <shadowcolor>text_shadow</shadowcolor>
                                 <align>center</align>
@@ -130,7 +129,7 @@
                             <control type="image">
                                 <width>316</width>
                                 <height>150</height>
-                                <texture colordiffuse="button_focus">colors/grey.png</texture>
+                                <texture colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                 <bordersize>20</bordersize>
                                 <animation effect="fade" start="0" end="100" time="200">Focus</animation>
                                 <animation effect="fade" start="100" end="0" time="200">Unfocus</animation>
@@ -142,7 +141,7 @@
                                 <left>0</left>
                                 <width>200</width>
                                 <height>70</height>
-                                <texture fallback="DefaultFolder.png">$INFO[ListItem.Icon]</texture>
+                                <texture fallback="fm/icons/video.png">$INFO[ListItem.Icon]</texture>
                                 <aspectratio>keep</aspectratio>
                             </control>
 
@@ -153,7 +152,7 @@
                                 <width>240</width>
                                 <height>70</height>
                                 <label>$INFO[ListItem.Label]</label>
-                                <font>font25_narrow</font>
+                                <font>font13</font>
                                 <textcolor>FFFFFFFF</textcolor>
                                 <shadowcolor>text_shadow</shadowcolor>
                                 <align>center</align>
@@ -166,22 +165,22 @@
                     <content>
                         <item id="6001">
                             <label>$ADDON[plugin.video.filteredmovies 32147]</label>
-                            <icon>DefaultMusicSearch.png</icon>
+                            <icon>fm/icons/search.png</icon>
                             <onclick>RunScript(plugin.video.filteredmovies,mode=launch_search_movie)</onclick>
                         </item>
                         <item id="6002">
                             <label>$ADDON[plugin.video.filteredmovies 32148]</label>
-                            <icon>DefaultProgram.png</icon>
+                            <icon>fm/icons/filter.png</icon>
                             <onclick>RunScript(plugin.video.filteredmovies,mode=launch_all_movie)</onclick>
                         </item>
                         <item id="6003">
                             <label>$ADDON[plugin.video.filteredmovies 32149]</label>
-                            <icon>DefaultPlaylist.png</icon>
+                            <icon>fm/icons/robot.png</icon>
                             <onclick>RunAddon(script.ai.movie.scanner)</onclick>
                         </item>
                         <item id="6004">
                             <label>$ADDON[plugin.video.filteredmovies 32150]</label>
-                            <icon>DefaultAddonService.png</icon>
+                            <icon>fm/icons/settings.png</icon>
                             <onclick>Addon.OpenSettings(plugin.video.filteredmovies)</onclick>
                         </item>
                     </content>
@@ -194,7 +193,7 @@
                     <top>180</top>
                     <width>900</width>
                     <height>40</height>
-                    <font>font13_title</font>
+                    <font>font14</font>
                     <textcolor>FFFFFFFF</textcolor>
                     <label>$ADDON[plugin.video.filteredmovies 32151]</label>
                 </control>
@@ -227,8 +226,8 @@
                                 <top>0</top>
                                 <width>290</width>
                                 <height>435</height>
-                                <texture fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <texture diffuse="fm/poster_mask.png" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                             </control>
@@ -357,8 +356,8 @@
                                         <top>0</top>
                                         <width>290</width>
                                         <height>435</height>
-                                        <texture fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
-                                        <aspectratio>scale</aspectratio>
+                                        <texture diffuse="fm/poster_mask.png" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(thumb)]</texture>
+                                        <aspectratio scalediffuse="false">scale</aspectratio>
                                         <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
                                     </control>
@@ -483,7 +482,7 @@
                             <control type="image">
                                 <width>316</width>
                                 <height>200</height>
-                                <texture>dialogs/dialog-bg-nobo.png</texture>
+                                <texture border="20" colordiffuse="1FFFFFFF">fm/box.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                             </control>
@@ -494,7 +493,7 @@
                                 <left>58</left>
                                 <width>200</width>
                                 <height>120</height>
-                                <texture fallback="DefaultFolder.png">$INFO[ListItem.Icon]</texture>
+                                <texture fallback="fm/icons/video.png">$INFO[ListItem.Icon]</texture>
                                 <aspectratio>keep</aspectratio>
                             </control>
 
@@ -505,7 +504,7 @@
                                 <width>240</width>
                                 <height>70</height>
                                 <label>$INFO[ListItem.Label]</label>
-                                <font>font25_narrow</font>
+                                <font>font13</font>
                                 <textcolor>FFFFFFFF</textcolor>
                                 <shadowcolor>text_shadow</shadowcolor>
                                 <align>center</align>
@@ -541,7 +540,7 @@
                             <control type="image">
                                 <width>316</width>
                                 <height>200</height>
-                                <texture colordiffuse="button_focus">colors/grey.png</texture>
+                                <texture colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
                                 <bordersize>20</bordersize>
                                 <animation effect="fade" start="0" end="100" time="200">Focus</animation>
                                 <animation effect="fade" start="100" end="0" time="200">Unfocus</animation>
@@ -553,7 +552,7 @@
                                 <left>58</left>
                                 <width>200</width>
                                 <height>120</height>
-                                <texture fallback="DefaultFolder.png">$INFO[ListItem.Icon]</texture>
+                                <texture fallback="fm/icons/video.png">$INFO[ListItem.Icon]</texture>
                                 <aspectratio>keep</aspectratio>
                             </control>
 
@@ -564,7 +563,7 @@
                                 <width>240</width>
                                 <height>70</height>
                                 <label>$INFO[ListItem.Label]</label>
-                                <font>font25_narrow</font>
+                                <font>font13</font>
                                 <textcolor>FFFFFFFF</textcolor>
                                 <shadowcolor>text_shadow</shadowcolor>
                                 <align>center</align>
@@ -577,34 +576,34 @@
                     <content>
                         <item id="6001">
                             <label>$ADDON[plugin.video.filteredmovies 32152]</label>
-                            <icon>DefaultFolder.png</icon>
+                            <icon>fm/icons/video.png</icon>
                             <onclick>RunScript(plugin.video.filteredmovies,mode=launch_all_movie)</onclick>
                         </item>
                         <item id="6002">
                             <label>$ADDON[plugin.video.filteredmovies 32153]</label>
                             <onclick>RunScript(plugin.video.filteredmovies,?mode=launch_mediatype_view&amp;mediatype=movie)</onclick>
-                            <icon>DefaultAddonVideo.png</icon>
+                            <icon>fm/icons/film.png</icon>
                             <onclick>SetProperty(Return_1013,6002,Home)</onclick>
                         </item>
                         <item id="6003">
                             <label>$ADDON[plugin.video.filteredmovies 32154]</label>
                             <onclick>RunScript(plugin.video.filteredmovies,?mode=launch_mediatype_view&amp;mediatype=set)</onclick>
-                            <icon>DefaultSets.png</icon>
+                            <icon>fm/icons/sets.png</icon>
                         </item>
                         <item id="6004">
                             <label>$ADDON[plugin.video.filteredmovies 32155]</label>
                             <onclick>RunScript(plugin.video.filteredmovies,?mode=launch_mediatype_view&amp;mediatype=tvshow)</onclick>
-                            <icon>DefaultAddonPVRClient.png</icon>
+                            <icon>fm/icons/tv.png</icon>
                         </item>
                         <item id="6005">
                             <label>$ADDON[plugin.video.filteredmovies 32156]</label>
                             <onclick>RunScript(plugin.video.filteredmovies,?mode=launch_mediatype_view&amp;mediatype=concert)</onclick>
-                            <icon>DefaultPartyMode.png</icon>
+                            <icon>fm/icons/music.png</icon>
                         </item>
                         <item id="6006">
                             <label>$ADDON[plugin.video.filteredmovies 32157]</label>
                             <onclick>RunScript(plugin.video.filteredmovies,?mode=launch_mediatype_view&amp;mediatype=documentary)</onclick>
-                            <icon>DefaultAddonAudioDecoder.png</icon>
+                            <icon>fm/icons/photo-film.png</icon>
                         </item>
                     </content>
                 </control>
@@ -617,7 +616,7 @@
                         <top>980</top>
                         <width>900</width>
                         <height>40</height>
-                        <font>font13_title</font>
+                        <font>font14</font>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>$ADDON[plugin.video.filteredmovies 32158]</label>
                 </control>
@@ -650,8 +649,8 @@
                                 <top>0</top>
                                 <width>290</width>
                                 <height>435</height>
-                                <texture fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <texture diffuse="fm/poster_mask.png" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                             </control>
@@ -780,8 +779,8 @@
                                         <top>0</top>
                                         <width>290</width>
                                         <height>435</height>
-                                        <texture fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
-                                        <aspectratio>scale</aspectratio>
+                                        <texture diffuse="fm/poster_mask.png" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(thumb)]</texture>
+                                        <aspectratio scalediffuse="false">scale</aspectratio>
                                         <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
                                     </control>
@@ -885,7 +884,7 @@
                         <top>1580</top>
                         <width>900</width>
                         <height>40</height>
-                        <font>font13_title</font>
+                        <font>font14</font>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>$ADDON[plugin.video.filteredmovies 32159]</label>
                 </control>
@@ -918,8 +917,8 @@
                                 <top>0</top>
                                 <width>290</width>
                                 <height>435</height>
-                                <texture fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <texture diffuse="fm/poster_mask.png" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                             </control>
@@ -1048,8 +1047,8 @@
                                         <top>0</top>
                                         <width>290</width>
                                         <height>435</height>
-                                        <texture fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
-                                        <aspectratio>scale</aspectratio>
+                                        <texture diffuse="fm/poster_mask.png" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(thumb)]</texture>
+                                        <aspectratio scalediffuse="false">scale</aspectratio>
                                         <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
                                     </control>
@@ -1152,7 +1151,7 @@
                         <top>2180</top>
                         <width>900</width>
                         <height>40</height>
-                        <font>font13_title</font>
+                        <font>font14</font>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>$ADDON[plugin.video.filteredmovies 32160]</label>
                 </control>
@@ -1185,8 +1184,8 @@
                                 <top>0</top>
                                 <width>290</width>
                                 <height>435</height>
-                                <texture fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <texture diffuse="fm/poster_mask.png" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                             </control>
@@ -1315,8 +1314,8 @@
                                         <top>0</top>
                                         <width>290</width>
                                         <height>435</height>
-                                        <texture fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
-                                        <aspectratio>scale</aspectratio>
+                                        <texture diffuse="fm/poster_mask.png" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(thumb)]</texture>
+                                        <aspectratio scalediffuse="false">scale</aspectratio>
                                         <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
                                     </control>
@@ -1420,7 +1419,7 @@
                         <top>2780</top>
                         <width>900</width>
                         <height>40</height>
-                        <font>font13_title</font>
+                        <font>font14</font>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>$ADDON[plugin.video.filteredmovies 32161]</label>
                 </control>
@@ -1453,8 +1452,8 @@
                                 <top>0</top>
                                 <width>290</width>
                                 <height>435</height>
-                                <texture fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <texture diffuse="fm/poster_mask.png" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                             </control>
@@ -1583,8 +1582,8 @@
                                         <top>0</top>
                                         <width>290</width>
                                         <height>435</height>
-                                        <texture fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
-                                        <aspectratio>scale</aspectratio>
+                                        <texture diffuse="fm/poster_mask.png" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(thumb)]</texture>
+                                        <aspectratio scalediffuse="false">scale</aspectratio>
                                         <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
                                     </control>
@@ -1687,7 +1686,7 @@
                         <top>3380</top>
                         <width>900</width>
                         <height>40</height>
-                        <font>font13_title</font>
+                        <font>font14</font>
                         <textcolor>FFFFFFFF</textcolor>
                         <label>$ADDON[plugin.video.filteredmovies 32162]</label>
                 </control>
@@ -1720,8 +1719,8 @@
                                 <top>0</top>
                                 <width>290</width>
                                 <height>435</height>
-                                <texture fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
-                                <aspectratio>scale</aspectratio>
+                                <texture diffuse="fm/poster_mask.png" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(thumb)]</texture>
+                                <aspectratio scalediffuse="false">scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                             </control>
@@ -1850,8 +1849,8 @@
                                         <top>0</top>
                                         <width>290</width>
                                         <height>435</height>
-                                        <texture fallback="DefaultVideoCover.png">$INFO[ListItem.Art(thumb)]</texture>
-                                        <aspectratio>scale</aspectratio>
+                                        <texture diffuse="fm/poster_mask.png" fallback="fm/fallback_poster.png">$INFO[ListItem.Art(thumb)]</texture>
+                                        <aspectratio scalediffuse="false">scale</aspectratio>
                                         <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                         <bordersize>20</bordersize>
                                     </control>

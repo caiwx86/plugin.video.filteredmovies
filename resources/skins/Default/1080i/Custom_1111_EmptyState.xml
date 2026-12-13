@@ -1,20 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window id="1111">
 	<defaultcontrol>9000</defaultcontrol>
-	<backgroundcolor>background</backgroundcolor>
+	<backgroundcolor>FF101010</backgroundcolor>
 	<controls>
-		<include>DefaultBackground</include>
-		<control type="multiimage">
-			<depth>DepthBackground</depth>
-			<include>FullScreenDimensions</include>
-			<aspectratio>scale</aspectratio>
-			<fadetime>600</fadetime>
-			<animation effect="zoom" center="auto" end="102,102" time="0" condition="Integer.IsGreater(System.StereoscopicMode,0)">conditional</animation>
-			<animation effect="fade" start="0" end="100" time="400">WindowOpen</animation>
-			<animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
-			<animation effect="fade" time="400">VisibleChange</animation>
-			<imagepath background="true" colordiffuse="bg_overlay">$VAR[HomeFanartVar]</imagepath>
-			<visible>!Player.HasMedia</visible>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>100%</width>
+			<height>100%</height>
+			<texture>fm/bg.png</texture>
 		</control>
 		<control type="group">
 			<control type="group" id="9000">
@@ -51,7 +45,7 @@
 									<textoffsetx>40</textoffsetx>
 									<onclick>RunAddon(script.ai.movie.scanner)</onclick>
 									<align>center</align>
-									<texturefocus border="23" colordiffuse="button_focus">buttons/dialogbutton-fo.png</texturefocus>
+									<texturefocus border="23" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">buttons/dialogbutton-fo.png</texturefocus>
 									<texturenofocus border="40">buttons/dialogbutton-nofo.png</texturenofocus>
 								</control>
 							</control>

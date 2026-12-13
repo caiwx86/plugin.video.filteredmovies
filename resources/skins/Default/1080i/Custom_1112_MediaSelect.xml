@@ -179,7 +179,7 @@
                 <top>45</top>
                 <width>342</width>
                 <height>3</height>
-                <texture colordiffuse="FFEB9E17">colors/fm_white.png</texture>
+                <texture colordiffuse="FF607D8B">colors/fm_white.png</texture>
             </control>
             <control type="image">
                 <visible>String.IsEqual(Window(Home).Property(MFG.SelectorTab),audio)</visible>
@@ -187,7 +187,7 @@
                 <top>45</top>
                 <width>342</width>
                 <height>3</height>
-                <texture colordiffuse="FFEB9E17">colors/fm_white.png</texture>
+                <texture colordiffuse="FF607D8B">colors/fm_white.png</texture>
             </control>
             <!-- Tab 底部分隔线 -->
             <control type="image">
@@ -261,7 +261,7 @@
                             <height>50</height>
                             <label>$INFO[ListItem.Property(SubLanguage)]</label>
                             <aligny>center</aligny>
-                            <textcolor>FFEB9E17</textcolor>
+                            <textcolor>FF607D8B</textcolor>
                             <visible>String.IsEqual(ListItem.Property(IsActive),true)</visible>
                         </control>
                         <!-- 普通项 name -->
@@ -283,7 +283,7 @@
                             <height>50</height>
                             <label>$INFO[ListItem.Property(SubName)]</label>
                             <aligny>center</aligny>
-                            <textcolor>FFEB9E17</textcolor>
+                            <textcolor>FF607D8B</textcolor>
                             <visible>String.IsEqual(ListItem.Property(IsActive),true)</visible>
                         </control>
                         <!-- 普通项 extra_flags -->
@@ -305,7 +305,7 @@
                             <height>50</height>
                             <label>$INFO[ListItem.Property(SubExtraFlags)]</label>
                             <aligny>center</aligny>
-                            <textcolor>FFEB9E17</textcolor>
+                            <textcolor>FF607D8B</textcolor>
                             <visible>String.IsEqual(ListItem.Property(IsActive),true)</visible>
                         </control>
                     </itemlayout>
@@ -448,7 +448,7 @@
                             <height>50</height>
                             <label>$INFO[ListItem.Property(AudioLanguageAndName)]</label>
                             <aligny>center</aligny>
-                            <textcolor>FFEB9E17</textcolor>
+                            <textcolor>FF607D8B</textcolor>
                             <visible>String.IsEqual(ListItem.Property(IsActive),true)</visible>
                         </control>
                         <!-- 普通项 codec -->
@@ -470,7 +470,7 @@
                             <height>50</height>
                             <label>$INFO[ListItem.Property(AudioCodec)]</label>
                             <aligny>center</aligny>
-                            <textcolor>FFEB9E17</textcolor>
+                            <textcolor>FF607D8B</textcolor>
                             <visible>String.IsEqual(ListItem.Property(IsActive),true)</visible>
                         </control>
                         <!-- 普通项 code_info -->
@@ -492,7 +492,7 @@
                             <height>50</height>
                             <label>$INFO[ListItem.Property(AudioCodeInfo)]</label>
                             <aligny>center</aligny>
-                            <textcolor>FFEB9E17</textcolor>
+                            <textcolor>FF607D8B</textcolor>
                             <visible>String.IsEqual(ListItem.Property(IsActive),true)</visible>
                         </control>
                         <!-- 普通项 channel -->
@@ -514,7 +514,7 @@
                             <height>50</height>
                             <label>$INFO[ListItem.Property(AudioChannel)]</label>
                             <aligny>center</aligny>
-                            <textcolor>FFEB9E17</textcolor>
+                            <textcolor>FF607D8B</textcolor>
                             <visible>String.IsEqual(ListItem.Property(IsActive),true)</visible>
                         </control>
                         <!-- 普通项 extra flags -->
@@ -536,7 +536,7 @@
                             <height>50</height>
                             <label>$INFO[ListItem.Property(AudioExtraFlags)]</label>
                             <aligny>center</aligny>
-                            <textcolor>FFEB9E17</textcolor>
+                            <textcolor>FF607D8B</textcolor>
                             <visible>String.IsEqual(ListItem.Property(IsActive),true)</visible>
                         </control>
                     </itemlayout>
