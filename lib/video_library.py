@@ -850,18 +850,10 @@ def create_list_item(m):
         art_dict["fanart"] = art["fanart"]
 
     if not art_dict.get("poster"):
-        fallback = {
-            "movie": "fallback_movie.png",
-            "documentary": "fallback_movie.png",
-            "tvshow": "fallback_tvshow.png",
-            "season": "fallback_tvshow.png",
-            "episode": "fallback_tvshow.png",
-        }.get(media_type)
-        if fallback:
-            path = os.path.join(ADDON_PATH, "resources", "skins", "Default",
-                                "media", "fm", fallback)
-            art_dict["poster"] = path
-            art_dict["thumb"] = path
+        # 与 CoreELEC/Estuary 主题一致：缺海报时使用同一张 DefaultVideoCover
+        cover = os.path.join(ADDON_PATH, "media", "DefaultVideoCover.png")
+        art_dict["poster"] = cover
+        art_dict["thumb"] = cover
 
     li.setArt(art_dict)
     
