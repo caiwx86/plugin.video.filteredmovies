@@ -12,7 +12,7 @@ import os
 import re
 import xml.etree.ElementTree as ET
 
-ROWS = ('808', '801', '810', '802', '803', '804', '805', '806', '807')
+ROWS = ('808', '801', '810', '802', '803', '806', '805', '807', '804')
 BASELINE = 540
 
 
@@ -111,6 +111,40 @@ def compact(addon_path, xml_name, hidden, out_name='Custom_5111_Auto.xml'):
             # 只向上滑动；行本来就在基线以上时保持原位
             offset = min(0, BASELINE - top)
             effect.set('end', '0,%d' % offset)
+
+    # 可见行上下导航重排：跳过被隐藏的行，最后一行向下循环回第一行
+    visible = [gid for gid in order if gid not in hidden]
+
+    def nav_id(gid):
+        group = groups[gid]
+        for child in group.findall('control'):
+            if child.get('type') in ('list', 'panel') and child.get('id'):
+                return child.get('id')
+        return None
+
+    def set_nav(control, tag, value):
+        node = control.find(tag)
+        if node is None:
+            node = ET.SubElement(control, tag)
+        node.text = str(value)
+
+    for index, gid in enumerate(visible):
+        control_id = nav_id(gid)
+        if not control_id:
+            continue
+        control = None
+        for child in groups[gid].findall('control'):
+            if child.get('id') == control_id:
+                control = child
+                break
+        if control is None:
+            continue
+        down_id = nav_id(visible[index + 1]) if index + 1 < len(visible) else nav_id(visible[0])
+        up_id = nav_id(visible[index - 1]) if index > 0 else '1001'
+        if down_id:
+            set_nav(control, 'ondown', down_id)
+        if up_id:
+            set_nav(control, 'onup', up_id)
 
     out_path = os.path.join(base, out_name)
     tree.write(out_path, encoding='utf-8', xml_declaration=True)
