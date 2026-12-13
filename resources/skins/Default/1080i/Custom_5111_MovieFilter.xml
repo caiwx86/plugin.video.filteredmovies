@@ -563,7 +563,7 @@
                     <width>1800</width>
                     <height>520</height>
                     <onup>1002</onup>
-                    <ondown>1009</ondown>
+                    <ondown>1003</ondown>
                     <onclick>RunScript(plugin.video.filteredmovies,?mode=play_library&amp;type=$INFO[ListItem.Property(MFG.MediaType)]&amp;id=$INFO[ListItem.Property(MFG.KodiId)])</onclick>
                     <content>plugin://plugin.video.filteredmovies/?mode=emby_resume&amp;limit=24</content>
                     <scrolltime>200</scrolltime>
@@ -676,7 +676,7 @@
                     <height>200</height>
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">500</scrolltime>
-                    <onup>1009</onup>
+                    <onup>1010</onup>
                     <ondown>1004</ondown>
                     <preloaditems>2</preloaditems>
 
