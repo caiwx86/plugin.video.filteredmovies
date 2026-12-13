@@ -72,7 +72,7 @@
                     <orientation>horizontal</orientation>
                     <scrolltime tween="cubic" easing="out">500</scrolltime>
                     <onup>1001</onup>
-                    <ondown>1002</ondown>
+                    <ondown>1009</ondown>
                     <preloaditems>2</preloaditems>
 
                     <!-- ========== 普通状态布局 ========== -->
@@ -211,7 +211,7 @@
                     <height>320</height>
                     <ondown>1002</ondown>
                     <onup>1001</onup>
-                    <onclick>RunScript(plugin.video.filteredmovies,?mode=launch_emby_library&amp;tag=$INFO[ListItem.Property(MFG.LibraryTag)]&amp;title=$INFO[ListItem.Property(MFG.LibraryTitle)])</onclick>
+                    <onclick>RunScript(plugin.video.filteredmovies,?mode=launch_emby_library&amp;tags=$INFO[ListItem.Property(MFG.LibraryTags)]&amp;title=$INFO[ListItem.Property(MFG.LibraryTitle)])</onclick>
                     <content>plugin://plugin.video.filteredmovies/?mode=emby_libraries</content>
                     <scrolltime>200</scrolltime>
                     <preloaditems>2</preloaditems>
@@ -245,20 +245,17 @@
                             <width>320</width>
                             <height>240</height>
                             <control type="image">
-                                <left>6</left>
-                                <top>-4</top>
-                                <width>308</width>
-                                <height>177</height>
-                                <texture diffuse="fm/landscape_mask.png" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
-                                <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>
-                                <bordersize>20</bordersize>
-                                <visible>Control.HasFocus(1009)</visible>
-                            </control>
-                            <control type="image">
                                 <left>10</left>
                                 <top>0</top>
                                 <width>300</width>
                                 <height>169</height>
+                                <texture border="20" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">fm/box.png</texture>
+                            </control>
+                            <control type="image">
+                                <left>12</left>
+                                <top>2</top>
+                                <width>296</width>
+                                <height>165</height>
                                 <texture diffuse="fm/landscape_mask.png" background="true" fallback="fm/fallback_landscape.png">$INFO[ListItem.Art(thumb)]</texture>
                                 <aspectratio scalediffuse="false">scale</aspectratio>
                                 <bordertexture border="21" infill="false">overlays/fm_rounded_shadow.png</bordertexture>

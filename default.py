@@ -870,6 +870,7 @@ def get_emby_libraries():
         item.setProperty('MFG.LibraryTag', library['tag'])
         item.setProperty('MFG.LibraryTitle', library['name'])
         tags = library.get('tags') or [library['tag']]
+        item.setProperty('MFG.LibraryTags', '|'.join(tags))
         url = ('plugin://plugin.video.filteredmovies/?mode=launch_emby_library'
                '&tags=%s&title=%s' % (urllib.parse.quote(json.dumps(tags)),
                                       urllib.parse.quote(library['name'])))
@@ -1471,11 +1472,14 @@ def router(paramstring):
         return
 
     if mode == "launch_emby_library":
-        raw_tags = params.get("tags") or "[]"
-        try:
-            tags = json.loads(urllib.parse.unquote(raw_tags))
-        except Exception:
-            tags = []
+        raw_tags = urllib.parse.unquote(params.get("tags") or params.get("tag") or "")
+        if raw_tags.startswith("["):
+            try:
+                tags = json.loads(raw_tags)
+            except Exception:
+                tags = []
+        else:
+            tags = [tag for tag in raw_tags.split("|") if tag]
         launch_emby_library(tags, params.get("title") or "")
         return
 
