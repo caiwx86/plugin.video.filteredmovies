@@ -875,14 +875,24 @@ def _filter_query(t9_input=""):
     filters = {}
     for group, item in filter_state.items():
         if group == 'filter.rating':
-            for obj in item:
-                val = obj['value']
-                if val:
-                    filters[f"{group}.{val}"] = True
+            for obj in item if isinstance(item, list) else []:
+                if isinstance(obj, dict) and obj.get('value'):
+                    filters[f"{group}.{obj['value']}"] = True
+            continue
+        # 兼容旧版/新版状态格式：多选组存的是 [{id, value}, ...]，单选组是 {id, value}
+        if isinstance(item, list):
+            values = [obj.get('value') for obj in item
+                      if isinstance(obj, dict) and obj.get('value')]
+            if not values:
+                continue
+            # 7bef131 的筛选层只认单值，多选状态取第一个
+            val = values[0]
+        elif isinstance(item, dict):
+            val = item.get('value')
         else:
-            val = item['value']
-            if val is not None:
-                filters[group] = val
+            continue
+        if val is not None:
+            filters[group] = val
 
     t9_value = t9_input.strip()
     if t9_value:
