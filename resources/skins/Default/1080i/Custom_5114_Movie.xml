@@ -133,7 +133,7 @@
                                 <top>-4</top>
                                 <width>298</width>
                                 <height>443</height>
-                                <texture colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">colors/fm_white.png</texture>
+                                <texture border="20" colordiffuse="$INFO[Window(Home).Property(MFG.FocusColor)]">fm/box.png</texture>
                                 <bordertexture border="21" infill="false">overlays/fm_shadow.png</bordertexture>
                                 <bordersize>20</bordersize>
                             </control>

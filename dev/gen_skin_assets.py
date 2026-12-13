@@ -92,6 +92,26 @@ def fallbacks():
     _glyph_film(d, (120, 210, 310, 402), (44, 45, 47, 255))
     img.save(os.path.join(OUT, "fallback_poster.png"))
 
+    # 类型缺省海报：电影 / 剧集
+    def _type_poster(name, drawer):
+        poster = Image.new("RGBA", (430, 612), (0, 0, 0, 0))
+        d = ImageDraw.Draw(poster)
+        d.rounded_rectangle((0, 0, 429, 611), radius=24, fill=(20, 20, 21, 255))
+        drawer(d)
+        poster.save(os.path.join(OUT, name))
+
+    def _movie_glyph(d):
+        _glyph_film(d, (120, 230, 310, 382), (52, 53, 56, 255))
+
+    def _tv_glyph(d):
+        d.rounded_rectangle((120, 220, 310, 360), radius=12, outline=(52, 53, 56, 255), width=10)
+        d.rectangle((150, 250, 280, 330), fill=(52, 53, 56, 255))
+        d.line((215, 360, 215, 392), fill=(52, 53, 56, 255), width=10)
+        d.line((170, 392, 260, 392), fill=(52, 53, 56, 255), width=10)
+
+    _type_poster("fallback_movie.png", _movie_glyph)
+    _type_poster("fallback_tvshow.png", _tv_glyph)
+
     size = (480, 270)
     img = Image.new("RGBA", size, (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
