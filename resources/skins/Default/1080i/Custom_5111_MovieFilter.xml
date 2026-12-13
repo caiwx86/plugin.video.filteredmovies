@@ -211,7 +211,7 @@
                     <left>30</left>
                     <top>240</top>
                     <width>1800</width>
-                    <height>520</height>
+                    <height>440</height>
         
                     <!-- 导航 -->
                     <oncontextmenu>RunScript(plugin.video.filteredmovies,?mode=item_menu&amp;id=$INFO[ListItem.Property(MFG.KodiId)]&amp;type=$INFO[ListItem.Property(MFG.MediaType)])</oncontextmenu>
@@ -488,7 +488,7 @@
             <control type="group" id="810">
                 <control type="label">
                     <left>50</left>
-                    <top>780</top>
+                    <top>700</top>
                     <width>900</width>
                     <height>40</height>
                     <font>font14</font>
@@ -499,9 +499,9 @@
                     <orientation>horizontal</orientation>
                     <wraparound>true</wraparound>
                     <left>30</left>
-                    <top>840</top>
+                    <top>750</top>
                     <width>1800</width>
-                    <height>320</height>
+                    <height>270</height>
                     <oncontextmenu>RunScript(plugin.video.filteredmovies,?mode=item_menu&amp;id=$INFO[ListItem.Property(MFG.KodiId)]&amp;type=$INFO[ListItem.Property(MFG.MediaType)])</oncontextmenu>
                     <ondown>1009</ondown>
                     <onup>1002</onup>
