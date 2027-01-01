@@ -61,7 +61,9 @@ def get_current_tvshow_info():
             item = result['item']
             tvshow_id = item.get('tvshowid')
             show_title = item.get('showtitle')
-            season = item.get('season', -1)
+            season = item.get('season')
+            if season is None:
+                season = -1
             
             # 1. 优先使用已刮削的剧集信息
             if tvshow_id and tvshow_id != -1 and show_title:
@@ -212,10 +214,9 @@ def record_skip_point():
         if tvshow_id not in data:
             data[tvshow_id] = {"title": show_title, "seasons": {}}
         elif "time" in data[tvshow_id]:
-            # 迁移旧格式
+            # 迁移旧格式（重写整个记录，旧的 "time" 键随替换消失）
             old_time = data[tvshow_id]["time"]
             data[tvshow_id] = {"title": show_title, "seasons": {"1": {"intro": old_time}}}
-            del data[tvshow_id]["time"]
         
         if "seasons" not in data[tvshow_id]:
             data[tvshow_id]["seasons"] = {}
@@ -341,7 +342,9 @@ def open_playing_tvshow():
         if 'item' in response:
             item = response['item']
             tvshow_id = item.get('tvshowid')
-            season = item.get('season', -1)
+            season = item.get('season')
+            if season is None:
+                season = -1
             item_type = item.get('type')
             
             if item_type == 'episode' and tvshow_id and tvshow_id != -1:
@@ -782,6 +785,14 @@ def launch_search_movie():
         _open_wall_window('Custom_5113_SearchMovie.xml', prefetch=False)
     finally:
         home.clearProperty("MFG.SearchMode")
+
+
+def _query_int(params, key, default):
+    """安全读取 URL 参数中的整数，非法值回退默认值，避免整个插件调用崩溃。"""
+    try:
+        return int(params.get(key, default))
+    except (TypeError, ValueError):
+        return default
 
 
 def launch_mediatype_view(mediatype="movie"):
@@ -1465,31 +1476,31 @@ def router(paramstring):
         return
 
     if mode == "get_continue_watching":
-        get_continue_watching(int(params.get("limit", 20)))
+        get_continue_watching(_query_int(params, "limit", 20))
         return
 
     if mode == "get_recently_added":
-        get_recently_added(None, int(params.get("limit", 20)))
+        get_recently_added(None, _query_int(params, "limit", 20))
         return
 
     if mode == "get_recently_added_movies":
-        get_recently_added('movie', int(params.get("limit", 10)))
+        get_recently_added('movie', _query_int(params, "limit", 10))
         return
 
     if mode == "get_recently_added_tvshows":
-        get_recently_added('tvshow', int(params.get("limit", 10)))
+        get_recently_added('tvshow', _query_int(params, "limit", 10))
         return
 
     if mode == "get_recently_added_concerts":
-        get_recently_added('concert', int(params.get("limit", 10)))
+        get_recently_added('concert', _query_int(params, "limit", 10))
         return
 
     if mode == "get_recently_added_documentaries":
-        get_recently_added('documentary', int(params.get("limit", 10)))
+        get_recently_added('documentary', _query_int(params, "limit", 10))
         return
 
     if mode == "get_recently_added_sets":
-        get_recently_added('set', int(params.get("limit", 10)))
+        get_recently_added('set', _query_int(params, "limit", 10))
         return
 
     if mode == "emby_libraries":
@@ -1497,7 +1508,7 @@ def router(paramstring):
         return
 
     if mode == "emby_resume":
-        get_emby_resume(int(params.get("limit", 24)))
+        get_emby_resume(_query_int(params, "limit", 24))
         return
 
     if mode == "launch_emby_library":

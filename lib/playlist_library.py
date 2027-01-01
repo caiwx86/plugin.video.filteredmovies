@@ -318,7 +318,7 @@ class EpisodePlayList:
                 last_same_season_position = position
 
                 item_episode = item.get("episode")
-                if item_episode > target_episode:
+                if isinstance(item_episode, (int, float)) and item_episode > target_episode:
                     return position
 
             if isinstance(last_same_season_position, int):

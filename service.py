@@ -125,7 +125,9 @@ class PlayerMonitor(xbmc.Player):
         try:
             tvshow_id = item.get('tvshowid')
             show_title = item.get('showtitle')
-            season = item.get('season', -1)
+            season = item.get('season')
+            if season is None:
+                season = -1
             # 1. 优先使用已刮削的剧集信息
             if tvshow_id and tvshow_id != -1:
                 return str(tvshow_id), show_title, str(season)
@@ -159,12 +161,19 @@ class PlayerMonitor(xbmc.Player):
             item = self.current_player_item if isinstance(self.current_player_item, dict) else {}
             if item.get('episode') and item['episode'] != -1:
                 log("Auto-fix playlist check...")
-                self.refresh_current_season_info()
-                EpisodePlayList(
-                    current_episode=item['episode'],
-                    current_season=self.current_season_info,
-                ).fix_playlist()
-                log("Auto-fix playlist check completed.")
+                try:
+                    self.refresh_current_season_info()
+                    EpisodePlayList(
+                        current_episode=item['episode'],
+                        current_season=self.current_season_info,
+                    ).fix_playlist()
+                except ValueError as error:
+                    # 未刮削/目录模式等场景没有合法的季信息，跳过补全即可。
+                    log(f"Auto-fix playlist skipped: {error}")
+                except Exception as error:
+                    log(f"Auto-fix playlist failed: {error}", xbmc.LOGERROR)
+                else:
+                    log("Auto-fix playlist check completed.")
 
     def update_outro_info(self):
         self.current_outro_time = None
@@ -185,9 +194,12 @@ class PlayerMonitor(xbmc.Player):
         if "seasons" in record and season in record["seasons"]:
             s_data = record["seasons"][season]
             if isinstance(s_data, dict):
-                # 获取片尾时长
-                outro_duration = s_data.get("outro")
-                if outro_duration:
+                # 获取片尾时长（兼容旧数据里可能保存的字符串数字）
+                try:
+                    outro_duration = float(s_data.get("outro") or 0)
+                except (TypeError, ValueError):
+                    outro_duration = 0.0
+                if outro_duration > 0:
                     try:
                         total_time = self.getTotalTime()
                         if total_time > 0:
@@ -220,7 +232,13 @@ class PlayerMonitor(xbmc.Player):
                 skip_time = val
         elif "time" in record:
             skip_time = record["time"]
-            
+
+        # 兼容旧数据里可能保存的字符串数字
+        try:
+            skip_time = float(skip_time or 0)
+        except (TypeError, ValueError):
+            skip_time = 0.0
+
         if skip_time > 0:
             try:
                 current_time = self.getTime()

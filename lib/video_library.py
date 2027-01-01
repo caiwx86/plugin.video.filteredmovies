@@ -899,11 +899,6 @@ def create_list_item(m):
     if not item_id:
         return None, None, False
 
-    # Append timestamp to force unique path (bypassing history focus)
-    if url:
-        sep = "&" if "?" in url else "?"
-        # url = f"{url}{sep}t={time.time()}"
-
     # 设置 IsPlayable
     if not is_folder:
         li.setProperty("IsPlayable", "true")
